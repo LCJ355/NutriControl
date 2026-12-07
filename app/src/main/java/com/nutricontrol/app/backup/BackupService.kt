@@ -8,6 +8,7 @@ import com.google.gson.GsonBuilder
 import com.nutricontrol.app.BuildConfig
 import com.nutricontrol.app.data.CachedProductEntity
 import com.nutricontrol.app.data.ClinicalHistoryEntity
+import com.nutricontrol.app.data.MenuHistoryEntity
 import com.nutricontrol.app.data.NutriControlDatabase
 import com.nutricontrol.app.data.ProductHistoryEntity
 import com.nutricontrol.app.data.SemaphoreOverrideEntity
@@ -29,7 +30,12 @@ data class BackupEnvelope(
     val history: List<ProductHistoryEntity> = emptyList(),
     val clinicalHistory: ClinicalHistoryEntity? = null,
     val semaphoreOverrides: List<SemaphoreOverrideEntity> = emptyList(),
-    val cachedProducts: List<CachedProductEntity> = emptyList()
+    val cachedProducts: List<CachedProductEntity> = emptyList(),
+    /**
+     * Nullable para que las copias antiguas, creadas antes de existir esta
+     * tabla, se puedan importar sin fallar: Gson deja el campo a null.
+     */
+    val menuHistory: List<MenuHistoryEntity>? = emptyList()
 ) {
     companion object {
         const val CURRENT_SCHEMA_VERSION = 1
@@ -41,7 +47,8 @@ data class BackupImportResult(
     val historyCount: Int,
     val hasClinicalHistory: Boolean,
     val overridesCount: Int,
-    val cachedProductsCount: Int
+    val cachedProductsCount: Int,
+    val menusCount: Int = 0
 )
 
 object BackupService {
@@ -54,7 +61,8 @@ object BackupService {
             history = db.productHistoryDao().getAll(),
             clinicalHistory = db.clinicalHistoryDao().get(),
             semaphoreOverrides = db.semaphoreOverrideDao().getAll(),
-            cachedProducts = db.cachedProductDao().getAll()
+            cachedProducts = db.cachedProductDao().getAll(),
+            menuHistory = db.menuHistoryDao().getAll()
         )
         val json = gson.toJson(envelope)
         val stream = context.contentResolver.openOutputStream(uri)
@@ -101,6 +109,12 @@ object BackupService {
             if (envelope.cachedProducts.isNotEmpty()) {
                 db.cachedProductDao().insertAll(envelope.cachedProducts)
             }
+
+            db.menuHistoryDao().deleteAll()
+            val menus = envelope.menuHistory.orEmpty()
+            if (menus.isNotEmpty()) {
+                db.menuHistoryDao().insertAll(menus)
+            }
         }
 
         return BackupImportResult(
@@ -108,7 +122,8 @@ object BackupService {
             historyCount = envelope.history.size,
             hasClinicalHistory = envelope.clinicalHistory != null,
             overridesCount = envelope.semaphoreOverrides.size,
-            cachedProductsCount = envelope.cachedProducts.size
+            cachedProductsCount = envelope.cachedProducts.size,
+            menusCount = envelope.menuHistory.orEmpty().size
         )
     }
 }

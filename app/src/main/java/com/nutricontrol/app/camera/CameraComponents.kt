@@ -212,6 +212,7 @@ fun BarcodeScannerPreview(
     enabled: Boolean,
     modifier: Modifier = Modifier,
     marco: MarcoCaptura? = null,
+    soloQr: Boolean = false,
     onBarcodeDetected: (String) -> Unit,
     onError: (String) -> Unit = {}
 ) {
@@ -223,9 +224,11 @@ fun BarcodeScannerPreview(
     val currentOnBarcode by rememberUpdatedState(onBarcodeDetected)
     val currentOnError by rememberUpdatedState(onError)
 
-    val barcodeScanner = remember {
-        val options = BarcodeScannerOptions.Builder()
-            .setBarcodeFormats(
+    val barcodeScanner = remember(soloQr) {
+        val formatos = if (soloQr) {
+            intArrayOf(Barcode.FORMAT_QR_CODE)
+        } else {
+            intArrayOf(
                 Barcode.FORMAT_EAN_13,
                 Barcode.FORMAT_EAN_8,
                 Barcode.FORMAT_UPC_A,
@@ -233,6 +236,9 @@ fun BarcodeScannerPreview(
                 Barcode.FORMAT_CODE_128,
                 Barcode.FORMAT_QR_CODE
             )
+        }
+        val options = BarcodeScannerOptions.Builder()
+            .setBarcodeFormats(formatos[0], *formatos.drop(1).toIntArray())
             .build()
         BarcodeScanning.getClient(options)
     }

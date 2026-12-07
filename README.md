@@ -100,9 +100,29 @@ recuadro verde. Las detecciones de fuera se ignoran. El marco se calcula sobre
 la imagen ya recortada al área de la vista previa (`ViewPort`) y se corrige la
 rotación del sensor.
 
+## Carta QR
+
+Inicio → **Carta QR** permite leer el QR de la carta de un restaurante:
+
+- Solo acepta QR que contengan una URL `http`/`https`; el resto se rechaza sin
+  salir del escáner.
+- **Web**: descarga la página (máx. 6 MB) y extrae el texto visible con Jsoup.
+- **PDF**: descarga el documento, renderiza hasta 6 páginas con `PdfRenderer` y
+  las pasa por el OCR de ML Kit.
+- El motor `MenuEngine` separa platos y avisa por alérgenos, ingredientes
+  prohibidos, aditivos y condiciones del perfil (diabetes, ácido úrico,
+  hipertensión, colesterol), además de frituras y rebozados.
+- Es un análisis **orientativo**: una carta no trae la composición exacta de
+  cada plato, así que no se calculan calorías ni macros. Siempre se ofrece
+  **Abrir carta original** y se recomienda confirmar los alérgenos con el
+  restaurante.
+- Al terminar, la app **pregunta si guardar la carta en el historial**. Si se
+  guarda, aparece en **Historial → Cartas analizadas** y se puede reabrir sin
+  volver a descargarla. También se incluye en las copias de seguridad.
+
 ## Versión
 
-- `versionCode`: 3
-- `versionName`: 1.0.1
+- `versionCode`: 4
+- `versionName`: 1.1.0
 
 Los esquemas de Room se guardan en `app/schemas/`.

@@ -30,8 +30,8 @@ android {
         targetSdk = 37
         // versionCode es un entero que solo puede subir: Android lo usa para saber
         // si una actualizacion es mas nueva. versionName es el que se muestra.
-        versionCode = 3
-        versionName = "1.0.1"
+        versionCode = 4
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -141,6 +141,7 @@ dependencies {
     implementation(libs.mlkit.text.recognition)
     implementation(libs.mlkit.barcode.scanning)
     implementation(libs.okhttp)
+    implementation(libs.jsoup)
     implementation(libs.androidx.compose.material.icons.extended)
 
     implementation(libs.androidx.room.runtime)

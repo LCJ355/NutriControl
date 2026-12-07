@@ -21,9 +21,10 @@ import org.json.JSONArray
         PurineAliasEntity::class,
         CachedProductEntity::class,
         SemaphoreOverrideEntity::class,
-        ClinicalHistoryEntity::class
+        ClinicalHistoryEntity::class,
+        MenuHistoryEntity::class
     ],
-    version = 8,
+    version = 9,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -35,6 +36,7 @@ abstract class NutriControlDatabase : RoomDatabase() {
     abstract fun cachedProductDao(): CachedProductDao
     abstract fun semaphoreOverrideDao(): SemaphoreOverrideDao
     abstract fun clinicalHistoryDao(): ClinicalHistoryDao
+    abstract fun menuHistoryDao(): MenuHistoryDao
 
     companion object {
         private const val TAG = "NutriControlDb"
@@ -60,6 +62,25 @@ abstract class NutriControlDatabase : RoomDatabase() {
             }
         }
 
+        // v8 -> v9: historial de cartas de restaurante analizadas. Solo se guardan
+        // si el usuario lo confirma al terminar el analisis.
+        val MIGRATION_8_9 = object : Migration(8, 9) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `menu_history` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`url` TEXT NOT NULL, " +
+                        "`domain` TEXT NOT NULL, " +
+                        "`source` TEXT NOT NULL, " +
+                        "`savedAt` INTEGER NOT NULL, " +
+                        "`dangerCount` INTEGER NOT NULL, " +
+                        "`warningCount` INTEGER NOT NULL, " +
+                        "`dishesCount` INTEGER NOT NULL, " +
+                        "`analysisJson` TEXT NOT NULL)"
+                )
+            }
+        }
+
         fun getDatabase(context: Context): NutriControlDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -67,7 +88,7 @@ abstract class NutriControlDatabase : RoomDatabase() {
                     NutriControlDatabase::class.java,
                     "nutricontrol_database"
                 )
-                    .addMigrations(MIGRATION_6_7, MIGRATION_7_8)
+                    .addMigrations(MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9)
                     .addCallback(SeedDatabaseCallback(context))
                     .build()
                 INSTANCE = instance

@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.nutricontrol.app.backup.BackupService
 import com.nutricontrol.app.data.AdditiveCatalog
+import com.nutricontrol.app.data.MenuHistoryEntity
 import com.nutricontrol.app.data.NutriControlDatabase
 import com.nutricontrol.app.data.ProductHistoryEntity
 import com.nutricontrol.app.data.SemaphoreAdditive
@@ -20,6 +21,11 @@ import com.nutricontrol.app.engine.ProductInfo
 import com.nutricontrol.app.engine.PurineAnalysis
 import com.nutricontrol.app.engine.RecommendationEngine
 import com.nutricontrol.app.engine.RestrictionAnalysis
+import com.nutricontrol.app.menu.MenuAnalysis
+import com.nutricontrol.app.menu.MenuEngine
+import com.nutricontrol.app.menu.MenuFetchResult
+import com.nutricontrol.app.menu.MenuFetcher
+import com.nutricontrol.app.menu.MenuSaveState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -38,7 +44,14 @@ data class NutriControlUiState(
     val ocrText: String = "",
     val isAnalyzing: Boolean = false,
     val errorMessage: String? = null,
-    val backupMessage: String? = null
+    val backupMessage: String? = null,
+    val menuAnalysis: MenuAnalysis? = null,
+    val menuLoading: Boolean = false,
+    val menuProgress: String = "",
+    val menuError: String? = null,
+    val menuUrl: String = "",
+    val menuHistory: List<MenuHistoryEntity> = emptyList(),
+    val menuSaveState: MenuSaveState = MenuSaveState.ASK
 )
 
 /**
@@ -73,6 +86,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
         loadHistory()
+        loadMenuHistory()
+    }
+
+    private fun loadMenuHistory() {
+        viewModelScope.launch {
+            runCatching { db.menuHistoryDao().getAll() }
+                .onSuccess { menus ->
+                    _uiState.update { it.copy(menuHistory = menus) }
+                }
+                .onFailure { error ->
+                    Log.e(TAG, "No se pudo cargar el historial de cartas", error)
+                }
+        }
     }
 
     private fun loadHistory() {
@@ -113,6 +139,176 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { it.copy(backupMessage = null) }
     }
 
+    /**
+     * Descarga la carta de la URL leida en el QR y la analiza con el perfil
+     * actual. La descarga y el OCR corren fuera del hilo principal; el estado
+     * intermedio permite mostrar el progreso de las paginas del PDF.
+     */
+    fun analyzeMenuUrl(url: String) {
+        _uiState.update {
+            it.copy(
+                menuUrl = url,
+                menuLoading = true,
+                menuProgress = "Descargando la carta…",
+                menuError = null,
+                menuAnalysis = null,
+                menuSaveState = MenuSaveState.ASK
+            )
+        }
+        viewModelScope.launch {
+            val resultado = runCatching {
+                MenuFetcher.descargar(
+                    context = getApplication<Application>().applicationContext,
+                    url = url,
+                    onProgress = { mensaje ->
+                        _uiState.update { it.copy(menuProgress = mensaje) }
+                    }
+                )
+            }.getOrElse { error ->
+                MenuFetchResult.Error(
+                    "No se pudo descargar la carta: ${error.message ?: "error desconocido"}"
+                )
+            }
+
+            when (resultado) {
+                is MenuFetchResult.Success -> {
+                    val perfil = _uiState.value.profile
+                    val analysis = withContext(Dispatchers.Default) {
+                        MenuEngine.analizar(
+                            texto = resultado.text,
+                            url = resultado.finalUrl,
+                            fuente = resultado.source,
+                            truncado = resultado.truncated,
+                            perfil = perfil
+                        )
+                    }
+                    _uiState.update {
+                        it.copy(
+                            menuLoading = false,
+                            menuProgress = "",
+                            menuAnalysis = analysis,
+                            menuError = null,
+                            menuSaveState = MenuSaveState.ASK
+                        )
+                    }
+                }
+
+                is MenuFetchResult.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            menuLoading = false,
+                            menuProgress = "",
+                            menuError = resultado.message
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    /** Reinicia el flujo de cartas al volver al escaner o al inicio. */
+    fun clearMenu() {
+        _uiState.update {
+            it.copy(
+                menuAnalysis = null,
+                menuLoading = false,
+                menuProgress = "",
+                menuError = null,
+                menuUrl = "",
+                menuSaveState = MenuSaveState.ASK
+            )
+        }
+    }
+
+    /**
+     * Guarda la carta actual en el historial. Solo se llama cuando el usuario
+     * responde que sí a la pregunta que aparece al terminar el analisis.
+     */
+    fun saveMenuAnalysis() {
+        val analysis = _uiState.value.menuAnalysis ?: return
+        if (_uiState.value.menuHistory.any { it.url == analysis.url }) {
+            _uiState.update { it.copy(menuSaveState = MenuSaveState.SAVED) }
+            return
+        }
+        val entidad = MenuHistoryEntity(
+            url = analysis.url,
+            domain = analysis.domain,
+            source = analysis.source.name,
+            savedAt = System.currentTimeMillis(),
+            dangerCount = analysis.dangerCount,
+            warningCount = analysis.warningCount,
+            dishesCount = analysis.dishes.size,
+            analysisJson = gson.toJson(analysis)
+        )
+        viewModelScope.launch {
+            runCatching {
+                db.menuHistoryDao().insert(entidad)
+                db.menuHistoryDao().getAll()
+            }.onSuccess { menus ->
+                _uiState.update {
+                    it.copy(
+                        menuHistory = menus,
+                        menuSaveState = MenuSaveState.SAVED
+                    )
+                }
+            }.onFailure { error ->
+                Log.e(TAG, "No se pudo guardar la carta", error)
+            }
+        }
+    }
+
+    /** El usuario decide no guardar la carta: no se vuelve a preguntar por ella. */
+    fun dismissMenuSave() {
+        _uiState.update { it.copy(menuSaveState = MenuSaveState.DISMISSED) }
+    }
+
+    /**
+     * Reabre una carta guardada. Devuelve verdadero si el JSON es válido; si no,
+     * la UI se queda en el historial en lugar de abrir una pantalla vacía.
+     */
+    fun openMenuHistoryItem(item: MenuHistoryEntity): Boolean {
+        val analysis = runCatching {
+            gson.fromJson(item.analysisJson, MenuAnalysis::class.java)
+        }.getOrNull() ?: return false
+
+        _uiState.update {
+            it.copy(
+                menuAnalysis = analysis,
+                menuUrl = analysis.url,
+                menuLoading = false,
+                menuProgress = "",
+                menuError = null,
+                menuSaveState = MenuSaveState.SAVED
+            )
+        }
+        return true
+    }
+
+    fun deleteMenuHistoryItem(item: MenuHistoryEntity) {
+        viewModelScope.launch {
+            runCatching {
+                db.menuHistoryDao().deleteById(item.id)
+                db.menuHistoryDao().getAll()
+            }.onSuccess { menus ->
+                _uiState.update { it.copy(menuHistory = menus) }
+            }.onFailure { error ->
+                Log.e(TAG, "No se pudo borrar la carta", error)
+            }
+        }
+    }
+
+    fun clearMenuHistory() {
+        viewModelScope.launch {
+            runCatching {
+                db.menuHistoryDao().deleteAll()
+            }.onSuccess {
+                _uiState.update { it.copy(menuHistory = emptyList()) }
+            }.onFailure { error ->
+                Log.e(TAG, "No se pudo vaciar el historial de cartas", error)
+            }
+        }
+    }
+
     /** Guarda en el Uri elegido por el usuario todo el contenido local de la app. */
     fun exportBackup(uri: Uri) {
         viewModelScope.launch {
@@ -124,6 +320,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _uiState.update {
                     it.copy(
                         backupMessage = "Copia exportada: ${backup.history.size} escaneos, " +
+                            "${backup.menuHistory.orEmpty().size} cartas, " +
                             "${backup.semaphoreOverrides.size} ajustes y " +
                             "${if (backup.clinicalHistory != null) "historial clínico" else "sin historial clínico"}.",
                         errorMessage = null
@@ -146,16 +343,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             try {
                 val context = getApplication<Application>().applicationContext
-                val (result, history) = withContext(Dispatchers.IO) {
+                val (result, history, menus) = withContext(Dispatchers.IO) {
                     val importResult = BackupService.import(context, uri, db)
-                    importResult to db.productHistoryDao().getAll()
+                    Triple(
+                        importResult,
+                        db.productHistoryDao().getAll(),
+                        db.menuHistoryDao().getAll()
+                    )
                 }
                 _uiState.update {
                     it.copy(
                         history = history,
+                        menuHistory = menus,
                         analysis = null,
                         productInfo = null,
                         backupMessage = "Copia restaurada: ${result.historyCount} escaneos, " +
+                            "${result.menusCount} cartas, " +
                             "${result.overridesCount} ajustes y " +
                             "${if (result.hasClinicalHistory) "historial clínico" else "sin historial clínico"}.",
                         errorMessage = null

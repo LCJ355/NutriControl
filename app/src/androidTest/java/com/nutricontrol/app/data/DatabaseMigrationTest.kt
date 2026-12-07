@@ -54,4 +54,34 @@ class DatabaseMigrationTest {
         }
         db.close()
     }
+
+    @Test
+    fun migraDe8A9YCreaLaTablaDeCartas() {
+        helper.createDatabase(testDb, 8).apply { close() }
+
+        val db = helper.runMigrationsAndValidate(
+            testDb,
+            9,
+            true,
+            NutriControlDatabase.MIGRATION_8_9
+        )
+
+        db.execSQL(
+            """
+            INSERT INTO menu_history (
+                url, domain, source, savedAt, dangerCount, warningCount,
+                dishesCount, analysisJson
+            ) VALUES (
+                'https://carta.example.com', 'carta.example.com', 'WEB', 1, 1, 2, 3, '{}'
+            )
+            """.trimIndent()
+        )
+
+        db.query("SELECT domain, dishesCount FROM menu_history").use { cursor ->
+            assertThat(cursor.moveToFirst()).isTrue()
+            assertThat(cursor.getString(0)).isEqualTo("carta.example.com")
+            assertThat(cursor.getInt(1)).isEqualTo(3)
+        }
+        db.close()
+    }
 }

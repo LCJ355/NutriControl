@@ -36,6 +36,7 @@ class MainActivityTest {
             composeRule.onAllNodesWithText("NutriControl").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onAllNodesWithText("NutriControl").onFirst().assertIsDisplayed()
+        composeRule.onNodeWithText("Carta QR").assertIsDisplayed()
 
         // "Perfil" solo existe en la barra inferior desde que se quitaron las
         // tarjetas redundantes de Inicio.

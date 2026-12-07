@@ -45,6 +45,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
@@ -100,6 +101,7 @@ import androidx.core.content.ContextCompat
 import com.nutricontrol.app.data.ActivityLevel
 import com.nutricontrol.app.data.ClinicalProfileSuggestions
 import com.nutricontrol.app.data.MedicalCondition
+import com.nutricontrol.app.data.MenuHistoryEntity
 import com.nutricontrol.app.data.NutriControlDatabase
 import com.nutricontrol.app.data.ProductHistoryEntity
 import com.nutricontrol.app.data.UserProfileEntity
@@ -129,6 +131,9 @@ import com.nutricontrol.app.ui.components.RecommendationCard
 import com.nutricontrol.app.ui.components.ResultBadge
 import com.nutricontrol.app.ui.HistorialClinicoCard
 import com.nutricontrol.app.ui.InstruccionesScreen
+import com.nutricontrol.app.ui.MenuQrFeatureCard
+import com.nutricontrol.app.ui.MenuQrScreen
+import com.nutricontrol.app.ui.MenuResultScreen
 import com.nutricontrol.app.ui.RestrictionsScreen
 import com.nutricontrol.app.ui.SemaphoreScreen
 import com.nutricontrol.app.ui.MensajeImportacion
@@ -179,7 +184,7 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
 
     val detailScreens = setOf(
         AppScreen.Scanner, AppScreen.OcrEdit, AppScreen.Analyzing, AppScreen.Result,
-        AppScreen.Barcode, AppScreen.BarcodeResult
+        AppScreen.Barcode, AppScreen.BarcodeResult, AppScreen.MenuQr, AppScreen.MenuResult
     )
 
     // Pantallas que son destino de una pestana: al pulsar atras desde ellas se
@@ -192,6 +197,7 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
         selectedTab = when (s) {
             AppScreen.Home, AppScreen.Scanner, AppScreen.OcrEdit, AppScreen.Analyzing,
             AppScreen.Result, AppScreen.Barcode, AppScreen.BarcodeResult,
+            AppScreen.MenuQr, AppScreen.MenuResult,
             AppScreen.Instructions -> 0
             AppScreen.History -> 1
             AppScreen.Profile, AppScreen.Restrictions, AppScreen.Semaphore -> 2
@@ -230,6 +236,18 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                     screen == AppScreen.Analyzing -> {
                         screen = AppScreen.OcrEdit
                         selectedTab = 0
+                    }
+                    screen == AppScreen.MenuQr -> {
+                        viewModel.clearMenu()
+                        screen = AppScreen.Home
+                        selectedTab = 0
+                    }
+                    screen == AppScreen.MenuResult -> {
+                        viewModel.clearMenu()
+                        // `volverA` ya se ha consumido arriba: se usa la copia.
+                        val anterior = destino ?: AppScreen.Home
+                        screen = anterior
+                        syncTabFromScreen(anterior)
                     }
                     destino != null -> {
                         screen = destino
@@ -309,6 +327,11 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                 onScanBarcode = {
                     volverA = AppScreen.Home
                     screen = AppScreen.Barcode
+                },
+                onOpenMenuQr = {
+                    viewModel.clearMenu()
+                    volverA = AppScreen.Home
+                    screen = AppScreen.MenuQr
                 },
                 onOpenInstructions = {
                     volverA = AppScreen.Home
@@ -489,8 +512,51 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                 modifier = Modifier.padding(innerPadding)
             )
 
+            AppScreen.MenuQr -> MenuQrScreen(
+                onBack = {
+                    viewModel.clearMenu()
+                    screen = AppScreen.Home
+                    selectedTab = 0
+                },
+                onUrlDetected = { url ->
+                    viewModel.analyzeMenuUrl(url)
+                    screen = AppScreen.MenuResult
+                    selectedTab = 0
+                },
+                modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+            )
+
+            AppScreen.MenuResult -> MenuResultScreen(
+                analysis = state.menuAnalysis,
+                loading = state.menuLoading,
+                progress = state.menuProgress,
+                error = state.menuError,
+                url = state.menuUrl,
+                saveState = state.menuSaveState,
+                onSave = viewModel::saveMenuAnalysis,
+                onDismissSave = viewModel::dismissMenuSave,
+                onRetry = {
+                    if (state.menuUrl.isNotBlank()) {
+                        viewModel.analyzeMenuUrl(state.menuUrl)
+                    }
+                },
+                onScanAnother = {
+                    viewModel.clearMenu()
+                    volverA = AppScreen.Home
+                    screen = AppScreen.MenuQr
+                    selectedTab = 0
+                },
+                onBack = {
+                    viewModel.clearMenu()
+                    screen = AppScreen.Home
+                    selectedTab = 0
+                },
+                modifier = Modifier.padding(innerPadding)
+            )
+
             AppScreen.History -> HistoryScreen(
                 history = state.history,
+                menuHistory = state.menuHistory,
                 onBack = { screen = AppScreen.Home },
                 onViewItem = { item ->
                     viewModel.openHistoryItem(item)
@@ -500,8 +566,19 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                 onDeleteItem = { item ->
                     viewModel.deleteHistoryItem(item)
                 },
+                onViewMenu = { item ->
+                    if (viewModel.openMenuHistoryItem(item)) {
+                        volverA = AppScreen.History
+                        screen = AppScreen.MenuResult
+                        selectedTab = 1
+                    }
+                },
+                onDeleteMenu = { item ->
+                    viewModel.deleteMenuHistoryItem(item)
+                },
                 onClearAll = {
                     viewModel.clearHistory()
+                    viewModel.clearMenuHistory()
                 },
                 modifier = Modifier.padding(innerPadding)
             )
@@ -520,7 +597,7 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
 
 private enum class AppScreen {
     Home, Scanner, OcrEdit, Analyzing, Result, Profile, Barcode, BarcodeResult, History,
-    Restrictions, Semaphore, Instructions
+    Restrictions, Semaphore, Instructions, MenuQr, MenuResult
 }
 
 /**
@@ -621,6 +698,7 @@ private fun HomeScreen(
     cameraPermissionGranted: Boolean,
     onScan: () -> Unit,
     onScanBarcode: () -> Unit,
+    onOpenMenuQr: () -> Unit,
     onOpenInstructions: () -> Unit,
     analysis: FullAnalysis?,
     onOpenResult: () -> Unit,
@@ -792,6 +870,11 @@ private fun HomeScreen(
                         .fillMaxHeight()
                 )
             }
+
+            MenuQrFeatureCard(
+                onClick = onOpenMenuQr,
+                enabled = cameraPermissionGranted
+            )
 
             if (analysis != null) {
                 Spacer(Modifier.height(4.dp))
@@ -2351,9 +2434,12 @@ private fun RecommendationLegendRow(
 @Composable
 private fun HistoryScreen(
     history: List<ProductHistoryEntity>,
+    menuHistory: List<MenuHistoryEntity>,
     onBack: () -> Unit,
     onViewItem: (ProductHistoryEntity) -> Unit,
     onDeleteItem: (ProductHistoryEntity) -> Unit,
+    onViewMenu: (MenuHistoryEntity) -> Unit,
+    onDeleteMenu: (MenuHistoryEntity) -> Unit,
     onClearAll: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -2385,13 +2471,27 @@ private fun HistoryScreen(
                         color = Color.White
                     )
                     Spacer(Modifier.height(4.dp))
+                    val resumen = buildList {
+                        if (history.isNotEmpty()) {
+                            add(
+                                if (history.size == 1) "1 escaneo"
+                                else "${history.size} escaneos"
+                            )
+                        }
+                        if (menuHistory.isNotEmpty()) {
+                            add(
+                                if (menuHistory.size == 1) "1 carta"
+                                else "${menuHistory.size} cartas"
+                            )
+                        }
+                    }.joinToString(" · ").ifEmpty { "Sin elementos" }
                     Text(
-                        text = "${history.size} escaneos",
+                        text = resumen,
                         style = MaterialTheme.typography.bodyMedium,
                         color = Color.White.copy(alpha = 0.85f)
                     )
                 }
-                if (history.isNotEmpty()) {
+                if (history.isNotEmpty() || menuHistory.isNotEmpty()) {
                     TextButton(onClick = { showClearDialog = true }) {
                         Text("Vaciar", color = Color.White)
                     }
@@ -2399,7 +2499,7 @@ private fun HistoryScreen(
             }
         }
 
-        if (history.isEmpty()) {
+        if (history.isEmpty() && menuHistory.isEmpty()) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -2415,14 +2515,14 @@ private fun HistoryScreen(
                 )
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    "No hay productos en el historial.",
+                    "No hay productos ni cartas en el historial.",
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Escanea un producto para verlo aqui.",
+                    "Escanea un producto o una carta QR para verlo aquí.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     textAlign = TextAlign.Center
@@ -2434,64 +2534,100 @@ private fun HistoryScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 16.dp, bottom = 80.dp)
             ) {
-                items(history, key = { it.id }) { item ->
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
-                        onClick = { onViewItem(item) },
-                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                if (menuHistory.isNotEmpty()) {
+                    item(key = "titulo-cartas") {
+                        Text(
+                            text = "CARTAS ANALIZADAS",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)
+                        )
+                    }
+                    items(menuHistory, key = { "menu-${it.id}" }) { item ->
+                        MenuHistoryCard(
+                            item = item,
+                            onView = { onViewMenu(item) },
+                            onDelete = { onDeleteMenu(item) }
+                        )
+                    }
+                }
+
+                if (history.isNotEmpty()) {
+                    if (menuHistory.isNotEmpty()) {
+                        item(key = "titulo-productos") {
+                            Text(
+                                text = "PRODUCTOS",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.padding(top = 10.dp, bottom = 2.dp)
+                            )
+                        }
+                    }
+                    items(history, key = { "producto-${it.id}" }) { item ->
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            onClick = { onViewItem(item) },
+                            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
                         ) {
-                            Box(
+                            Row(
                                 modifier = Modifier
-                                    .size(40.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(
-                                        if (item.overallLabel == "SIN ALERTAS")
-                                            GreenSuccess.copy(alpha = 0.15f)
-                                        else
-                                            RedError.copy(alpha = 0.15f)
-                                    ),
-                                contentAlignment = Alignment.Center
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                Icon(
-                                    imageVector = if (item.overallLabel == "SIN ALERTAS")
-                                        Icons.Default.LocalFlorist
-                                    else
-                                        Icons.Default.Favorite,
-                                    contentDescription = null,
-                                    tint = if (item.overallLabel == "SIN ALERTAS")
-                                        GreenSuccess
-                                    else
-                                        RedError,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    item.productName.ifEmpty {
-                                        item.barcode.ifEmpty { "Sin nombre" }
-                                    },
-                                    style = MaterialTheme.typography.titleSmall
-                                )
-                                if (item.brand.isNotEmpty()) {
-                                    Text(
-                                        item.brand,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                Box(
+                                    modifier = Modifier
+                                        .size(40.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(
+                                            if (item.overallLabel == "SIN ALERTAS")
+                                                GreenSuccess.copy(alpha = 0.15f)
+                                            else
+                                                RedError.copy(alpha = 0.15f)
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = if (item.overallLabel == "SIN ALERTAS")
+                                            Icons.Default.LocalFlorist
+                                        else
+                                            Icons.Default.Favorite,
+                                        contentDescription = null,
+                                        tint = if (item.overallLabel == "SIN ALERTAS")
+                                            GreenSuccess
+                                        else
+                                            RedError,
+                                        modifier = Modifier.size(20.dp)
                                     )
                                 }
-                                val date = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
-                                    .format(Date(item.scanDate))
-                                Text(date, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        item.productName.ifEmpty {
+                                            item.barcode.ifEmpty { "Sin nombre" }
+                                        },
+                                        style = MaterialTheme.typography.titleSmall
+                                    )
+                                    if (item.brand.isNotEmpty()) {
+                                        Text(
+                                            item.brand,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    val date = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
+                                        .format(Date(item.scanDate))
+                                    Text(
+                                        date,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                                    )
+                                }
+                                ResultBadge(label = item.overallLabel)
                             }
-                            ResultBadge(label = item.overallLabel)
                         }
                     }
                 }
@@ -2504,7 +2640,7 @@ private fun HistoryScreen(
             onDismissRequest = { showClearDialog = false },
             title = { Text("Vaciar historial") },
             text = {
-                Text("Se eliminaran todos los productos del historial. Esta accion no se puede deshacer.")
+                Text("Se eliminarán todos los productos y cartas del historial. Esta acción no se puede deshacer.")
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -2520,6 +2656,91 @@ private fun HistoryScreen(
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun MenuHistoryCard(
+    item: MenuHistoryEntity,
+    onView: () -> Unit,
+    onDelete: () -> Unit
+) {
+    val color = when {
+        item.dangerCount > 0 -> RedError
+        item.warningCount > 0 -> OrangeWarning
+        else -> GreenSuccess
+    }
+    val etiqueta = if (item.dangerCount > 0 || item.warningCount > 0) "REVISAR" else "SIN ALERTAS"
+    val fuente = if (item.source == "PDF") "PDF" else "Web"
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        onClick = onView,
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(color.copy(alpha = 0.15f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.QrCodeScanner,
+                    contentDescription = null,
+                    tint = color,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = item.domain.ifBlank { "Carta de restaurante" },
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.weight(1f)
+                    )
+                    IconButton(
+                        onClick = onDelete,
+                        modifier = Modifier.size(32.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Eliminar carta",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
+                Text(
+                    text = if (item.dishesCount == 1) {
+                        "1 plato · $fuente"
+                    } else {
+                        "${item.dishesCount} platos · $fuente"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    text = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
+                        .format(Date(item.savedAt)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                )
+                Spacer(Modifier.height(6.dp))
+                ResultBadge(label = etiqueta)
+            }
+        }
     }
 }
 
