@@ -1289,14 +1289,44 @@ private fun BarcodeScannerScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val density = LocalDensity.current
     var message by rememberSaveable { mutableStateOf("Apunta la camara al codigo de barras.") }
     var scanning by rememberSaveable { mutableStateOf(true) }
     val scope = rememberCoroutineScope()
+    var tamanoVista by remember { mutableStateOf(IntSize.Zero) }
 
-    Box(modifier = modifier.fillMaxSize()) {
+    val altoRecuadro = 120.dp
+    val margenRecuadro = 40.dp
+    val sombra = Color.Black.copy(alpha = 0.45f)
+
+    // Solo se aceptan codigos cuyo centro caiga en esta franja.
+    val marco = remember(tamanoVista, density) {
+        val ancho = tamanoVista.width.toFloat()
+        val alto = tamanoVista.height.toFloat()
+        if (ancho <= 0f || alto <= 0f) {
+            null
+        } else {
+            val margenPx = with(density) { margenRecuadro.toPx() }
+            val altoPx = with(density) { altoRecuadro.toPx() }
+            MarcoCaptura(
+                izquierda = margenPx / ancho,
+                arriba = ((alto - altoPx) / 2f) / alto,
+                derecha = (ancho - margenPx) / ancho,
+                abajo = ((alto + altoPx) / 2f) / alto,
+                aspectoVista = ancho / alto
+            )
+        }
+    }
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .onSizeChanged { tamanoVista = it }
+    ) {
         BarcodeScannerPreview(
             enabled = scanning,
             modifier = Modifier.fillMaxSize(),
+            marco = marco,
             onBarcodeDetected = { raw ->
                 if (scanning) {
                     scanning = false
@@ -1314,54 +1344,80 @@ private fun BarcodeScannerScreen(
             onError = { message = it }
         )
 
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(40.dp),
-            contentAlignment = Alignment.Center
-        ) {
+        // Se oscurece solo lo que queda fuera del recuadro.
+        Column(modifier = Modifier.fillMaxSize()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(120.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Color.Black.copy(alpha = 0.4f))
+                    .weight(1f)
+                    .background(sombra)
+            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(altoRecuadro)
             ) {
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(2.dp)
-                        .background(GreenSuccess)
-                        .align(Alignment.TopCenter)
-                )
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(2.dp)
-                        .background(GreenSuccess)
-                        .align(Alignment.BottomCenter)
-                )
-                Box(
-                    modifier = Modifier
-                        .width(2.dp)
+                        .width(margenRecuadro)
                         .fillMaxHeight()
-                        .background(GreenSuccess)
-                        .align(Alignment.CenterStart)
+                        .background(sombra)
                 )
                 Box(
                     modifier = Modifier
-                        .width(2.dp)
+                        .weight(1f)
                         .fillMaxHeight()
-                        .background(GreenSuccess)
-                        .align(Alignment.CenterEnd)
-                )
-                Text(
-                    text = "Codigo de barras aqui",
-                    color = Color.White.copy(alpha = 0.7f),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(2.dp)
+                            .background(GreenSuccess)
+                            .align(Alignment.TopCenter)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(2.dp)
+                            .background(GreenSuccess)
+                            .align(Alignment.BottomCenter)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .width(2.dp)
+                            .fillMaxHeight()
+                            .background(GreenSuccess)
+                            .align(Alignment.CenterStart)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .width(2.dp)
+                            .fillMaxHeight()
+                            .background(GreenSuccess)
+                            .align(Alignment.CenterEnd)
+                    )
+                    Text(
+                        text = "Código de barras aquí",
+                        color = Color.White.copy(alpha = 0.8f),
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .padding(top = 8.dp)
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .width(margenRecuadro)
+                        .fillMaxHeight()
+                        .background(sombra)
                 )
             }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .background(sombra)
+            )
         }
 
         Column(

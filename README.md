@@ -93,6 +93,13 @@ se ve en pantalla, teniendo en cuenta el recorte `FILL_CENTER` de la vista
 previa y la orientación EXIF de la foto. Así solo se lee el texto que el usuario
 ha encuadrado; el resto de la imagen se descarta antes del reconocimiento.
 
+## Código de barras
+
+El escáner de barras solo acepta un código cuando su centro cae dentro del
+recuadro verde. Las detecciones de fuera se ignoran. El marco se calcula sobre
+la imagen ya recortada al área de la vista previa (`ViewPort`) y se corrige la
+rotación del sensor.
+
 ## Versión
 
 - `versionCode`: 3

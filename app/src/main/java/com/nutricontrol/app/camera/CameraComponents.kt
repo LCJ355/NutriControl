@@ -62,6 +62,32 @@ internal class LimitadorDeFotogramas(private val intervaloMs: Long) {
 private const val MAX_FOTOGRAMAS_POR_SEGUNDO = 4
 
 /**
+ * Indica si el centro de una deteccion cae dentro del recuadro visible.
+ *
+ * CameraX entrega los fotogramas ya recortados al area de la vista previa
+ * (ViewPort), asi que basta normalizar las coordenadas con el tamano del
+ * fotograma analizado.
+ */
+internal fun centroDentroDelMarco(
+    centroX: Float,
+    centroY: Float,
+    anchoImagen: Int,
+    altoImagen: Int,
+    rotacionGrados: Int,
+    marco: MarcoCaptura
+): Boolean {
+    // ML Kit devuelve las coordenadas sobre la imagen ya girada a vertical.
+    val girada = rotacionGrados == 90 || rotacionGrados == 270
+    val ancho = if (girada) altoImagen else anchoImagen
+    val alto = if (girada) anchoImagen else altoImagen
+    if (ancho <= 0 || alto <= 0) return false
+    val x = centroX / ancho
+    val y = centroY / alto
+    return x >= marco.izquierda && x <= marco.derecha &&
+        y >= marco.arriba && y <= marco.abajo
+}
+
+/**
  * Controlador que expone la captura de imagen de la camara a la capa de UI.
  * Se crea con [rememberImageCaptureController] y se vincula dentro de
  * [CameraPreviewWithCapture].
@@ -185,6 +211,7 @@ fun CameraPreviewWithCapture(
 fun BarcodeScannerPreview(
     enabled: Boolean,
     modifier: Modifier = Modifier,
+    marco: MarcoCaptura? = null,
     onBarcodeDetected: (String) -> Unit,
     onError: (String) -> Unit = {}
 ) {
@@ -192,6 +219,7 @@ fun BarcodeScannerPreview(
     val lifecycleOwner = LocalLifecycleOwner.current
     val previewView = remember { PreviewView(context) }
     val currentEnabled by rememberUpdatedState(enabled)
+    val currentMarco by rememberUpdatedState(marco)
     val currentOnBarcode by rememberUpdatedState(onBarcodeDetected)
     val currentOnError by rememberUpdatedState(onError)
 
@@ -272,7 +300,23 @@ fun BarcodeScannerPreview(
                                 )
                                 barcodeScanner.process(image)
                                     .addOnSuccessListener { barcodes ->
-                                        val barcode = barcodes.firstOrNull()
+                                        val marcoActual = currentMarco
+                                        val barcode = barcodes.firstOrNull { candidato ->
+                                            val caja = candidato.boundingBox
+                                                ?: return@firstOrNull false
+                                            if (marcoActual == null) {
+                                                true
+                                            } else {
+                                                centroDentroDelMarco(
+                                                    centroX = caja.exactCenterX(),
+                                                    centroY = caja.exactCenterY(),
+                                                    anchoImagen = mediaImage.width,
+                                                    altoImagen = mediaImage.height,
+                                                    rotacionGrados = imageProxy.imageInfo.rotationDegrees,
+                                                    marco = marcoActual
+                                                )
+                                            }
+                                        }
                                         val raw = barcode?.rawValue
                                         if (!raw.isNullOrBlank() && currentEnabled) {
                                             currentOnBarcode(raw)
