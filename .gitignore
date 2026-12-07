@@ -1,0 +1,15 @@
+.gradle/
+.idea/
+.kotlin/
+build/
+**/build/
+local.properties
+*.iml
+.externalNativeBuild/
+.cxx/
+.DS_Store
+
+# Clave de firma: nunca debe subirse al repositorio.
+keystore/
+*.jks
+*.keystore

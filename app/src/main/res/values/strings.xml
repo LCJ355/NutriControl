@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nombre visible de la aplicación. El resto de textos sigue en Kotlin. -->
+    <string name="app_name">NutriControl</string>
+</resources>

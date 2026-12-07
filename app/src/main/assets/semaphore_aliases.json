@@ -1,0 +1,1857 @@
+[
+  {
+    "singular": "acelga",
+    "keywords": [
+      "acelga",
+      "acelgas"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "ajo",
+    "keywords": [
+      "ajo"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "alcachofa",
+    "keywords": [
+      "alcachofa",
+      "alcachofas"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "apio",
+    "keywords": [
+      "apio"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "berenjena",
+    "keywords": [
+      "berenjena"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "brocoli",
+    "keywords": [
+      "brocoli",
+      "brecol"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "calabacin",
+    "keywords": [
+      "calabacin",
+      "zucchini"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "calabaza",
+    "keywords": [
+      "calabaza"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "cardo",
+    "keywords": [
+      "cardo"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "cebolla",
+    "keywords": [
+      "cebolla"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "col",
+    "keywords": [
+      "col",
+      "repollo",
+      "coles"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "coliflor",
+    "keywords": [
+      "coliflor"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "endibia",
+    "keywords": [
+      "endibia",
+      "endivias",
+      "escarola"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "judia verde",
+    "keywords": [
+      "judia verde",
+      "judias verdes",
+      "ejotes",
+      "chauchas"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "lechuga",
+    "keywords": [
+      "lechuga"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "nabo",
+    "keywords": [
+      "nabo"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "pepino",
+    "keywords": [
+      "pepino"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "pimiento",
+    "keywords": [
+      "pimiento",
+      "pimientos",
+      "pimiento rojo",
+      "pimiento verde"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "puerro",
+    "keywords": [
+      "puerro"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "tomate",
+    "keywords": [
+      "tomate",
+      "tomates"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "zanahoria",
+    "keywords": [
+      "zanahoria",
+      "zanahorias"
+    ],
+    "level": "VERDE",
+    "group": "verduras"
+  },
+  {
+    "singular": "aguacate",
+    "keywords": [
+      "aguacate",
+      "aguacates",
+      "palta"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "arandano",
+    "keywords": [
+      "arandano",
+      "arandanos",
+      "blueberry"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "cereza",
+    "keywords": [
+      "cereza",
+      "cerezas",
+      "picota"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "ciruela",
+    "keywords": [
+      "ciruela",
+      "ciruelas"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "frambuesa",
+    "keywords": [
+      "frambuesa",
+      "frambuesas"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "fresa",
+    "keywords": [
+      "fresa",
+      "fresas",
+      "freson"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "kiwi",
+    "keywords": [
+      "kiwi",
+      "kivis"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "limon",
+    "keywords": [
+      "limon",
+      "limones"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "mandarina",
+    "keywords": [
+      "mandarina",
+      "mandarinas",
+      "clementina"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "manzana",
+    "keywords": [
+      "manzana",
+      "manzanas"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "melocoton",
+    "keywords": [
+      "melocoton",
+      "melocotones",
+      "durazno",
+      "duraznos"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "naranja",
+    "keywords": [
+      "naranja",
+      "naranjas"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "nectarina",
+    "keywords": [
+      "nectarina",
+      "nectarinas",
+      "pavia"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "papaya",
+    "keywords": [
+      "papaya",
+      "papayas",
+      "mamon"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "pera",
+    "keywords": [
+      "pera",
+      "peras"
+    ],
+    "level": "VERDE",
+    "group": "frutas"
+  },
+  {
+    "singular": "arroz integral",
+    "keywords": [
+      "arroz integral",
+      "arroz basmati integral"
+    ],
+    "level": "VERDE",
+    "group": "cereales"
+  },
+  {
+    "singular": "avena",
+    "keywords": [
+      "avena",
+      "copos de avena",
+      "avena integral"
+    ],
+    "level": "VERDE",
+    "group": "cereales"
+  },
+  {
+    "singular": "cebada",
+    "keywords": [
+      "cebada",
+      "cebada perlada"
+    ],
+    "level": "VERDE",
+    "group": "cereales"
+  },
+  {
+    "singular": "centeno",
+    "keywords": [
+      "centeno",
+      "pan de centeno"
+    ],
+    "level": "VERDE",
+    "group": "cereales"
+  },
+  {
+    "singular": "espelta",
+    "keywords": [
+      "espelta",
+      "espelta integral",
+      "pan de espelta"
+    ],
+    "level": "VERDE",
+    "group": "cereales"
+  },
+  {
+    "singular": "harina integral",
+    "keywords": [
+      "harina integral",
+      "harina de trigo integral"
+    ],
+    "level": "VERDE",
+    "group": "cereales"
+  },
+  {
+    "singular": "pan integral",
+    "keywords": [
+      "pan integral",
+      "pan integral 100%",
+      "pan de trigo integral"
+    ],
+    "level": "VERDE",
+    "group": "cereales"
+  },
+  {
+    "singular": "pasta integral",
+    "keywords": [
+      "pasta integral",
+      "espaguetis integrales"
+    ],
+    "level": "VERDE",
+    "group": "cereales"
+  },
+  {
+    "singular": "quinoa",
+    "keywords": [
+      "quinoa",
+      "quinua"
+    ],
+    "level": "VERDE",
+    "group": "cereales"
+  },
+  {
+    "singular": "salvado de avena",
+    "keywords": [
+      "salvado de avena",
+      "salvado"
+    ],
+    "level": "VERDE",
+    "group": "cereales"
+  },
+  {
+    "singular": "trigo sarraceno",
+    "keywords": [
+      "trigo sarraceno",
+      "alforfon",
+      "buckwheat"
+    ],
+    "level": "VERDE",
+    "group": "cereales"
+  },
+  {
+    "singular": "alubia",
+    "keywords": [
+      "alubia",
+      "alubias",
+      "judias blancas",
+      "frijoles",
+      "porotos",
+      "caraotas"
+    ],
+    "level": "VERDE",
+    "group": "legumbres"
+  },
+  {
+    "singular": "garbanzo",
+    "keywords": [
+      "garbanzo",
+      "garbanzos"
+    ],
+    "level": "VERDE",
+    "group": "legumbres"
+  },
+  {
+    "singular": "guisante seco",
+    "keywords": [
+      "guisante seco",
+      "guisantes secos",
+      "arvejas secas"
+    ],
+    "level": "VERDE",
+    "group": "legumbres"
+  },
+  {
+    "singular": "lenteja",
+    "keywords": [
+      "lenteja",
+      "lentejas",
+      "lenteja pardina"
+    ],
+    "level": "VERDE",
+    "group": "legumbres"
+  },
+  {
+    "singular": "soja",
+    "keywords": [
+      "soja",
+      "edamame",
+      "habas de soja"
+    ],
+    "level": "VERDE",
+    "group": "legumbres"
+  },
+  {
+    "singular": "tofu",
+    "keywords": [
+      "tofu",
+      "tofu firme"
+    ],
+    "level": "VERDE",
+    "group": "legumbres"
+  },
+  {
+    "singular": "batata",
+    "keywords": [
+      "batata",
+      "boniato",
+      "camote",
+      "batatas",
+      "sweet potato"
+    ],
+    "level": "VERDE",
+    "group": "tuberculos"
+  },
+  {
+    "singular": "lenguado",
+    "keywords": [
+      "lenguado",
+      "lenguado a la plancha",
+      "sole"
+    ],
+    "level": "VERDE",
+    "group": "pescados"
+  },
+  {
+    "singular": "merluza",
+    "keywords": [
+      "merluza",
+      "merluza fresca",
+      "pescadilla"
+    ],
+    "level": "VERDE",
+    "group": "pescados"
+  },
+  {
+    "singular": "rape",
+    "keywords": [
+      "rape",
+      "rape fresco",
+      "monkfish"
+    ],
+    "level": "VERDE",
+    "group": "pescados"
+  },
+  {
+    "singular": "conejo",
+    "keywords": [
+      "conejo",
+      "conejo guisado",
+      "liebre"
+    ],
+    "level": "VERDE",
+    "group": "carnes"
+  },
+  {
+    "singular": "pavo",
+    "keywords": [
+      "pavo",
+      "pechuga de pavo",
+      "pavo sin piel"
+    ],
+    "level": "VERDE",
+    "group": "carnes"
+  },
+  {
+    "singular": "pollo sin piel",
+    "keywords": [
+      "pollo sin piel",
+      "pollo",
+      "pechuga de pollo"
+    ],
+    "level": "VERDE",
+    "group": "carnes"
+  },
+  {
+    "singular": "clara de huevo",
+    "keywords": [
+      "clara de huevo",
+      "claras",
+      "clara"
+    ],
+    "level": "VERDE",
+    "group": "huevos"
+  },
+  {
+    "singular": "huevo entero",
+    "keywords": [
+      "huevo entero",
+      "huevos",
+      "huevo de gallina",
+      "huevo cocido"
+    ],
+    "level": "VERDE",
+    "group": "huevos"
+  },
+  {
+    "singular": "cuajada",
+    "keywords": [
+      "cuajada"
+    ],
+    "level": "VERDE",
+    "group": "lacteos"
+  },
+  {
+    "singular": "kefir",
+    "keywords": [
+      "kefir"
+    ],
+    "level": "VERDE",
+    "group": "lacteos"
+  },
+  {
+    "singular": "leche desnatada",
+    "keywords": [
+      "leche desnatada",
+      "leche descremada",
+      "leche semidesnatada"
+    ],
+    "level": "VERDE",
+    "group": "lacteos"
+  },
+  {
+    "singular": "queso fresco batido",
+    "keywords": [
+      "queso fresco batido",
+      "queso batido",
+      "requeson",
+      "ricotta",
+      "cottage"
+    ],
+    "level": "VERDE",
+    "group": "lacteos"
+  },
+  {
+    "singular": "requeson",
+    "keywords": [
+      "requeson",
+      "ricota"
+    ],
+    "level": "VERDE",
+    "group": "lacteos"
+  },
+  {
+    "singular": "yogur natural",
+    "keywords": [
+      "yogur natural",
+      "yogur",
+      "yogur natural sin azucar",
+      "yogur griego natural"
+    ],
+    "level": "VERDE",
+    "group": "lacteos"
+  },
+  {
+    "singular": "aceite de oliva virgen extra",
+    "keywords": [
+      "aceite de oliva virgen extra",
+      "aceite de oliva",
+      "aove",
+      "aceite de oliva virgen"
+    ],
+    "level": "VERDE",
+    "group": "grasas"
+  },
+  {
+    "singular": "aguacate (grasa)",
+    "keywords": [
+      "aguacate (grasa)",
+      "palta",
+      "aguacate"
+    ],
+    "level": "VERDE",
+    "group": "grasas"
+  },
+  {
+    "singular": "almendra",
+    "keywords": [
+      "almendra",
+      "almendras",
+      "almendra cruda"
+    ],
+    "level": "VERDE",
+    "group": "frutos_secos"
+  },
+  {
+    "singular": "avellana",
+    "keywords": [
+      "avellana",
+      "avellanas"
+    ],
+    "level": "VERDE",
+    "group": "frutos_secos"
+  },
+  {
+    "singular": "chia",
+    "keywords": [
+      "chia",
+      "semillas de chia"
+    ],
+    "level": "VERDE",
+    "group": "frutos_secos"
+  },
+  {
+    "singular": "lino",
+    "keywords": [
+      "lino",
+      "semillas de lino",
+      "linaza"
+    ],
+    "level": "VERDE",
+    "group": "frutos_secos"
+  },
+  {
+    "singular": "nuez",
+    "keywords": [
+      "nuez",
+      "nueces",
+      "nuez de california"
+    ],
+    "level": "VERDE",
+    "group": "frutos_secos"
+  },
+  {
+    "singular": "pistacho",
+    "keywords": [
+      "pistacho",
+      "pistachos"
+    ],
+    "level": "VERDE",
+    "group": "frutos_secos"
+  },
+  {
+    "singular": "sesamo",
+    "keywords": [
+      "sesamo",
+      "ajonjoli",
+      "semillas de sesamo",
+      "tahini"
+    ],
+    "level": "VERDE",
+    "group": "frutos_secos"
+  },
+  {
+    "singular": "agua",
+    "keywords": [
+      "agua",
+      "agua mineral",
+      "agua del grifo"
+    ],
+    "level": "VERDE",
+    "group": "bebidas"
+  },
+  {
+    "singular": "cafe",
+    "keywords": [
+      "cafe",
+      "cafe solo",
+      "cafe con leche",
+      "espresso",
+      "descafeinado"
+    ],
+    "level": "VERDE",
+    "group": "bebidas"
+  },
+  {
+    "singular": "infusion",
+    "keywords": [
+      "infusion",
+      "te",
+      "te verde",
+      "manzanilla",
+      "rooibos",
+      "poleo",
+      "infusiones"
+    ],
+    "level": "VERDE",
+    "group": "bebidas"
+  },
+  {
+    "singular": "cacao puro",
+    "keywords": [
+      "cacao puro",
+      "cacao en polvo",
+      "chocolate negro 85%",
+      "chocolate negro 90%"
+    ],
+    "level": "VERDE",
+    "group": "condimentos"
+  },
+  {
+    "singular": "canela",
+    "keywords": [
+      "canela",
+      "canela en polvo",
+      "canela de ceilan"
+    ],
+    "level": "VERDE",
+    "group": "condimentos"
+  },
+  {
+    "singular": "especias y hierbas",
+    "keywords": [
+      "especias y hierbas",
+      "especias",
+      "hierbas aromaticas",
+      "pimienta",
+      "oregano",
+      "romero",
+      "tomillo",
+      "comino",
+      "pimenton"
+    ],
+    "level": "VERDE",
+    "group": "condimentos"
+  },
+  {
+    "singular": "mostaza",
+    "keywords": [
+      "mostaza",
+      "mostaza de dijon"
+    ],
+    "level": "VERDE",
+    "group": "condimentos"
+  },
+  {
+    "singular": "vinagre",
+    "keywords": [
+      "vinagre",
+      "vinagre de manzana",
+      "vinagre balsamico"
+    ],
+    "level": "VERDE",
+    "group": "condimentos"
+  },
+  {
+    "singular": "omega-3 (epa/dha)",
+    "keywords": [
+      "omega-3 (epa/dha)",
+      "omega 3",
+      "aceite de pescado",
+      "epa",
+      "dha",
+      "krill"
+    ],
+    "level": "VERDE",
+    "group": "suplementos"
+  },
+  {
+    "singular": "suplemento de vitamina d",
+    "keywords": [
+      "suplemento de vitamina d",
+      "vitamina d",
+      "colecalciferol",
+      "25-oh vitamina d"
+    ],
+    "level": "VERDE",
+    "group": "suplementos"
+  },
+  {
+    "singular": "champinon",
+    "keywords": [
+      "champinon",
+      "champinones",
+      "setas"
+    ],
+    "level": "AMARILLO",
+    "group": "verduras"
+  },
+  {
+    "singular": "espinaca",
+    "keywords": [
+      "espinaca",
+      "espinacas"
+    ],
+    "level": "AMARILLO",
+    "group": "verduras"
+  },
+  {
+    "singular": "esparrago",
+    "keywords": [
+      "esparrago",
+      "esparragos"
+    ],
+    "level": "AMARILLO",
+    "group": "verduras"
+  },
+  {
+    "singular": "guisante",
+    "keywords": [
+      "guisante",
+      "guisantes",
+      "arvejas",
+      "petis"
+    ],
+    "level": "AMARILLO",
+    "group": "verduras"
+  },
+  {
+    "singular": "remolacha",
+    "keywords": [
+      "remolacha",
+      "remolacha roja",
+      "betabel",
+      "beterraga"
+    ],
+    "level": "AMARILLO",
+    "group": "verduras"
+  },
+  {
+    "singular": "granada",
+    "keywords": [
+      "granada"
+    ],
+    "level": "AMARILLO",
+    "group": "frutas"
+  },
+  {
+    "singular": "higo",
+    "keywords": [
+      "higo",
+      "higos"
+    ],
+    "level": "AMARILLO",
+    "group": "frutas"
+  },
+  {
+    "singular": "mango",
+    "keywords": [
+      "mango",
+      "mangos"
+    ],
+    "level": "AMARILLO",
+    "group": "frutas"
+  },
+  {
+    "singular": "melon",
+    "keywords": [
+      "melon",
+      "melones"
+    ],
+    "level": "AMARILLO",
+    "group": "frutas"
+  },
+  {
+    "singular": "pina",
+    "keywords": [
+      "pina",
+      "anana"
+    ],
+    "level": "AMARILLO",
+    "group": "frutas"
+  },
+  {
+    "singular": "platano",
+    "keywords": [
+      "platano",
+      "platanos",
+      "banana",
+      "banano"
+    ],
+    "level": "AMARILLO",
+    "group": "frutas"
+  },
+  {
+    "singular": "sandia",
+    "keywords": [
+      "sandia",
+      "patilla"
+    ],
+    "level": "AMARILLO",
+    "group": "frutas"
+  },
+  {
+    "singular": "uva",
+    "keywords": [
+      "uva",
+      "uvas",
+      "uva blanca",
+      "uva negra"
+    ],
+    "level": "AMARILLO",
+    "group": "frutas"
+  },
+  {
+    "singular": "arroz blanco",
+    "keywords": [
+      "arroz blanco",
+      "arroz",
+      "arroz blanco redondo"
+    ],
+    "level": "AMARILLO",
+    "group": "cereales"
+  },
+  {
+    "singular": "cuscus",
+    "keywords": [
+      "cuscus",
+      "cous cous"
+    ],
+    "level": "AMARILLO",
+    "group": "cereales"
+  },
+  {
+    "singular": "harina blanca",
+    "keywords": [
+      "harina blanca",
+      "harina refinada",
+      "harina de trigo"
+    ],
+    "level": "AMARILLO",
+    "group": "cereales"
+  },
+  {
+    "singular": "mijo",
+    "keywords": [
+      "mijo",
+      "mijo perlado"
+    ],
+    "level": "AMARILLO",
+    "group": "cereales"
+  },
+  {
+    "singular": "pan blanco",
+    "keywords": [
+      "pan blanco",
+      "pan",
+      "pan de molde",
+      "baguette",
+      "barra de pan"
+    ],
+    "level": "AMARILLO",
+    "group": "cereales"
+  },
+  {
+    "singular": "pasta blanca",
+    "keywords": [
+      "pasta blanca",
+      "pasta",
+      "macarrones",
+      "espaguetis",
+      "fideos"
+    ],
+    "level": "AMARILLO",
+    "group": "cereales"
+  },
+  {
+    "singular": "polenta",
+    "keywords": [
+      "polenta",
+      "semola de maiz"
+    ],
+    "level": "AMARILLO",
+    "group": "cereales"
+  },
+  {
+    "singular": "haba seca",
+    "keywords": [
+      "haba seca",
+      "habas secas",
+      "habas"
+    ],
+    "level": "AMARILLO",
+    "group": "legumbres"
+  },
+  {
+    "singular": "boniato asado",
+    "keywords": [
+      "boniato asado",
+      "batata asada",
+      "camote asado"
+    ],
+    "level": "AMARILLO",
+    "group": "tuberculos"
+  },
+  {
+    "singular": "patata",
+    "keywords": [
+      "patata",
+      "patatas",
+      "papa",
+      "papas"
+    ],
+    "level": "AMARILLO",
+    "group": "tuberculos"
+  },
+  {
+    "singular": "anchoa",
+    "keywords": [
+      "anchoa",
+      "anchoas",
+      "boqueron",
+      "boquerones"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "atun en lata al natural",
+    "keywords": [
+      "atun en lata al natural",
+      "atun en lata",
+      "atun en conserva",
+      "atun al natural"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "atun fresco",
+    "keywords": [
+      "atun fresco",
+      "atun",
+      "atun rojo",
+      "bonito",
+      "bonito del norte"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "bacalao",
+    "keywords": [
+      "bacalao",
+      "bacalao fresco",
+      "bacalao salado",
+      "abadejo"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "boqueron",
+    "keywords": [
+      "boqueron",
+      "boquerones",
+      "anchovy"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "caballa",
+    "keywords": [
+      "caballa",
+      "caballa fresca",
+      "verdel",
+      "sarda"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "dorada",
+    "keywords": [
+      "dorada",
+      "dorada a la plancha"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "lubina",
+    "keywords": [
+      "lubina",
+      "robalo"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "mejillon",
+    "keywords": [
+      "mejillon",
+      "mejillones",
+      "mejillones al vapor"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "pez espada",
+    "keywords": [
+      "pez espada",
+      "emperador",
+      "pez espada a la plancha"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "salmon",
+    "keywords": [
+      "salmon",
+      "salmon fresco",
+      "salmon ahumado"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "sardina",
+    "keywords": [
+      "sardina",
+      "sardinas",
+      "sardinas en lata",
+      "sardina en aceite"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "trucha",
+    "keywords": [
+      "trucha",
+      "trucha arcoiris",
+      "trucha de rio"
+    ],
+    "level": "AMARILLO",
+    "group": "pescados"
+  },
+  {
+    "singular": "cerdo (lomo)",
+    "keywords": [
+      "cerdo (lomo)",
+      "lomo de cerdo",
+      "chuleta de cerdo",
+      "solomillo de cerdo"
+    ],
+    "level": "AMARILLO",
+    "group": "carnes"
+  },
+  {
+    "singular": "embutido de pavo",
+    "keywords": [
+      "embutido de pavo",
+      "fiambre de pavo",
+      "pechuga de pavo en lonchas"
+    ],
+    "level": "AMARILLO",
+    "group": "carnes"
+  },
+  {
+    "singular": "pato",
+    "keywords": [
+      "pato",
+      "magret de pato",
+      "pato asado"
+    ],
+    "level": "AMARILLO",
+    "group": "carnes"
+  },
+  {
+    "singular": "pollo con piel",
+    "keywords": [
+      "pollo con piel",
+      "pollo asado con piel",
+      "muslo de pollo con piel"
+    ],
+    "level": "AMARILLO",
+    "group": "carnes"
+  },
+  {
+    "singular": "ternera (magra)",
+    "keywords": [
+      "ternera (magra)",
+      "ternera",
+      "bistec",
+      "solomillo",
+      "vaca",
+      "res",
+      "buey",
+      "carne roja"
+    ],
+    "level": "AMARILLO",
+    "group": "carnes"
+  },
+  {
+    "singular": "leche entera",
+    "keywords": [
+      "leche entera",
+      "leche",
+      "leche de vaca entera"
+    ],
+    "level": "AMARILLO",
+    "group": "lacteos"
+  },
+  {
+    "singular": "queso curado",
+    "keywords": [
+      "queso curado",
+      "queso manchego",
+      "queso viejo",
+      "queso parmesano",
+      "queso emmental"
+    ],
+    "level": "AMARILLO",
+    "group": "lacteos"
+  },
+  {
+    "singular": "yogur azucarado",
+    "keywords": [
+      "yogur azucarado",
+      "yogur de sabores",
+      "yogur con frutas"
+    ],
+    "level": "AMARILLO",
+    "group": "lacteos"
+  },
+  {
+    "singular": "aceite de girasol",
+    "keywords": [
+      "aceite de girasol",
+      "aceite de girasol refinado",
+      "aceite de semillas"
+    ],
+    "level": "AMARILLO",
+    "group": "grasas"
+  },
+  {
+    "singular": "cacahuete",
+    "keywords": [
+      "cacahuete",
+      "cacahuetes",
+      "mani",
+      "peanuts"
+    ],
+    "level": "AMARILLO",
+    "group": "frutos_secos"
+  },
+  {
+    "singular": "refresco zero",
+    "keywords": [
+      "refresco zero",
+      "coca cola zero",
+      "zero azucar",
+      "light",
+      "refresco sin azucar"
+    ],
+    "level": "AMARILLO",
+    "group": "bebidas"
+  },
+  {
+    "singular": "ketchup",
+    "keywords": [
+      "ketchup",
+      "tomate frito",
+      "salsa de tomate"
+    ],
+    "level": "AMARILLO",
+    "group": "condimentos"
+  },
+  {
+    "singular": "mayonesa",
+    "keywords": [
+      "mayonesa",
+      "salsa mayonesa",
+      "alioli"
+    ],
+    "level": "AMARILLO",
+    "group": "condimentos"
+  },
+  {
+    "singular": "sal",
+    "keywords": [
+      "sal",
+      "sal comun",
+      "sal marina",
+      "sal yodada"
+    ],
+    "level": "AMARILLO",
+    "group": "condimentos"
+  },
+  {
+    "singular": "salsa de soja",
+    "keywords": [
+      "salsa de soja",
+      "soja",
+      "tamari",
+      "shoyu"
+    ],
+    "level": "AMARILLO",
+    "group": "condimentos"
+  },
+  {
+    "singular": "comida precocinada",
+    "keywords": [
+      "comida precocinada",
+      "precocinados",
+      "platos preparados",
+      "comida congelada",
+      "lasana preparada",
+      "croquetas industriales"
+    ],
+    "level": "AMARILLO",
+    "group": "procesados"
+  },
+  {
+    "singular": "salsa de tomate industrial",
+    "keywords": [
+      "salsa de tomate industrial",
+      "tomate frito",
+      "salsa de tomate",
+      "tomate triturado industrial"
+    ],
+    "level": "AMARILLO",
+    "group": "procesados"
+  },
+  {
+    "singular": "salsa preparada",
+    "keywords": [
+      "salsa preparada",
+      "salsas preparadas",
+      "salsa barbacoa",
+      "salsa cesar",
+      "salsa agridulce",
+      "salsa brava"
+    ],
+    "level": "AMARILLO",
+    "group": "procesados"
+  },
+  {
+    "singular": "sopa de sobre",
+    "keywords": [
+      "sopa de sobre",
+      "caldo de pastilla",
+      "caldo concentrado",
+      "sopa instantanea"
+    ],
+    "level": "AMARILLO",
+    "group": "procesados"
+  },
+  {
+    "singular": "suplemento de hierro",
+    "keywords": [
+      "suplemento de hierro",
+      "hierro",
+      "sulfato ferroso"
+    ],
+    "level": "AMARILLO",
+    "group": "suplementos"
+  },
+  {
+    "singular": "patata frita",
+    "keywords": [
+      "patata frita",
+      "patatas fritas",
+      "papas fritas",
+      "chips",
+      "patatas chips"
+    ],
+    "level": "ROJO",
+    "group": "tuberculos"
+  },
+  {
+    "singular": "calamar",
+    "keywords": [
+      "calamar",
+      "calamares",
+      "chipirones",
+      "choco"
+    ],
+    "level": "ROJO",
+    "group": "pescados"
+  },
+  {
+    "singular": "gamba",
+    "keywords": [
+      "gamba",
+      "gambas",
+      "camarones",
+      "langostinos",
+      "quisquillas"
+    ],
+    "level": "ROJO",
+    "group": "pescados"
+  },
+  {
+    "singular": "pulpo",
+    "keywords": [
+      "pulpo",
+      "pulpo cocido",
+      "octopus"
+    ],
+    "level": "ROJO",
+    "group": "pescados"
+  },
+  {
+    "singular": "bacon",
+    "keywords": [
+      "bacon",
+      "beicon",
+      "panceta ahumada"
+    ],
+    "level": "ROJO",
+    "group": "carnes"
+  },
+  {
+    "singular": "chorizo",
+    "keywords": [
+      "chorizo",
+      "chorizos",
+      "chorizo curado"
+    ],
+    "level": "ROJO",
+    "group": "carnes"
+  },
+  {
+    "singular": "cordero",
+    "keywords": [
+      "cordero",
+      "cordero lechal",
+      "pierna de cordero"
+    ],
+    "level": "ROJO",
+    "group": "carnes"
+  },
+  {
+    "singular": "costilla",
+    "keywords": [
+      "costilla",
+      "costillas",
+      "costillas de cerdo",
+      "costillar"
+    ],
+    "level": "ROJO",
+    "group": "carnes"
+  },
+  {
+    "singular": "higado",
+    "keywords": [
+      "higado",
+      "higado de ternera",
+      "higado de cerdo",
+      "pate de higado"
+    ],
+    "level": "ROJO",
+    "group": "carnes"
+  },
+  {
+    "singular": "jamon curado",
+    "keywords": [
+      "jamon curado",
+      "jamon serrano",
+      "jamon iberico",
+      "prosciutto"
+    ],
+    "level": "ROJO",
+    "group": "carnes"
+  },
+  {
+    "singular": "morcilla",
+    "keywords": [
+      "morcilla",
+      "morcillas",
+      "morcilla de burgos"
+    ],
+    "level": "ROJO",
+    "group": "carnes"
+  },
+  {
+    "singular": "panceta",
+    "keywords": [
+      "panceta",
+      "panceta de cerdo",
+      "tocineta",
+      "bacon fresco"
+    ],
+    "level": "ROJO",
+    "group": "carnes"
+  },
+  {
+    "singular": "rinon",
+    "keywords": [
+      "rinon",
+      "rinones",
+      "callos",
+      "menudillos"
+    ],
+    "level": "ROJO",
+    "group": "carnes"
+  },
+  {
+    "singular": "salchicha",
+    "keywords": [
+      "salchicha",
+      "salchichas",
+      "frankfurt",
+      "hot dog",
+      "salchichon",
+      "mortadela",
+      "fuet"
+    ],
+    "level": "ROJO",
+    "group": "carnes"
+  },
+  {
+    "singular": "aceite de coco",
+    "keywords": [
+      "aceite de coco",
+      "aceite de coco virgen",
+      "grasa de coco"
+    ],
+    "level": "ROJO",
+    "group": "grasas"
+  },
+  {
+    "singular": "manteca de cerdo",
+    "keywords": [
+      "manteca de cerdo",
+      "sain",
+      "unto",
+      "grasa de cerdo"
+    ],
+    "level": "ROJO",
+    "group": "grasas"
+  },
+  {
+    "singular": "mantequilla",
+    "keywords": [
+      "mantequilla",
+      "manteca de vaca"
+    ],
+    "level": "ROJO",
+    "group": "grasas"
+  },
+  {
+    "singular": "margarina",
+    "keywords": [
+      "margarina",
+      "margarina vegetal",
+      "margarina de untar"
+    ],
+    "level": "ROJO",
+    "group": "grasas"
+  },
+  {
+    "singular": "nata",
+    "keywords": [
+      "nata",
+      "nata liquida",
+      "nata para cocinar",
+      "nata montada",
+      "crema de leche"
+    ],
+    "level": "ROJO",
+    "group": "grasas"
+  },
+  {
+    "singular": "bebida azucarada",
+    "keywords": [
+      "bebida azucarada",
+      "refresco",
+      "refrescos",
+      "coca cola",
+      "coca-cola",
+      "fanta",
+      "sprite",
+      "zumo azucarado",
+      "gaseosa",
+      "bebida con azucar"
+    ],
+    "level": "ROJO",
+    "group": "bebidas"
+  },
+  {
+    "singular": "bebida energetica",
+    "keywords": [
+      "bebida energetica",
+      "red bull",
+      "monster",
+      "energy drink"
+    ],
+    "level": "ROJO",
+    "group": "bebidas"
+  },
+  {
+    "singular": "cerveza",
+    "keywords": [
+      "cerveza",
+      "cervezas",
+      "cerveza rubia",
+      "cerveza negra",
+      "cana",
+      "birra"
+    ],
+    "level": "ROJO",
+    "group": "bebidas"
+  },
+  {
+    "singular": "licor",
+    "keywords": [
+      "licor",
+      "licores",
+      "ginebra",
+      "whisky",
+      "ron",
+      "vodka",
+      "aguardiente"
+    ],
+    "level": "ROJO",
+    "group": "bebidas"
+  },
+  {
+    "singular": "vino tinto",
+    "keywords": [
+      "vino tinto",
+      "vino",
+      "vino blanco",
+      "copa de vino"
+    ],
+    "level": "ROJO",
+    "group": "bebidas"
+  },
+  {
+    "singular": "zumo de fruta",
+    "keywords": [
+      "zumo de fruta",
+      "zumo",
+      "zumos",
+      "jugo",
+      "jugos",
+      "zumo natural",
+      "zumo de naranja"
+    ],
+    "level": "ROJO",
+    "group": "bebidas"
+  },
+  {
+    "singular": "azucar",
+    "keywords": [
+      "azucar",
+      "azucar blanco",
+      "azucar moreno",
+      "sacarosa",
+      "panela",
+      "piloncillo"
+    ],
+    "level": "ROJO",
+    "group": "condimentos"
+  },
+  {
+    "singular": "chocolate con leche",
+    "keywords": [
+      "chocolate con leche",
+      "chocolate",
+      "bombones",
+      "chocolate blanco"
+    ],
+    "level": "ROJO",
+    "group": "condimentos"
+  },
+  {
+    "singular": "miel",
+    "keywords": [
+      "miel",
+      "miel de abeja",
+      "sirope",
+      "jarabe",
+      "melaza",
+      "agave",
+      "sirope de agave"
+    ],
+    "level": "ROJO",
+    "group": "condimentos"
+  },
+  {
+    "singular": "bolleria industrial",
+    "keywords": [
+      "bolleria industrial",
+      "bolleria",
+      "croissant",
+      "cruasan",
+      "magdalena",
+      "donut",
+      "bizcocho industrial",
+      "sobao",
+      "palmera de chocolate"
+    ],
+    "level": "ROJO",
+    "group": "procesados"
+  },
+  {
+    "singular": "cereales de desayuno azucarados",
+    "keywords": [
+      "cereales de desayuno azucarados",
+      "cereales azucarados",
+      "corn flakes",
+      "copos de maiz",
+      "cereales de desayuno",
+      "muesli azucarado"
+    ],
+    "level": "ROJO",
+    "group": "procesados"
+  },
+  {
+    "singular": "galleta",
+    "keywords": [
+      "galleta",
+      "galletas",
+      "galletas maria",
+      "galletas de chocolate",
+      "cookies"
+    ],
+    "level": "ROJO",
+    "group": "procesados"
+  },
+  {
+    "singular": "helado",
+    "keywords": [
+      "helado",
+      "helados",
+      "helado de crema",
+      "polo",
+      "sorbete industrial"
+    ],
+    "level": "ROJO",
+    "group": "procesados"
+  },
+  {
+    "singular": "pizza industrial",
+    "keywords": [
+      "pizza industrial",
+      "pizza",
+      "pizzas",
+      "pizza congelada"
+    ],
+    "level": "ROJO",
+    "group": "procesados"
+  },
+  {
+    "singular": "snack de bolsa",
+    "keywords": [
+      "snack de bolsa",
+      "snacks",
+      "patatas fritas de bolsa",
+      "ganchitos",
+      "cortezas",
+      "aperitivos",
+      "nachos"
+    ],
+    "level": "ROJO",
+    "group": "procesados"
+  },
+  {
+    "singular": "espirulina",
+    "keywords": [
+      "espirulina",
+      "chlorella",
+      "clorela",
+      "algas en polvo"
+    ],
+    "level": "ROJO",
+    "group": "suplementos"
+  },
+  {
+    "singular": "levadura nutricional",
+    "keywords": [
+      "levadura nutricional",
+      "levadura de cerveza",
+      "extracto de levadura",
+      "marmite"
+    ],
+    "level": "ROJO",
+    "group": "suplementos"
+  }
+]

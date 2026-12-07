@@ -1,0 +1,75 @@
+# NutriControl
+
+Aplicación Android de apoyo a la lectura de etiquetas alimentarias mediante OCR
+y código de barras. No es una herramienta diagnóstica: las valoraciones son
+orientativas y deben contrastarse con un profesional sanitario.
+
+## Requisitos
+
+- JDK 21
+- Android SDK con compileSdk 37
+- Un dispositivo o emulador Android 6.0+ (API 23)
+
+## Compilar
+
+```powershell
+cd "G:\-IA-\QUE COMER\Nutri-Control\NutriControl"
+.\gradlew.bat :app:assembleDebug
+```
+
+El APK queda en:
+
+```text
+app\build\outputs\apk\debug\NutriControl-arm64-v8a.apk
+```
+
+Para release se necesitan las credenciales de firma:
+
+```powershell
+$env:NUTRICONTROL_STORE_PASSWORD = "..."
+$env:NUTRICONTROL_KEY_PASSWORD = "..."
+.\gradlew.bat :app:assembleRelease
+```
+
+## Instalar
+
+```powershell
+adb install -r app\build\outputs\apk\debug\NutriControl-arm64-v8a.apk
+```
+
+Una instalación limpia (borra los datos locales) es:
+
+```powershell
+adb uninstall com.nutricontrol.app
+adb install app\build\outputs\apk\debug\NutriControl-arm64-v8a.apk
+```
+
+## Tests
+
+Unitarios:
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest
+```
+
+Instrumentación (requiere dispositivo/emulador):
+
+```powershell
+.\gradlew.bat :app:connectedDebugAndroidTest
+```
+
+## Datos clínicos
+
+- La app no incluye analíticas de ninguna persona.
+- El historial se importa manualmente con `perfil_personal.json` desde el
+  proyecto Estudio Clínico.
+- `android:allowBackup="false"`: la base de datos clínica no se envía a la nube.
+- La base de datos local es `nutricontrol_database` y contiene perfil, historial
+  de escaneos, ajustes del semáforo e historial clínico importado.
+
+## Versión
+
+- `versionCode`: 3
+- `versionName`: 1.0.1
+
+Los esquemas de Room se guardan en `app/schemas/`.

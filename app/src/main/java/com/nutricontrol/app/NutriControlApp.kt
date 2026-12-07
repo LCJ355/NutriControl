@@ -1,0 +1,2337 @@
+package com.nutricontrol.app
+
+import android.app.Activity
+import android.net.Uri
+import android.content.Intent
+import android.provider.Settings
+import android.widget.Toast
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.Preview
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.view.PreviewView
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LocalFlorist
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.WaterDrop
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
+import com.nutricontrol.app.data.ActivityLevel
+import com.nutricontrol.app.data.ClinicalProfileSuggestions
+import com.nutricontrol.app.data.MedicalCondition
+import com.nutricontrol.app.data.NutriControlDatabase
+import com.nutricontrol.app.data.ProductHistoryEntity
+import com.nutricontrol.app.data.UserProfileEntity
+import com.nutricontrol.app.camera.BarcodeScannerPreview
+import com.nutricontrol.app.camera.CameraPreviewWithCapture
+import com.nutricontrol.app.camera.OcrHelper
+import com.nutricontrol.app.camera.rememberImageCaptureController
+import com.nutricontrol.app.audio.MorsePlayer
+import com.nutricontrol.app.engine.FullAnalysis
+import com.nutricontrol.app.engine.MorseFeedback
+import com.nutricontrol.app.engine.NutritionEngine
+import com.nutricontrol.app.engine.ProductInfo
+import com.nutricontrol.app.viewmodel.MainViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nutricontrol.app.ui.GreenSuccess
+import com.nutricontrol.app.ui.HarleyOrange
+import com.nutricontrol.app.ui.OrangeWarning
+import com.nutricontrol.app.ui.RedError
+import com.nutricontrol.app.ui.components.AnalysisSectionCard
+import com.nutricontrol.app.ui.components.FeatureCard
+import com.nutricontrol.app.ui.components.MorseResultBanner
+import com.nutricontrol.app.ui.components.NutrientBar
+import com.nutricontrol.app.ui.components.RecommendationCard
+import com.nutricontrol.app.ui.components.ResultBadge
+import com.nutricontrol.app.ui.HistorialClinicoCard
+import com.nutricontrol.app.ui.InstruccionesScreen
+import com.nutricontrol.app.ui.RestrictionsScreen
+import com.nutricontrol.app.ui.SemaphoreScreen
+import com.nutricontrol.app.ui.MensajeImportacion
+import com.nutricontrol.app.viewmodel.EstudioClinicoViewModel
+import com.nutricontrol.app.viewmodel.ImportSelection
+import com.nutricontrol.app.ui.RestrictionsResultCard
+import com.nutricontrol.app.ui.ShareAnalysisButton
+import com.google.mlkit.vision.barcode.BarcodeScannerOptions
+import com.google.mlkit.vision.barcode.BarcodeScanning
+import com.google.mlkit.vision.barcode.common.Barcode
+import kotlinx.coroutines.launch
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+@Composable
+fun NutriControlApp(cameraPermissionGranted: Boolean) {
+    val viewModel: MainViewModel = viewModel()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    val estudioViewModel: EstudioClinicoViewModel = viewModel()
+    val estudio by estudioViewModel.estado.collectAsStateWithLifecycle()
+    val seleccionImportacion by estudioViewModel.seleccion.collectAsStateWithLifecycle()
+    val mensajeImportacion by estudioViewModel.mensaje.collectAsStateWithLifecycle()
+
+    var screen by rememberSaveable(
+        stateSaver = Saver(
+            save = { it.name },
+            restore = { AppScreen.valueOf(it) }
+        )
+    ) { mutableStateOf(AppScreen.Home) }
+    var selectedTab by rememberSaveable { mutableStateOf(0) }
+
+    // Destino al que vuelve el boton atras. Se recuerda en los pasos en los que
+    // no basta con una regla fija: Result se alcanza tanto desde Inicio como
+    // desde Historial, y volver siempre a Inicio perderia el sitio del usuario.
+    var volverA by rememberSaveable(
+        stateSaver = Saver(
+            save = { it?.name.orEmpty() },
+            restore = { if (it.isBlank()) null else AppScreen.valueOf(it) }
+        )
+    ) { mutableStateOf<AppScreen?>(null) }
+
+    val bottomBarScreens = setOf(
+        AppScreen.Home, AppScreen.ScannerOptions, AppScreen.History, AppScreen.Profile
+    )
+
+    val detailScreens = setOf(
+        AppScreen.Scanner, AppScreen.OcrEdit, AppScreen.Analyzing, AppScreen.Result,
+        AppScreen.Barcode, AppScreen.BarcodeResult
+    )
+
+    // Pantallas que son destino de una pestana: al pulsar atras desde ellas se
+    // vuelve a Inicio en lugar de cerrar la aplicacion.
+    val pantallasPestana = setOf(
+        AppScreen.ScannerOptions, AppScreen.History, AppScreen.Profile
+    )
+
+    fun syncTabFromScreen(s: AppScreen) {
+        selectedTab = when (s) {
+            AppScreen.Home -> 0
+            AppScreen.ScannerOptions, AppScreen.Scanner, AppScreen.OcrEdit,
+            AppScreen.Analyzing, AppScreen.Result, AppScreen.Barcode, AppScreen.BarcodeResult -> 1
+            AppScreen.History -> 2
+            AppScreen.Profile, AppScreen.Restrictions, AppScreen.Semaphore -> 3
+            // Las instrucciones se abren desde Inicio y no son una pestana.
+            AppScreen.Instructions -> 0
+        }
+    }
+
+    val showBottomBar = screen in bottomBarScreens || screen in detailScreens
+
+    // Boton atras del sistema. Antes no se interceptaba, asi que Android cerraba la
+    // activity desde cualquier pantalla. Ahora se navega hacia atras y solo se sale
+    // desde Inicio, con una segunda pulsacion como confirmacion.
+    //
+    // Se registra un OnBackPressedCallback en lugar de usar BackHandler: para salir
+    // hay que llamar a finish(). Volver a invocar el despachador desde dentro
+    // reentraria en este mismo callback y provocaria un StackOverflowError.
+    var ultimaPulsacionAtras by remember { mutableLongStateOf(0L) }
+    val contexto = LocalContext.current
+    val despachadorAtras = checkNotNull(LocalOnBackPressedDispatcherOwner.current) {
+        "Se esperaba un OnBackPressedDispatcherOwner en el contexto de la aplicacion"
+    }.onBackPressedDispatcher
+
+    val retroceso = remember {
+        object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val destino = volverA
+                volverA = null
+                when {
+                    destino != null -> {
+                        screen = destino
+                        syncTabFromScreen(destino)
+                    }
+                    screen == AppScreen.Restrictions || screen == AppScreen.Semaphore -> {
+                        screen = AppScreen.Profile
+                        selectedTab = 3
+                    }
+                    screen in pantallasPestana -> {
+                        screen = AppScreen.Home
+                        selectedTab = 0
+                    }
+                    else -> {
+                        val ahora = System.currentTimeMillis()
+                        if (ahora - ultimaPulsacionAtras < 2000L) {
+                            // Se cierra la activity directamente; volver a invocar el
+                            // despachador reentraria en este callback.
+                            (contexto as? Activity)?.finish()
+                        } else {
+                            ultimaPulsacionAtras = ahora
+                            Toast.makeText(
+                                contexto,
+                                "Pulsa atras otra vez para salir",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // El callback permanece siempre activo, tambien en Inicio: si se desactiva,
+    // Android aplica su comportamiento por defecto y cierra la activity a la
+    // primera pulsacion, que es justo lo que se quiere evitar.
+    DisposableEffect(despachadorAtras) {
+        despachadorAtras.addCallback(retroceso)
+        onDispose { retroceso.remove() }
+    }
+
+    Scaffold(
+        bottomBar = {
+            if (showBottomBar) {
+                NavigationBar {
+                    val items = listOf(
+                        Triple("Inicio", Icons.Default.Home, 0),
+                        Triple("Escanear", Icons.Default.QrCodeScanner, 1),
+                        Triple("Historial", Icons.Default.History, 2),
+                        Triple("Perfil", Icons.Default.Person, 3)
+                    )
+                    items.forEach { (label, icon, index) ->
+                        NavigationBarItem(
+                            icon = { Icon(icon, contentDescription = label) },
+                            label = { Text(label) },
+                            selected = selectedTab == index,
+                            onClick = {
+                                selectedTab = index
+                                screen = when (index) {
+                                    0 -> AppScreen.Home
+                                    1 -> AppScreen.ScannerOptions
+                                    2 -> AppScreen.History
+                                    else -> AppScreen.Profile
+                                }
+                            }
+                        )
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        when (screen) {
+            AppScreen.Home -> HomeScreen(
+                cameraPermissionGranted = cameraPermissionGranted,
+                onScan = {
+                    screen = AppScreen.ScannerOptions
+                    selectedTab = 1
+                },
+                onScanBarcode = {
+                    volverA = AppScreen.Home
+                    screen = AppScreen.Barcode
+                },
+                onOpenProfile = {
+                    screen = AppScreen.Profile
+                    selectedTab = 3
+                },
+                onOpenHistory = {
+                    screen = AppScreen.History
+                    selectedTab = 2
+                },
+                onOpenInstructions = {
+                    volverA = AppScreen.Home
+                    screen = AppScreen.Instructions
+                },
+                onOpenResult = {
+                    // Puede abrirse desde Inicio o desde Historial: se recuerda cual.
+                    volverA = AppScreen.Home
+                    screen = AppScreen.Result
+                },
+                analysis = state.analysis,
+                modifier = Modifier.padding(innerPadding)
+            )
+
+            AppScreen.ScannerOptions -> ScannerOptionsScreen(
+                cameraPermissionGranted = cameraPermissionGranted,
+                onScanLabel = { screen = AppScreen.Scanner },
+                onScanBarcode = {
+                    volverA = AppScreen.ScannerOptions
+                    screen = AppScreen.Barcode
+                },
+                modifier = Modifier.padding(innerPadding)
+            )
+
+            // Las pantallas de detalle reciben el padding del Scaffold: sin el, la
+            // barra de navegacion inferior se dibuja ENCIMA de su contenido y tapa
+            // los botones (en Escanear, "Capturar" quedaba inalcanzable).
+            //
+            // Las dos pantallas de camara solo reservan el padding inferior: la
+            // vista previa sigue a sangre por arriba y los controles quedan justo
+            // sobre la barra.
+            AppScreen.Scanner -> ScannerScreen(
+                onBack = { screen = AppScreen.ScannerOptions },
+                onOcrReady = { text ->
+                    viewModel.setOcrText(text)
+                    screen = AppScreen.OcrEdit
+                },
+                modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+            )
+
+            AppScreen.OcrEdit -> OcrEditScreen(
+                initialText = state.ocrText,
+                onBack = { screen = AppScreen.Scanner },
+                onAnalyze = { correctedText ->
+                    viewModel.clearAnalysis()
+                    viewModel.analyzeOcrText(correctedText)
+                    screen = AppScreen.Analyzing
+                },
+                modifier = Modifier.padding(innerPadding)
+            )
+
+            AppScreen.Analyzing -> {
+                LaunchedEffect(state.analysis) {
+                    if (state.analysis != null) {
+                        screen = AppScreen.Result
+                    }
+                }
+                AnalyzingScreen(
+                    modifier = Modifier.padding(innerPadding),
+                    errorMessage = state.errorMessage,
+                    onBack = {
+                        viewModel.clearError()
+                        screen = AppScreen.OcrEdit
+                    }
+                )
+            }
+
+            AppScreen.Result -> ResultScreen(
+                result = state.analysis,
+                onBack = {
+                    val destino = volverA ?: AppScreen.Home
+                    volverA = null
+                    screen = destino
+                    syncTabFromScreen(destino)
+                },
+                modifier = Modifier.padding(innerPadding)
+            )
+
+            AppScreen.Profile -> ProfileScreen(
+                initialProfile = state.profile,
+                profileLoaded = state.profileLoaded,
+                sugerencias = estudio.sugerencias,
+                seleccion = seleccionImportacion,
+                cargandoSugerencias = estudio.cargando,
+                historialImportado = estudio.historialImportado,
+                nombreArchivoHistorial = estudio.nombreArchivo,
+                historialImportadoEl = estudio.importadoEl,
+                resumenHistorial = estudio.activo.profileSummary,
+                mensaje = mensajeImportacion,
+                onAlternarCondicion = estudioViewModel::alternarCondicion,
+                onAplicarSeleccion = { estudioViewModel.aplicarSeleccion(state.profile) },
+                onImportarHistorial = estudioViewModel::importarHistorial,
+                onOlvidarHistorial = estudioViewModel::olvidarHistorial,
+                onLimpiarMensaje = estudioViewModel::limpiarMensaje,
+                onBack = { screen = AppScreen.Home },
+                onOpenRestrictions = { screen = AppScreen.Restrictions },
+                onOpenSemaphore = { screen = AppScreen.Semaphore },
+                onSave = { updated ->
+                    viewModel.saveProfile(updated)
+                    screen = AppScreen.Home
+                    selectedTab = 0
+                },
+                modifier = Modifier.padding(innerPadding)
+            )
+
+            AppScreen.Semaphore -> SemaphoreScreen(
+                resuelto = estudio.resuelto,
+                cargando = estudio.cargando,
+                personalizado = estudio.personalizado,
+                mensaje = mensajeImportacion,
+                onOcultar = estudioViewModel::ocultarEntrada,
+                onRestaurar = estudioViewModel::restaurarEntrada,
+                onAnadir = estudioViewModel::anadirEntrada,
+                onEliminarPropia = estudioViewModel::eliminarEntradaPropia,
+                onRestablecer = estudioViewModel::restablecerAjustes,
+                onLimpiarMensaje = estudioViewModel::limpiarMensaje,
+                onImportarHistorial = estudioViewModel::importarHistorial,
+                onBack = { screen = AppScreen.Profile },
+                modifier = Modifier.padding(innerPadding)
+            )
+
+            AppScreen.Restrictions -> RestrictionsScreen(
+                initialProfile = state.profile,
+                profileLoaded = state.profileLoaded,
+                catalogoAditivos = estudio.activo.additives,
+                sugerencias = estudio.sugerencias,
+                seleccion = seleccionImportacion,
+                cargandoSugerencias = estudio.cargando,
+                historialImportado = estudio.historialImportado,
+                nombreArchivoHistorial = estudio.nombreArchivo,
+                historialImportadoEl = estudio.importadoEl,
+                resumenHistorial = estudio.activo.profileSummary,
+                mensaje = mensajeImportacion,
+                onAlternarAlimento = estudioViewModel::alternarAlimento,
+                onAlternarAditivo = estudioViewModel::alternarAditivo,
+                onAlternarAlergeno = estudioViewModel::alternarAlergeno,
+                onAplicarSeleccion = { estudioViewModel.aplicarSeleccion(state.profile) },
+                onImportarHistorial = estudioViewModel::importarHistorial,
+                onOlvidarHistorial = estudioViewModel::olvidarHistorial,
+                onLimpiarMensaje = estudioViewModel::limpiarMensaje,
+                onBack = { screen = AppScreen.Profile },
+                onSave = { updated ->
+                    viewModel.saveProfile(updated)
+                    screen = AppScreen.Profile
+                },
+                modifier = Modifier.padding(innerPadding)
+            )
+
+            AppScreen.Barcode -> BarcodeScannerScreen(
+                onBack = {
+                    val destino = volverA ?: AppScreen.Home
+                    volverA = null
+                    screen = destino
+                    syncTabFromScreen(destino)
+                },
+                onProductFound = { info ->
+                    viewModel.clearAnalysis()
+                    viewModel.analyzeBarcodeProduct(info)
+                    screen = AppScreen.BarcodeResult
+                },
+                modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+            )
+
+            AppScreen.BarcodeResult -> BarcodeResultScreen(
+                product = state.productInfo,
+                result = state.analysis,
+                onBack = {
+                    val destino = volverA ?: AppScreen.Home
+                    volverA = null
+                    screen = destino
+                    syncTabFromScreen(destino)
+                },
+                modifier = Modifier.padding(innerPadding)
+            )
+
+            AppScreen.History -> HistoryScreen(
+                history = state.history,
+                onBack = { screen = AppScreen.Home },
+                onViewItem = { item ->
+                    viewModel.openHistoryItem(item)
+                    volverA = AppScreen.History
+                    screen = AppScreen.Result
+                },
+                onDeleteItem = { item ->
+                    viewModel.deleteHistoryItem(item)
+                },
+                onClearAll = {
+                    viewModel.clearHistory()
+                },
+                modifier = Modifier.padding(innerPadding)
+            )
+
+            AppScreen.Instructions -> InstruccionesScreen(
+                version = BuildConfig.VERSION_NAME,
+                onBack = {
+                    screen = AppScreen.Home
+                    selectedTab = 0
+                },
+                modifier = Modifier.padding(innerPadding)
+            )
+        }
+    }
+}
+
+private enum class AppScreen {
+    Home, ScannerOptions, Scanner, OcrEdit, Analyzing, Result, Profile, Barcode, BarcodeResult, History,
+    Restrictions, Semaphore, Instructions
+}
+
+/**
+ * Importación de condiciones detectadas en el Estudio Clínico.
+ *
+ * Ofrece cada hallazgo analítico por separado y exige marcarlo y pulsar el botón:
+ * la app nunca declara una enfermedad ni añade nada sin confirmación. El texto de
+ * cada sugerencia describe el dato analítico, no un diagnóstico.
+ */
+@Composable
+private fun EstudioClinicoCondicionesSection(
+    sugerencias: ClinicalProfileSuggestions,
+    seleccion: ImportSelection,
+    cargando: Boolean,
+    historialImportado: Boolean,
+    yaEnPerfil: (String) -> Boolean,
+    onAlternar: (String) -> Unit,
+    onAplicar: () -> Unit
+) {
+    if (cargando) return
+    // Sin historial importado no hay nada que sugerir: las condiciones salen de
+    // las analíticas, y la app no trae las de nadie.
+    if (!historialImportado || sugerencias.condiciones.isEmpty()) return
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = "Detectado en tus analiticas (${sugerencias.condiciones.size})",
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            text = sugerencias.avisoImportacion,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(Modifier.height(8.dp))
+
+        sugerencias.condiciones.forEach { sugerida ->
+            val yaEsta = yaEnPerfil(sugerida.etiqueta)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 2.dp),
+                verticalAlignment = Alignment.Top
+            ) {
+                Checkbox(
+                    checked = yaEsta || seleccion.condiciones.contains(sugerida.id),
+                    enabled = !yaEsta,
+                    onCheckedChange = { onAlternar(sugerida.id) }
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = sugerida.etiqueta,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                    Text(
+                        text = sugerida.detalle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = sugerida.nota,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
+                    )
+                    if (yaEsta) {
+                        Text(
+                            text = "Ya esta en tu perfil",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = GreenSuccess
+                        )
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(
+            onClick = onAplicar,
+            enabled = seleccion.condiciones.isNotEmpty(),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Text(
+                if (seleccion.condiciones.isNotEmpty())
+                    "Anadir ${seleccion.condiciones.size} a enfermedades conocidas"
+                else
+                    "Anadir a enfermedades conocidas"
+            )
+        }
+    }
+}
+
+@Composable
+private fun HomeScreen(
+    cameraPermissionGranted: Boolean,
+    onScan: () -> Unit,
+    onScanBarcode: () -> Unit,
+    onOpenProfile: () -> Unit,
+    onOpenHistory: () -> Unit,
+    onOpenInstructions: () -> Unit,
+    analysis: FullAnalysis?,
+    onOpenResult: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    Column(
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState())
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            MaterialTheme.colorScheme.primary,
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
+                        )
+                    )
+                )
+                .padding(horizontal = 24.dp, vertical = 32.dp)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Icon(
+                    imageVector = Icons.Default.LocalFlorist,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(40.dp)
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "NutriControl",
+                    color = HarleyOrange,
+                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold)
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "Analizador de composición de preparados alimenticios",
+                    color = Color.White.copy(alpha = 0.85f),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center
+                )
+            }
+            // La version es pulsable: abre las instrucciones. Es el sitio donde
+            // cualquiera la busca, y evita tener que explicarla por separado.
+            Surface(
+                onClick = onOpenInstructions,
+                shape = RoundedCornerShape(20.dp),
+                color = Color.White.copy(alpha = 0.18f),
+                modifier = Modifier.align(Alignment.TopEnd)
+            ) {
+                Text(
+                    text = shortVersionLabel(),
+                    color = Color.White,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                )
+            }
+        }
+
+        if (!cameraPermissionGranted) {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                colors = CardDefaults.cardColors(containerColor = OrangeWarning.copy(alpha = 0.15f))
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.CameraAlt,
+                            contentDescription = null,
+                            tint = OrangeWarning,
+                            modifier = Modifier.size(28.dp)
+                        )
+                        Text(
+                            text = "La camara necesita permiso para escanear etiquetas.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    TextButton(
+                        onClick = {
+                            val intent = Intent(
+                                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.parse("package:${context.packageName}")
+                            )
+                            context.startActivity(intent)
+                        }
+                    ) {
+                        Text("Abrir ajustes de la app")
+                    }
+                }
+            }
+        }
+
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(
+                text = "Acciones rapidas",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(bottom = 4.dp)
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                FeatureCard(
+                    title = "Escanear etiqueta",
+                    subtitle = "Captura texto con OCR",
+                    icon = Icons.Default.CameraAlt,
+                    onClick = onScan,
+                    enabled = cameraPermissionGranted,
+                    modifier = Modifier.weight(1f)
+                )
+                FeatureCard(
+                    title = "Codigo de barras",
+                    subtitle = "Busca en Open Food Facts",
+                    icon = Icons.Default.QrCodeScanner,
+                    onClick = onScanBarcode,
+                    enabled = cameraPermissionGranted,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                FeatureCard(
+                    title = "Historial",
+                    subtitle = "Ver escaneos previos",
+                    icon = Icons.Default.History,
+                    onClick = onOpenHistory,
+                    modifier = Modifier.weight(1f)
+                )
+                FeatureCard(
+                    title = "Perfil",
+                    subtitle = "Configurar datos",
+                    icon = Icons.Default.Person,
+                    onClick = onOpenProfile,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            if (analysis != null) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "Ultimo analisis",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surface
+                    ),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            ResultBadge(label = analysis.overallLabel)
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = analysis.scannedWith,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        OutlinedButton(onClick = onOpenResult) {
+                            Text("Ver")
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ScannerOptionsScreen(
+    cameraPermissionGranted: Boolean,
+    onScanLabel: () -> Unit,
+    onScanBarcode: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Text(
+            text = "Escanear",
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.padding(top = 16.dp)
+        )
+        Text(
+            text = "Elige un metodo de escaneo",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        FeatureCard(
+            title = "Escanear etiqueta",
+            subtitle = "Captura texto de la etiqueta con la camara y analizala con OCR",
+            icon = Icons.Default.CameraAlt,
+            onClick = onScanLabel,
+            enabled = cameraPermissionGranted
+        )
+        FeatureCard(
+            title = "Escanear codigo de barras",
+            subtitle = "Detecta el codigo de barras y busca la informacion nutricional",
+            icon = Icons.Default.QrCodeScanner,
+            onClick = onScanBarcode,
+            enabled = cameraPermissionGranted
+        )
+        if (!cameraPermissionGranted) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "Necesitas conceder permiso de camara para usar el escaneo.",
+                style = MaterialTheme.typography.bodySmall,
+                color = OrangeWarning
+            )
+        }
+    }
+}
+
+@Composable
+private fun ScannerScreen(
+    onBack: () -> Unit,
+    onOcrReady: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val captureController = rememberImageCaptureController()
+    val scope = rememberCoroutineScope()
+    var processing by rememberSaveable { mutableStateOf(false) }
+    var cameraReady by remember { mutableStateOf(false) }
+    var message by rememberSaveable { mutableStateOf("Coloca la etiqueta dentro del encuadre.") }
+
+    Box(modifier = modifier.fillMaxSize()) {
+        CameraPreviewWithCapture(
+            controller = captureController,
+            modifier = Modifier.fillMaxSize(),
+            onReady = { cameraReady = true },
+            onError = { message = it }
+        )
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(32.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(200.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color.Transparent)
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(200.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color.Black.copy(alpha = 0.4f))
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(200.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(2.dp)
+                        .background(GreenSuccess)
+                        .align(Alignment.TopCenter)
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(2.dp)
+                        .background(GreenSuccess)
+                        .align(Alignment.BottomCenter)
+                )
+                Box(
+                    modifier = Modifier
+                        .width(2.dp)
+                        .fillMaxHeight()
+                        .background(GreenSuccess)
+                        .align(Alignment.CenterStart)
+                )
+                Box(
+                    modifier = Modifier
+                        .width(2.dp)
+                        .fillMaxHeight()
+                        .background(GreenSuccess)
+                        .align(Alignment.CenterEnd)
+                )
+                Text(
+                    text = "Etiqueta aqui",
+                    color = Color.White.copy(alpha = 0.7f),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp)
+                )
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomCenter)
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))
+                .padding(16.dp)
+        ) {
+            Text(message, style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                OutlinedButton(onClick = onBack, enabled = !processing) {
+                    Text("Atras")
+                }
+
+                Button(
+                    modifier = Modifier.weight(1f),
+                    enabled = cameraReady && !processing,
+                    onClick = {
+                        processing = true
+                        message = "Leyendo etiqueta..."
+                        captureController.capture(
+                            context = context,
+                            onCaptured = { uri ->
+                                OcrHelper.runOcr(context, uri) { text ->
+                                    processing = false
+                                    runCatching { uri.path?.let { File(it).delete() } }
+                                    scope.launch { MorsePlayer.play(MorseFeedback.forScan(text)) }
+                                    onOcrReady(text)
+                                }
+                            },
+                            onError = { error ->
+                                processing = false
+                                message = error
+                            }
+                        )
+                    }
+                ) {
+                    if (processing) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(24.dp),
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Text("Capturar")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OcrEditScreen(
+    initialText: String,
+    onBack: () -> Unit,
+    onAnalyze: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var editedText by rememberSaveable(initialText) { mutableStateOf(initialText) }
+
+    Column(
+        modifier = modifier.fillMaxSize().padding(20.dp)
+    ) {
+        Text("Texto reconocido", style = MaterialTheme.typography.headlineMedium)
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Puedes corregir el texto antes de analizarlo.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(Modifier.height(16.dp))
+
+        OutlinedTextField(
+            value = editedText,
+            onValueChange = { editedText = it },
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            label = { Text("Texto OCR") },
+            minLines = 10,
+            shape = RoundedCornerShape(12.dp)
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            OutlinedButton(
+                onClick = onBack,
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text("Atras")
+            }
+
+            Button(
+                modifier = Modifier.weight(1f),
+                onClick = { if (editedText.isNotBlank()) onAnalyze(editedText) },
+                enabled = editedText.isNotBlank(),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text("Analizar")
+            }
+        }
+    }
+}
+
+@Composable
+private fun AnalyzingScreen(
+    modifier: Modifier = Modifier,
+    errorMessage: String? = null,
+    onBack: () -> Unit = {}
+) {
+    if (errorMessage != null) {
+        Column(
+            modifier = modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                "No se pudo completar el análisis",
+                style = MaterialTheme.typography.headlineSmall,
+                color = RedError,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(12.dp))
+            Text(
+                errorMessage,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(20.dp))
+            Button(onClick = onBack, shape = RoundedCornerShape(12.dp)) {
+                Text("Volver")
+            }
+        }
+        return
+    }
+
+    val infiniteTransition = rememberInfiniteTransition(label = "analyzing")
+    val progress by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1500, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "progress"
+    )
+    val dotCount by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 3f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1200, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "dots"
+    )
+
+    Column(
+        modifier = modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(modifier = Modifier.size(80.dp), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(
+                progress = { progress },
+                modifier = Modifier.size(80.dp),
+                color = MaterialTheme.colorScheme.primary,
+                strokeWidth = 6.dp
+            )
+            Icon(
+                imageVector = Icons.Default.LocalFlorist,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(36.dp)
+            )
+        }
+        Spacer(Modifier.height(24.dp))
+        val dots = ".".repeat(dotCount.toInt())
+        Text(
+            "Analizando$dots",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Medium
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "Procesando informacion nutricional",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun ResultScreen(
+    result: FullAnalysis?,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    LaunchedEffect(result?.timestamp) {
+        result?.let { MorsePlayer.play(MorseFeedback.forResult(it)) }
+    }
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp)
+    ) {
+        Text("Resultado del analisis", style = MaterialTheme.typography.headlineMedium)
+        Spacer(Modifier.height(16.dp))
+
+        if (result == null) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+            ) {
+                Text(
+                    "No hay ningun analisis disponible.",
+                    modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
+        } else {
+            MorseResultBanner(
+                signal = MorseFeedback.forResult(result),
+                reasons = result.recommendation.reasons
+            )
+
+            Spacer(Modifier.height(16.dp))
+
+            RecommendationCard(recommendation = result.recommendation)
+
+            Spacer(Modifier.height(16.dp))
+
+            AnalysisSectionCard(
+                title = "Glucosa",
+                label = result.glucose.label,
+                icon = Icons.Default.WaterDrop
+            ) {
+                result.glucose.carbs?.let { NutrientBar(label = "Hidratos de carbono", value = it) }
+                Spacer(Modifier.height(8.dp))
+                result.glucose.sugars?.let { NutrientBar(label = "Azucares", value = it) }
+                Spacer(Modifier.height(8.dp))
+                result.glucose.fiber?.let { NutrientBar(label = "Fibra", value = it) }
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = result.glucose.reason,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            Spacer(Modifier.height(12.dp))
+
+            AnalysisSectionCard(
+                title = "Acido urico",
+                label = result.uricAcid.label,
+                icon = Icons.Default.Favorite
+            ) {
+                Text(
+                    text = result.uricAcid.reason,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            Spacer(Modifier.height(12.dp))
+
+            RestrictionsResultCard(result = result)
+
+            Spacer(Modifier.height(24.dp))
+
+            if (result.scannedWith.isNotEmpty()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (result.scannedWith == "OCR") Icons.Default.CameraAlt else Icons.Default.QrCodeScanner,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            "Escaneado con: ${result.scannedWith}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
+            }
+
+            ShareAnalysisButton(
+                context = androidx.compose.ui.platform.LocalContext.current,
+                result = result,
+                productName = null
+            )
+            Spacer(Modifier.height(8.dp))
+
+            Button(
+                onClick = onBack,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text("Volver al inicio")
+            }
+        }
+    }
+}
+
+private fun formatVal(v: Double): String {
+    return if (v == v.toLong().toDouble()) v.toLong().toString() else "%.1f".format(v)
+}
+
+private fun shortVersionLabel(): String {
+    val parts = BuildConfig.VERSION_NAME.split(".")
+    return "V-" + parts.take(2).joinToString(".")
+}
+
+@Composable
+private fun BarcodeScannerScreen(
+    onBack: () -> Unit,
+    onProductFound: (ProductInfo) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    var message by rememberSaveable { mutableStateOf("Apunta la camara al codigo de barras.") }
+    var scanning by rememberSaveable { mutableStateOf(true) }
+    val scope = rememberCoroutineScope()
+
+    Box(modifier = modifier.fillMaxSize()) {
+        BarcodeScannerPreview(
+            enabled = scanning,
+            modifier = Modifier.fillMaxSize(),
+            onBarcodeDetected = { raw ->
+                if (scanning) {
+                    scanning = false
+                    val code = extractBarcodeFromQr(raw)
+                    message = "Codigo detectado: $code"
+                    scope.launch {
+                        message = "Buscando producto $code..."
+                        val cacheDao = NutriControlDatabase.getDatabase(context).cachedProductDao()
+                        val product = OpenFoodFactsApi.lookupBarcode(code, cacheDao)
+                        scope.launch { MorsePlayer.play(MorseFeedback.forScan(product.found)) }
+                        onProductFound(product)
+                    }
+                }
+            },
+            onError = { message = it }
+        )
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(40.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(120.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color.Black.copy(alpha = 0.4f))
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(2.dp)
+                        .background(GreenSuccess)
+                        .align(Alignment.TopCenter)
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(2.dp)
+                        .background(GreenSuccess)
+                        .align(Alignment.BottomCenter)
+                )
+                Box(
+                    modifier = Modifier
+                        .width(2.dp)
+                        .fillMaxHeight()
+                        .background(GreenSuccess)
+                        .align(Alignment.CenterStart)
+                )
+                Box(
+                    modifier = Modifier
+                        .width(2.dp)
+                        .fillMaxHeight()
+                        .background(GreenSuccess)
+                        .align(Alignment.CenterEnd)
+                )
+                Text(
+                    text = "Codigo de barras aqui",
+                    color = Color.White.copy(alpha = 0.7f),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp)
+                )
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomCenter)
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))
+                .padding(16.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (!scanning) {
+                    CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                }
+                Text(message, style = MaterialTheme.typography.bodyMedium)
+            }
+            Spacer(Modifier.height(12.dp))
+            OutlinedButton(onClick = onBack, shape = RoundedCornerShape(12.dp)) {
+                Text("Atras")
+            }
+        }
+    }
+}
+
+@Composable
+private fun BarcodeResultScreen(
+    product: ProductInfo?,
+    result: FullAnalysis?,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    LaunchedEffect(result?.timestamp) {
+        result?.let { MorsePlayer.play(MorseFeedback.forResult(it)) }
+    }
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp)
+    ) {
+        Text("Resultado por codigo de barras", style = MaterialTheme.typography.headlineMedium)
+        Spacer(Modifier.height(16.dp))
+
+        if (product == null) {
+            Text("No hay datos disponibles.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.QrCodeScanner,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Column {
+                        Text("Codigo de barras", style = MaterialTheme.typography.labelMedium)
+                        Text(product.barcode, style = MaterialTheme.typography.titleMedium)
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(12.dp))
+
+            if (!product.found) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = RedError.copy(alpha = 0.1f))
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            "Producto no encontrado",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = RedError
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            product.error ?: "Este codigo no esta en la base de datos de Open Food Facts.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            } else {
+                product.productName?.let { name ->
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text("Producto", style = MaterialTheme.typography.labelMedium)
+                            Text(name, style = MaterialTheme.typography.titleMedium)
+                            product.brands?.let {
+                                Text(
+                                    "Marca: $it",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                }
+
+                product.nutriscoreGrade?.let { grade ->
+                    val gradeLabel = when (grade.lowercase()) {
+                        "a" -> "A - Excelente"
+                        "b" -> "B - Bueno"
+                        "c" -> "C - Regular"
+                        "d" -> "D - Malo"
+                        "e" -> "E - Muy mala"
+                        else -> grade.uppercase()
+                    }
+                    val gradeColor = when (grade.lowercase()) {
+                        "a", "b" -> GreenSuccess
+                        "c" -> OrangeWarning
+                        else -> RedError
+                    }
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = gradeColor.copy(alpha = 0.1f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.BarChart,
+                                contentDescription = null,
+                                tint = gradeColor,
+                                modifier = Modifier.size(28.dp)
+                            )
+                            Column {
+                                Text("Nutri-Score", style = MaterialTheme.typography.labelMedium)
+                                Text(
+                                    gradeLabel,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = gradeColor
+                                )
+                                Text(
+                                    "Calificacion de la A (mejor) a la E (peor). Definida por el Gobierno de Francia y adoptada por la Union Europea.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                product.lastModified?.let { millis ->
+                                    Spacer(Modifier.height(4.dp))
+                                    val fecha = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+                                        .format(Date(millis))
+                                    Text(
+                                        "Basado en los datos del producto, editados por ultima vez el $fecha en Open Food Facts.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                }
+
+                if (result != null) {
+                    MorseResultBanner(
+                        signal = MorseFeedback.forResult(result),
+                        reasons = result.recommendation.reasons
+                    )
+                    Spacer(Modifier.height(12.dp))
+
+                    RecommendationCard(recommendation = result.recommendation)
+                    Spacer(Modifier.height(12.dp))
+
+                    AnalysisSectionCard(
+                        title = "Glucosa",
+                        label = result.glucose.label,
+                        icon = Icons.Default.WaterDrop
+                    ) {
+                        result.glucose.carbs?.let { NutrientBar(label = "Hidratos de carbono", value = it) }
+                        Spacer(Modifier.height(8.dp))
+                        result.glucose.sugars?.let { NutrientBar(label = "Azucares", value = it) }
+                        Spacer(Modifier.height(8.dp))
+                        result.glucose.fiber?.let { NutrientBar(label = "Fibra", value = it) }
+                        Spacer(Modifier.height(12.dp))
+                        Text(
+                            text = result.glucose.reason,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Spacer(Modifier.height(12.dp))
+
+                    AnalysisSectionCard(
+                        title = "Acido urico",
+                        label = result.uricAcid.label,
+                        icon = Icons.Default.Favorite
+                    ) {
+                        Text(
+                            text = result.uricAcid.reason,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Spacer(Modifier.height(12.dp))
+
+                    RestrictionsResultCard(result = result)
+                }
+
+                if (product.nutrimentsPer100g.isNotEmpty()) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text(
+                                "Informacion nutricional (por 100 g)",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Spacer(Modifier.height(12.dp))
+
+                            val labels = listOf(
+                                Triple("energy-kcal", "Energia", "kcal"),
+                                Triple("carbohydrates", "Hidratos de carbono", "g"),
+                                Triple("sugars", "Azucares", "g"),
+                                Triple("fiber", "Fibra", "g"),
+                                Triple("proteins", "Proteinas", "g"),
+                                Triple("fat", "Grasas", "g"),
+                                Triple("saturated-fat", "Grasas saturadas", "g"),
+                                Triple("trans-fat", "Grasas trans", "g"),
+                                Triple("salt", "Sal", "g"),
+                                Triple("sodium", "Sodio", "mg")
+                            )
+
+                            for ((key, label, unidad) in labels) {
+                                product.nutrimentsPer100g[key]?.let { value ->
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(vertical = 4.dp),
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text(label, style = MaterialTheme.typography.bodyMedium)
+                                        Text(
+                                            "${formatVal(value)} $unidad",
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.Medium
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(20.dp))
+            if (result != null) {
+                ShareAnalysisButton(
+                    context = androidx.compose.ui.platform.LocalContext.current,
+                    result = result,
+                    productName = product.productName
+                )
+                Spacer(Modifier.height(8.dp))
+            }
+            Button(
+                onClick = onBack,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text("Volver al inicio")
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ProfileScreen(
+    initialProfile: UserProfileEntity?,
+    profileLoaded: Boolean,
+    sugerencias: ClinicalProfileSuggestions,
+    seleccion: ImportSelection,
+    cargandoSugerencias: Boolean,
+    historialImportado: Boolean,
+    nombreArchivoHistorial: String,
+    historialImportadoEl: Long,
+    resumenHistorial: String,
+    mensaje: String?,
+    onAlternarCondicion: (String) -> Unit,
+    onAplicarSeleccion: () -> Unit,
+    onImportarHistorial: (android.net.Uri) -> Unit,
+    onOlvidarHistorial: () -> Unit,
+    onLimpiarMensaje: () -> Unit,
+    onBack: () -> Unit,
+    onOpenRestrictions: () -> Unit,
+    onOpenSemaphore: () -> Unit,
+    onSave: (UserProfileEntity) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    if (!profileLoaded) {
+        Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
+        }
+        return
+    }
+    val profile = initialProfile ?: UserProfileEntity()
+    var name by rememberSaveable(profile.name) { mutableStateOf(profile.name) }
+    var weight by rememberSaveable(profile.weight) { mutableStateOf(profile.weight.toString()) }
+    var height by rememberSaveable(profile.height) { mutableStateOf(profile.height.toString()) }
+    var activityLevel by rememberSaveable(profile.activityLevel.name) {
+        mutableStateOf(profile.activityLevel)
+    }
+    val conditions = rememberSaveable(
+        saver = listSaver(
+            save = { it.map(MedicalCondition::name) },
+            restore = { nombres -> nombres.map(MedicalCondition::valueOf).toMutableStateList() }
+        )
+    ) { profile.conditions.toMutableStateList() }
+    val customConditions = rememberSaveable(
+        saver = listSaver(
+            save = { it.toList() },
+            restore = { valores -> valores.toMutableStateList() }
+        )
+    ) { profile.customConditions.toMutableStateList() }
+
+    // La importación desde el Estudio Clínico escribe directamente en el perfil
+    // guardado, así que la lista local se sincroniza para que el usuario vea lo
+    // que acaba de añadir sin salir de la pantalla.
+    LaunchedEffect(profile.customConditions, profile.conditions) {
+        val nuevas = profile.customConditions.filterNot { nueva ->
+            customConditions.any { it.equals(nueva, ignoreCase = true) }
+        }
+        customConditions.addAll(nuevas)
+        conditions.clear()
+        conditions.addAll(profile.conditions)
+    }
+    var newConditionText by rememberSaveable { mutableStateOf("") }
+    var activityExpanded by rememberSaveable { mutableStateOf(false) }
+
+    Column(
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState())
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            MaterialTheme.colorScheme.primary,
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
+                        )
+                    )
+                )
+                .padding(horizontal = 24.dp, vertical = 28.dp)
+        ) {
+            Column {
+                Text(
+                    text = "Perfil personal",
+                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                    color = Color.White
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "Configura tus datos para un analisis mas preciso",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White.copy(alpha = 0.85f)
+                )
+            }
+        }
+
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Datos personales", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(12.dp))
+                    OutlinedTextField(
+                        value = name,
+                        onValueChange = { name = it },
+                        label = { Text("Nombre") },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        singleLine = true
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        OutlinedTextField(
+                            value = weight,
+                            onValueChange = { weight = it },
+                            label = { Text("Peso (kg)") },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp),
+                            singleLine = true
+                        )
+                        OutlinedTextField(
+                            value = height,
+                            onValueChange = { height = it },
+                            label = { Text("Altura (cm)") },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp),
+                            singleLine = true
+                        )
+                    }
+                    val peso = weight.toDoubleOrNull()
+                    val altura = height.toDoubleOrNull()
+                    if (peso != null && altura != null && altura > 0) {
+                        val imc = peso / ((altura / 100.0) * (altura / 100.0))
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "IMC orientativo: %.1f".format(imc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Actividad fisica", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(12.dp))
+                    ExposedDropdownMenuBox(
+                        expanded = activityExpanded,
+                        onExpandedChange = { activityExpanded = it }
+                    ) {
+                        OutlinedTextField(
+                            value = activityLevel.name.replace("_", " ").lowercase()
+                                .replaceFirstChar { it.uppercase() },
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text("Nivel de actividad") },
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = activityExpanded) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                        ExposedDropdownMenu(
+                            expanded = activityExpanded,
+                            onDismissRequest = { activityExpanded = false }
+                        ) {
+                            ActivityLevel.entries.forEach { level ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            level.name.replace("_", " ").lowercase()
+                                                .replaceFirstChar { it.uppercase() }
+                                        )
+                                    },
+                                    onClick = {
+                                        activityLevel = level
+                                        activityExpanded = false
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Condiciones medicas", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(8.dp))
+                    MedicalCondition.entries.forEach { condition ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 2.dp)
+                        ) {
+                            Checkbox(
+                                checked = conditions.contains(condition),
+                                onCheckedChange = { checked ->
+                                    if (checked) conditions.add(condition)
+                                    else conditions.remove(condition)
+                                }
+                            )
+                            Text(
+                                condition.name.replace("_", " ").lowercase()
+                                    .replaceFirstChar { it.uppercase() }
+                            )
+                        }
+                    }
+                }
+            }
+
+            HistorialClinicoCard(
+                historialImportado = historialImportado,
+                nombreArchivo = nombreArchivoHistorial,
+                importadoEl = historialImportadoEl,
+                resumen = resumenHistorial,
+                onImportar = onImportarHistorial,
+                onOlvidar = onOlvidarHistorial
+            )
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Enfermedades conocidas", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "Agrega condiciones o enfermedades actuales para un analisis mas preciso",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(12.dp))
+
+                    MensajeImportacion(mensaje = mensaje, onDescartar = onLimpiarMensaje)
+
+                    EstudioClinicoCondicionesSection(
+                        sugerencias = sugerencias,
+                        seleccion = seleccion,
+                        cargando = cargandoSugerencias,
+                        historialImportado = historialImportado,
+                        yaEnPerfil = { etiqueta ->
+                            customConditions.any { it.equals(etiqueta, ignoreCase = true) }
+                        },
+                        onAlternar = onAlternarCondicion,
+                        onAplicar = onAplicarSeleccion
+                    )
+
+                    Spacer(Modifier.height(12.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedTextField(
+                            value = newConditionText,
+                            onValueChange = { newConditionText = it },
+                            label = { Text("Ej: Asma, Colesterol alto...") },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp),
+                            singleLine = true
+                        )
+                        Button(
+                            onClick = {
+                                val trimmed = newConditionText.trim()
+                                if (trimmed.isNotEmpty() && !customConditions.contains(trimmed)) {
+                                    customConditions.add(trimmed)
+                                    newConditionText = ""
+                                }
+                            },
+                            enabled = newConditionText.trim().isNotEmpty(),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("+")
+                        }
+                    }
+                    if (customConditions.isNotEmpty()) {
+                        Spacer(Modifier.height(12.dp))
+                        customConditions.forEach { condition ->
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 2.dp)
+                            ) {
+                                Text(
+                                    text = condition,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                IconButton(
+                                    onClick = { customConditions.remove(condition) }
+                                ) {
+                                    Text(
+                                        "X",
+                                        color = MaterialTheme.colorScheme.error,
+                                        style = MaterialTheme.typography.labelLarge
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Sistema de recomendacion", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "Segun tus enfermedades conocidas, cada producto analizado se clasifica con estos colores:",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    RecommendationLegendRow(
+                        color = GreenSuccess,
+                        title = "Recomendado",
+                        subtitle = "Apto para tu perfil"
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    RecommendationLegendRow(
+                        color = OrangeWarning,
+                        title = "Restringir",
+                        subtitle = "Consumir con moderacion o en raciones pequenas"
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    RecommendationLegendRow(
+                        color = RedError,
+                        title = "No recomendado",
+                        subtitle = "Evitar por incompatibilidad con tu perfil"
+                    )
+                }
+            }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                onClick = onOpenRestrictions
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.BarChart,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Restricciones alimentarias",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        val restrictionCount = profile.selectedAllergenIds.size +
+                            profile.bannedAdditiveCodes.size +
+                            profile.bannedIngredients.size +
+                            profile.enabledNutrientLimits.size
+                        Text(
+                            text = if (restrictionCount > 0)
+                                "$restrictionCount restriccion activa"
+                            else
+                                "Alergenos, aditivos, ingredientes y limites",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Text(
+                        text = ">",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                onClick = onOpenSemaphore
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(GreenSuccess.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.LocalFlorist,
+                            contentDescription = null,
+                            tint = GreenSuccess,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Semáforo de alimentos",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = if (historialImportado) {
+                                "Verde, amarillo y rojo ajustados a tu historial clinico"
+                            } else {
+                                "Catalogo general de alimentos, aditivos, colorantes y edulcorantes"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Text(
+                        text = ">",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                OutlinedButton(
+                    onClick = onBack,
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("Atras")
+                }
+                Button(
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        val condicionesParaGuardar =
+                            if (conditions.any { it != MedicalCondition.NINGUNO }) {
+                                conditions.filter { it != MedicalCondition.NINGUNO }
+                            } else {
+                                conditions.toList()
+                            }
+                        onSave(
+                            profile.copy(
+                                name = name,
+                                weight = weight.toDoubleOrNull() ?: profile.weight,
+                                height = height.toDoubleOrNull() ?: profile.height,
+                                activityLevel = activityLevel,
+                                conditions = condicionesParaGuardar,
+                                customConditions = customConditions.toList()
+                            )
+                        )
+                    },
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("Guardar")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecommendationLegendRow(
+    color: Color,
+    title: String,
+    subtitle: String
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            modifier = Modifier
+                .size(16.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(color)
+        )
+        Spacer(Modifier.width(12.dp))
+        Column {
+            Text(
+                title,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium
+            )
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+private fun HistoryScreen(
+    history: List<ProductHistoryEntity>,
+    onBack: () -> Unit,
+    onViewItem: (ProductHistoryEntity) -> Unit,
+    onDeleteItem: (ProductHistoryEntity) -> Unit,
+    onClearAll: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var showClearDialog by rememberSaveable { mutableStateOf(false) }
+
+    Column(modifier = modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            MaterialTheme.colorScheme.primary,
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
+                        )
+                    )
+                )
+                .padding(horizontal = 24.dp, vertical = 28.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text(
+                        text = "Historial",
+                        style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                        color = Color.White
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = "${history.size} escaneos",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White.copy(alpha = 0.85f)
+                    )
+                }
+                if (history.isNotEmpty()) {
+                    TextButton(onClick = { showClearDialog = true }) {
+                        Text("Vaciar", color = Color.White)
+                    }
+                }
+            }
+        }
+
+        if (history.isEmpty()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(32.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Icon(
+                    imageVector = Icons.Default.History,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                    modifier = Modifier.size(64.dp)
+                )
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    "No hay productos en el historial.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "Escanea un producto para verlo aqui.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    textAlign = TextAlign.Center
+                )
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 16.dp, bottom = 80.dp)
+            ) {
+                items(history, key = { it.id }) { item ->
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        onClick = { onViewItem(item) },
+                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(
+                                        if (item.overallLabel == "SIN ALERTAS")
+                                            GreenSuccess.copy(alpha = 0.15f)
+                                        else
+                                            RedError.copy(alpha = 0.15f)
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = if (item.overallLabel == "SIN ALERTAS")
+                                        Icons.Default.LocalFlorist
+                                    else
+                                        Icons.Default.Favorite,
+                                    contentDescription = null,
+                                    tint = if (item.overallLabel == "SIN ALERTAS")
+                                        GreenSuccess
+                                    else
+                                        RedError,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    item.productName.ifEmpty {
+                                        item.barcode.ifEmpty { "Sin nombre" }
+                                    },
+                                    style = MaterialTheme.typography.titleSmall
+                                )
+                                if (item.brand.isNotEmpty()) {
+                                    Text(
+                                        item.brand,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                val date = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
+                                    .format(Date(item.scanDate))
+                                Text(date, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f))
+                            }
+                            ResultBadge(label = item.overallLabel)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showClearDialog) {
+        AlertDialog(
+            onDismissRequest = { showClearDialog = false },
+            title = { Text("Vaciar historial") },
+            text = {
+                Text("Se eliminaran todos los productos del historial. Esta accion no se puede deshacer.")
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    onClearAll()
+                    showClearDialog = false
+                }) {
+                    Text("Vaciar", color = RedError)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showClearDialog = false }) {
+                    Text("Cancelar")
+                }
+            }
+        )
+    }
+}
+
+private fun extractBarcodeFromQr(raw: String): String {
+    val barcodePatterns = listOf(
+        Regex("""openfoodfacts\.org/product/(\d+)"""),
+        Regex("""world\.openfoodfacts\.org/product/(\d+)"""),
+        Regex("""/product/(\d+)"""),
+        Regex("""(\d{8,14})""")
+    )
+    for (pattern in barcodePatterns) {
+        val match = pattern.find(raw)
+        if (match != null) return match.groupValues[1]
+    }
+    return raw
+}
+

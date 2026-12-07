@@ -1,0 +1,4699 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07 11:33:32",
+  "source": "Catalogo base (criterios publicados, sin datos de paciente)",
+  "disclaimer": "Catalogo de alimentos, aditivos, colorantes y edulcorantes con su valoracion orientativa (verde: recomendado, amarillo: restringir, rojo: evitar), construida a partir de criterios publicados (ADA, ESC/EAS, EULAR, EFSA, IARC). Esta version NO esta personalizada: importa tu historial clinico desde el proyecto Estudio Clinico para ajustarla a tus analiticas. No es una herramienta diagnostica ni sustituye la indicacion medica.",
+  "personalizado": false,
+  "criteria": [
+    {
+      "key": "gluco_alto",
+      "label": "Índice/carga glucémica alta",
+      "description": "Eleva la glucosa postprandial de forma marcada; relevante con glucemia alterada en ayunas.",
+      "trait": "glucemia"
+    },
+    {
+      "key": "gluco_medio",
+      "label": "Índice glucémico medio",
+      "description": "Impacto glucémico intermedio: depende de la ración y del resto del plato.",
+      "trait": "glucemia"
+    },
+    {
+      "key": "gluco_bajo",
+      "label": "Índice glucémico bajo",
+      "description": "Impacto glucémico bajo; elección preferente en este perfil.",
+      "trait": "glucemia"
+    },
+    {
+      "key": "fructosa",
+      "label": "Fructosa libre",
+      "description": "La fructosa añadida eleva triglicéridos y favorece el hígado graso; no aplica a la fruta entera.",
+      "trait": "lipidos"
+    },
+    {
+      "key": "sfa_alto",
+      "label": "Grasa saturada alta",
+      "description": "Principal modulador dietético del LDL; el perfil tiene LDL máximo de 177 mg/dL.",
+      "trait": "lipidos"
+    },
+    {
+      "key": "trans",
+      "label": "Grasas trans",
+      "description": "Suben el LDL y bajan el HDL; el peor perfil graso posible.",
+      "trait": "lipidos"
+    },
+    {
+      "key": "colesterol_alto",
+      "label": "Colesterol dietético alto",
+      "description": "Impacto menor que la grasa saturada, pero relevante en alimentos que suman ambos.",
+      "trait": "lipidos"
+    },
+    {
+      "key": "colesterol_medio",
+      "label": "Colesterol dietético moderado",
+      "description": "El colesterol de la dieta apenas modifica el LDL plasmático en la mayoría de personas.",
+      "trait": "lipidos"
+    },
+    {
+      "key": "fibra_alta",
+      "label": "Fibra alta",
+      "description": "Modera la glucemia y reduce la absorción de colesterol.",
+      "trait": "glucemia"
+    },
+    {
+      "key": "omega3",
+      "label": "Omega-3 EPA/DHA",
+      "description": "Reduce triglicéridos y marcadores inflamatorios.",
+      "trait": "inflamacion"
+    },
+    {
+      "key": "antiinflamatorio",
+      "label": "Efecto antiinflamatorio",
+      "description": "Favorable con PCR en riesgo cardiovascular medio e inflamación de bajo grado.",
+      "trait": "inflamacion"
+    },
+    {
+      "key": "inflamatorio",
+      "label": "Efecto proinflamatorio",
+      "description": "Puede agravar la inflamación de bajo grado ya detectada.",
+      "trait": "inflamacion"
+    },
+    {
+      "key": "purinas_baja",
+      "label": "Purinas bajas",
+      "description": "Aporte de purinas que no compromete el control del ácido úrico.",
+      "trait": "urico"
+    },
+    {
+      "key": "purinas_media",
+      "label": "Purinas medias",
+      "description": "Aporte intermedio de purinas: válido con ración controlada y sin acumular varias fuentes el mismo día.",
+      "trait": "urico"
+    },
+    {
+      "key": "purinas_alta",
+      "label": "Purinas altas",
+      "description": "Elevan el ácido úrico; el perfil llegó a 7,7 mg/dL, aunque el último valor es 5,8 mg/dL.",
+      "trait": "urico"
+    },
+    {
+      "key": "purinas_muy_alta",
+      "label": "Purinas muy altas",
+      "description": "Aporte de purinas que puede desencadenar hiperuricemia o crisis de gota.",
+      "trait": "urico"
+    },
+    {
+      "key": "sodio_alto",
+      "label": "Sodio alto",
+      "description": "Contribuye a la presión arterial; el límite de referencia es 5 g de sal al día.",
+      "trait": "electrolitos"
+    },
+    {
+      "key": "alcohol",
+      "label": "Alcohol",
+      "description": "Eleva triglicéridos, ácido úrico y grasa hepática con independencia de la dosis mínima.",
+      "trait": "lipidos"
+    },
+    {
+      "key": "ultraprocesado",
+      "label": "Ultraprocesado",
+      "description": "Matriz alimentaria degradada, con aditivos y baja saciedad por caloría.",
+      "trait": "inflamacion"
+    },
+    {
+      "key": "vitamina_d",
+      "label": "Aporte de vitamina D",
+      "description": "Relevante porque la vitamina D está en 18,1 ng/mL (insuficiencia).",
+      "trait": "vitamina_d"
+    },
+    {
+      "key": "hierro_heme",
+      "label": "Hierro hemo",
+      "description": "Alta biodisponibilidad; con ferritina en rango no conviene un aporte extra.",
+      "trait": "hierro"
+    },
+    {
+      "key": "edulcorante_artificial",
+      "label": "Edulcorante artificial",
+      "description": "Se ha descrito efecto sobre la microbiota y la tolerancia a la glucosa.",
+      "trait": "glucemia"
+    }
+  ],
+  "foods": [
+    {
+      "name": "Acelga",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "antiinflamatorio"
+      ],
+      "reason": "Muy baja carga glucémica y rica en fibra, potasio y folato; no agrava ningún factor de riesgo metabólico.",
+      "portion": "Libre, al menos 2 raciones al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "acelga|acelgas"
+    },
+    {
+      "name": "Ajo",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Compuestos organosulfurados con efecto favorable sobre el perfil lipídico y la inflamación.",
+      "portion": "1-2 dientes al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "ajo"
+    },
+    {
+      "name": "Alcachofa",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Fibra (inulina) que modula la respuesta glucémica y el colesterol.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "alcachofa|alcachofas"
+    },
+    {
+      "name": "Apio",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Bajo aporte calórico y glucémico; ayuda al control de la ingesta.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [
+        "celery"
+      ],
+      "keywords": "apio"
+    },
+    {
+      "name": "Berenjena",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "antiinflamatorio"
+      ],
+      "reason": "Fibra soluble y antocianinas; reduce la absorción de colesterol.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "berenjena"
+    },
+    {
+      "name": "Brócoli",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "antiinflamatorio"
+      ],
+      "reason": "Crucífera con sulforafano; bajo índice glucémico y alto aporte de fibra.",
+      "portion": "Libre, 3-4 raciones por semana",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "brocoli|brecol"
+    },
+    {
+      "name": "Calabacín",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Baja carga glucémica; buena base para sustituir hidratos refinados en el plato.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "calabacin|zucchini"
+    },
+    {
+      "name": "Calabaza",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_medio",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico medio pero carga glucémica baja por su contenido en agua y fibra.",
+      "portion": "Libre, vigilando la ración si se combina con otros hidratos",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "calabaza"
+    },
+    {
+      "name": "Cardo",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Fibra y potasio con aporte glucémico mínimo.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "cardo"
+    },
+    {
+      "name": "Cebolla",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Quercetina con efecto favorable sobre lípidos e inflamación.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "cebolla"
+    },
+    {
+      "name": "Col",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Crucífera de bajo índice glucémico y buena densidad de fibra.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "col|repollo|coles"
+    },
+    {
+      "name": "Coliflor",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Sustituto directo de hidratos refinados con carga glucémica muy baja.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "coliflor"
+    },
+    {
+      "name": "Endibia",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Aporta inulina y volumen sin carga glucémica relevante.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "endibia|endivias|escarola"
+    },
+    {
+      "name": "Judía verde",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Vaina de bajo aporte glucémico y buena fibra; distinta de la judía seca.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "judia verde|judias verdes|ejotes|chauchas"
+    },
+    {
+      "name": "Lechuga",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Aporte glucémico insignificante; base ideal para ensaladas.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "lechuga"
+    },
+    {
+      "name": "Nabo",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Crucífera de bajo índice glucémico.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "nabo"
+    },
+    {
+      "name": "Pepino",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Muy bajo aporte glucémico y calórico.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "pepino"
+    },
+    {
+      "name": "Pimiento",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Alto en vitamina C y carotenoides; aporte glucémico mínimo.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "pimiento|pimientos|pimiento rojo|pimiento verde"
+    },
+    {
+      "name": "Puerro",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Inulina y fibra soluble con efecto favorable sobre la glucemia.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "puerro"
+    },
+    {
+      "name": "Tomate",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Licopeno y bajo índice glucémico; el tomate triturado conserva el efecto.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "tomate|tomates"
+    },
+    {
+      "name": "Zanahoria",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_medio",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico medio-alto pero carga glucémica baja en ración normal; cruda es más favorable.",
+      "portion": "Libre, preferible cruda o al vapor",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "zanahoria|zanahorias"
+    },
+    {
+      "name": "Aguacate",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "antiinflamatorio"
+      ],
+      "reason": "Grasa monoinsaturada, fibra y potasio; sube el HDL y no eleva la glucemia de forma relevante.",
+      "portion": "1/2 - 1 pieza al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "aguacate|aguacates|palta"
+    },
+    {
+      "name": "Arándano",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio",
+        "gluco_bajo"
+      ],
+      "reason": "Antocianinas con efecto antiinflamatorio y carga glucémica muy baja.",
+      "portion": "1 ración al día (150 g)",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "arandano|arandanos|blueberry"
+    },
+    {
+      "name": "Cereza",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "antiinflamatorio"
+      ],
+      "reason": "Carga glucémica baja (índice ≈22) y antocianinas; también favorece el ácido úrico.",
+      "portion": "1 ración al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "cereza|cerezas|picota"
+    },
+    {
+      "name": "Ciruela",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico bajo (≈40) con efecto laxante por fibra.",
+      "portion": "1-2 piezas al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "ciruela|ciruelas"
+    },
+    {
+      "name": "Frambuesa",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "fibra_alta"
+      ],
+      "reason": "Muy baja carga glucémica y altísimo contenido en fibra.",
+      "portion": "1 ración al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "frambuesa|frambuesas"
+    },
+    {
+      "name": "Fresa",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "antiinflamatorio"
+      ],
+      "reason": "Índice glucémico bajo (≈41) y vitamina C.",
+      "portion": "1 ración al día (150-200 g)",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "fresa|fresas|freson"
+    },
+    {
+      "name": "Kiwi",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico bajo (≈50) y buena fibra; útil para el tránsito intestinal.",
+      "portion": "1-2 piezas al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "kiwi|kivis"
+    },
+    {
+      "name": "Limón",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo"
+      ],
+      "reason": "Ácido cítrico que reduce el índice glucémico del plato; aporte de azúcar mínimo.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "limon|limones"
+    },
+    {
+      "name": "Mandarina",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico bajo (≈42); mejor la pieza entera que el zumo.",
+      "portion": "1-2 piezas al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "mandarina|mandarinas|clementina"
+    },
+    {
+      "name": "Manzana",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico bajo (≈36) y pectina; la pieza entera con piel es la mejor forma.",
+      "portion": "1-2 piezas al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "manzana|manzanas"
+    },
+    {
+      "name": "Melocotón",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo"
+      ],
+      "reason": "Índice glucémico bajo (≈42); buena opción de fruta de hueso.",
+      "portion": "1-2 piezas al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "melocoton|melocotones|durazno|duraznos"
+    },
+    {
+      "name": "Naranja",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico bajo (≈43); la fibra de la pieza modera el azúcar, el zumo no.",
+      "portion": "1-2 piezas al día, mejor enteras",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "naranja|naranjas"
+    },
+    {
+      "name": "Nectarina",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo"
+      ],
+      "reason": "Índice glucémico bajo con buen aporte de potasio.",
+      "portion": "1-2 piezas al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "nectarina|nectarinas|pavia"
+    },
+    {
+      "name": "Papaya",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "fibra_alta"
+      ],
+      "reason": "Carga glucémica baja e índice glucémico moderado-bajo.",
+      "portion": "1 ración al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "papaya|papayas|mamon"
+    },
+    {
+      "name": "Pera",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico bajo (≈38) y fibra soluble.",
+      "portion": "1-2 piezas al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "pera|peras"
+    },
+    {
+      "name": "Arroz integral",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_medio",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico más bajo que el blanco por la fibra y el salvado; mejor aún basmati integral.",
+      "portion": "1 ración al día (50-60 g en crudo)",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "arroz integral|arroz basmati integral"
+    },
+    {
+      "name": "Avena",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_bajo"
+      ],
+      "reason": "Betaglucanos que reducen el LDL y moderan la glucemia; es el cereal con mejor perfil cardiometabólico.",
+      "portion": "40-60 g al día",
+      "alternatives": "",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "avena|copos de avena|avena integral"
+    },
+    {
+      "name": "Cebada",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_bajo"
+      ],
+      "reason": "Betaglucanos y fibra insoluble; uno de los cereales con menor índice glucémico.",
+      "portion": "1 ración al día",
+      "alternatives": "",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "cebada|cebada perlada"
+    },
+    {
+      "name": "Centeno",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_medio"
+      ],
+      "reason": "Pan de centeno integral con índice glucémico menor que el de trigo refinado.",
+      "portion": "1-2 rebanadas al día",
+      "alternatives": "",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "centeno|pan de centeno"
+    },
+    {
+      "name": "Espelta",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_medio"
+      ],
+      "reason": "Variedad de trigo con más fibra y minerales; el pan integral de espelta es una buena opción.",
+      "portion": "1-2 raciones al día",
+      "alternatives": "",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "espelta|espelta integral|pan de espelta"
+    },
+    {
+      "name": "Harina integral",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_medio"
+      ],
+      "reason": "Conserva el salvado y el germen, con más fibra y menor respuesta glucémica.",
+      "portion": "Como base habitual",
+      "alternatives": "",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "harina integral|harina de trigo integral"
+    },
+    {
+      "name": "Pan integral",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_medio"
+      ],
+      "reason": "Con harina 100 % integral aporta fibra que modera la glucemia y reduce el LDL.",
+      "portion": "2-3 rebanadas al día (mejor de centeno o espelta)",
+      "alternatives": "",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "pan integral|pan integral 100%|pan de trigo integral"
+    },
+    {
+      "name": "Pasta integral",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_medio"
+      ],
+      "reason": "Más fibra y menor índice glucémico que la pasta refinada; cocida al dente es aún mejor.",
+      "portion": "1 ración al día (60-70 g en crudo)",
+      "alternatives": "",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "pasta integral|espaguetis integrales"
+    },
+    {
+      "name": "Quinoa",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico bajo (≈53 con carga baja), proteína completa y fibra; cereal de elección.",
+      "portion": "1 ración al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "quinoa|quinua"
+    },
+    {
+      "name": "Salvado de avena",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Concentrado de betaglucanos; reduce el LDL de forma dosis-dependiente.",
+      "portion": "10-20 g al día",
+      "alternatives": "",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "salvado de avena|salvado"
+    },
+    {
+      "name": "Trigo sarraceno",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico bajo (≈54 con carga baja) y sin gluten.",
+      "portion": "1 ración al día",
+      "alternatives": "",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "trigo sarraceno|alforfon|buckwheat"
+    },
+    {
+      "name": "Alubia",
+      "group": "legumbres",
+      "groupLabel": "Legumbres",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_bajo",
+        "purinas_media"
+      ],
+      "reason": "Índice glucémico bajo (≈31) y fibra abundante; sus purinas medias no elevan el ácido úrico como las carnes o el marisco.",
+      "portion": "3-4 raciones por semana",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "alubia|alubias|judias blancas|frijoles|porotos|caraotas"
+    },
+    {
+      "name": "Garbanzo",
+      "group": "legumbres",
+      "groupLabel": "Legumbres",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_bajo",
+        "purinas_media"
+      ],
+      "reason": "Índice glucémico bajo (≈28); efecto favorable sobre glucemia y lípidos y purinas de comportamiento distinto a las de origen animal.",
+      "portion": "3-4 raciones por semana",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "garbanzo|garbanzos"
+    },
+    {
+      "name": "Guisante seco",
+      "group": "legumbres",
+      "groupLabel": "Legumbres",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_bajo",
+        "purinas_media"
+      ],
+      "reason": "Alto en fibra y proteína vegetal, con carga glucémica baja.",
+      "portion": "2-3 raciones por semana",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "guisante seco|guisantes secos|arvejas secas"
+    },
+    {
+      "name": "Lenteja",
+      "group": "legumbres",
+      "groupLabel": "Legumbres",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_bajo",
+        "purinas_media"
+      ],
+      "reason": "Índice glucémico bajo (≈29) y gran aporte de fibra y folato; las legumbres no se asocian a crisis de gota pese a sus purinas medias.",
+      "portion": "3-4 raciones por semana",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "lenteja|lentejas|lenteja pardina"
+    },
+    {
+      "name": "Soja",
+      "group": "legumbres",
+      "groupLabel": "Legumbres",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "gluco_bajo"
+      ],
+      "reason": "Proteína vegetal completa con carga glucémica baja; las habas de soja son distintas de la soja texturizada.",
+      "portion": "2-3 raciones por semana",
+      "alternatives": "",
+      "allergens": [
+        "soybeans"
+      ],
+      "keywords": "soja|edamame|habas de soja"
+    },
+    {
+      "name": "Tofu",
+      "group": "legumbres",
+      "groupLabel": "Legumbres",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo"
+      ],
+      "reason": "Proteína vegetal sin purinas altas ni grasa saturada; buen sustituto de la carne.",
+      "portion": "2-3 raciones por semana",
+      "alternatives": "",
+      "allergens": [
+        "soybeans"
+      ],
+      "keywords": "tofu|tofu firme"
+    },
+    {
+      "name": "Batata",
+      "group": "tuberculos",
+      "groupLabel": "Tubérculos",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_medio",
+        "fibra_alta"
+      ],
+      "reason": "Índice glucémico moderado (≈50-63 según cocción) con buena fibra y betacarotenos; mejor cocida y enfriada.",
+      "portion": "1 ración, 2-3 veces por semana",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "batata|boniato|camote|batatas|sweet potato"
+    },
+    {
+      "name": "Lenguado",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "SAFE",
+      "criteria": [
+        "purinas_baja",
+        "omega3"
+      ],
+      "reason": "Pescado blanco con purinas bajas (≈113 mg/100 g) y buena digestibilidad; base proteica segura en hiperuricemia.",
+      "portion": "2 raciones por semana",
+      "alternatives": "",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "lenguado|lenguado a la plancha|sole"
+    },
+    {
+      "name": "Merluza",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "SAFE",
+      "criteria": [
+        "purinas_baja",
+        "omega3"
+      ],
+      "reason": "Pescado blanco de purinas bajas (≈108 mg/100 g) y bajo en grasa saturada; base proteica segura.",
+      "portion": "2-3 raciones por semana",
+      "alternatives": "",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "merluza|merluza fresca|pescadilla"
+    },
+    {
+      "name": "Rape",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "SAFE",
+      "criteria": [
+        "purinas_baja",
+        "omega3"
+      ],
+      "reason": "Pescado blanco de bajo contenido graso y purinas bajas (≈112 mg/100 g).",
+      "portion": "1-2 raciones por semana",
+      "alternatives": "",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "rape|rape fresco|monkfish"
+    },
+    {
+      "name": "Conejo",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "SAFE",
+      "criteria": [
+        "purinas_media"
+      ],
+      "reason": "Carne magra con poca grasa saturada y purinas medias (≈175 mg/100 g, por debajo de las vísceras y el marisco); la mejor opción dentro de las carnes.",
+      "portion": "1-2 raciones por semana (100-120 g)",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "conejo|conejo guisado|liebre"
+    },
+    {
+      "name": "Pavo",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "SAFE",
+      "criteria": [
+        "purinas_media"
+      ],
+      "reason": "Carne magra con poca grasa saturada y purinas medias (≈150 mg/100 g): mejor elección entre las aves, con ración controlada.",
+      "portion": "2-3 raciones por semana (100-120 g)",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "pavo|pechuga de pavo|pavo sin piel"
+    },
+    {
+      "name": "Pollo sin piel",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "SAFE",
+      "criteria": [
+        "purinas_media"
+      ],
+      "reason": "Proteína magra con poca grasa saturada y purinas medias (≈150-170 mg/100 g); retirar la piel elimina la mayor parte de la grasa.",
+      "portion": "2-3 raciones por semana (100-120 g), sin piel",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "pollo sin piel|pollo|pechuga de pollo"
+    },
+    {
+      "name": "Clara de huevo",
+      "group": "huevos",
+      "groupLabel": "Huevos",
+      "level": "SAFE",
+      "criteria": [
+        "purinas_baja"
+      ],
+      "reason": "Proteína de alto valor biológico sin grasa y prácticamente sin purinas.",
+      "portion": "Libre, hasta varias al día",
+      "alternatives": "",
+      "allergens": [
+        "eggs"
+      ],
+      "keywords": "clara de huevo|claras|clara"
+    },
+    {
+      "name": "Huevo entero",
+      "group": "huevos",
+      "groupLabel": "Huevos",
+      "level": "SAFE",
+      "criteria": [
+        "colesterol_medio",
+        "vitamina_d"
+      ],
+      "reason": "El colesterol dietético tiene poco impacto en el LDL plasmático y el huevo es de los pocos alimentos con vitamina D; aporta proteína y colina.",
+      "portion": "4-6 unidades por semana (1 al día es razonable en este perfil)",
+      "alternatives": "",
+      "allergens": [
+        "eggs"
+      ],
+      "keywords": "huevo entero|huevos|huevo de gallina|huevo cocido"
+    },
+    {
+      "name": "Cuajada",
+      "group": "lacteos",
+      "groupLabel": "Lácteos",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo"
+      ],
+      "reason": "Lácteo fermentado con buena digestibilidad y sin azúcar añadido.",
+      "portion": "1-2 raciones al día",
+      "alternatives": "",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "cuajada"
+    },
+    {
+      "name": "Kéfir",
+      "group": "lacteos",
+      "groupLabel": "Lácteos",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "antiinflamatorio"
+      ],
+      "reason": "Fermentado con probióticos; el patrón fermentado se asocia a mejor perfil cardiometabólico.",
+      "portion": "1 ración al día",
+      "alternatives": "",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "kefir"
+    },
+    {
+      "name": "Leche desnatada",
+      "group": "lacteos",
+      "groupLabel": "Lácteos",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo"
+      ],
+      "reason": "Sin grasa saturada y con proteína de buena calidad; la versión semidesnatada también es válida.",
+      "portion": "1-2 vasos al día",
+      "alternatives": "",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "leche desnatada|leche descremada|leche semidesnatada"
+    },
+    {
+      "name": "Queso fresco batido",
+      "group": "lacteos",
+      "groupLabel": "Lácteos",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo"
+      ],
+      "reason": "Muy bajo en grasa y rico en proteína y calcio; excelente sustituto de salsas cremosas.",
+      "portion": "1-2 raciones al día",
+      "alternatives": "",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "queso fresco batido|queso batido|requeson|ricotta|cottage"
+    },
+    {
+      "name": "Requesón",
+      "group": "lacteos",
+      "groupLabel": "Lácteos",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo"
+      ],
+      "reason": "Queso fresco con poca grasa saturada y sin sal añadida relevante.",
+      "portion": "1-2 raciones al día",
+      "alternatives": "",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "requeson|ricota"
+    },
+    {
+      "name": "Yogur natural",
+      "group": "lacteos",
+      "groupLabel": "Lácteos",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo",
+        "antiinflamatorio"
+      ],
+      "reason": "Fermentado sin azúcar añadido; si es desnatado, sin grasa saturada. Evitar los yogures azucarados.",
+      "portion": "1-2 unidades al día",
+      "alternatives": "",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "yogur natural|yogur|yogur natural sin azucar|yogur griego natural"
+    },
+    {
+      "name": "Aceite de oliva virgen extra",
+      "group": "grasas",
+      "groupLabel": "Grasas y aceites",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Grasa monoinsaturada y polifenoles; sube el HDL, baja el LDL oxidado y reduce la inflamación (base del patrón mediterráneo).",
+      "portion": "3-5 cucharadas al día como grasa principal",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "aceite de oliva virgen extra|aceite de oliva|aove|aceite de oliva virgen"
+    },
+    {
+      "name": "Aguacate (grasa)",
+      "group": "grasas",
+      "groupLabel": "Grasas y aceites",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Grasa monoinsaturada de perfil equivalente al aceite de oliva.",
+      "portion": "1/2 - 1 pieza al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "aguacate (grasa)|palta|aguacate"
+    },
+    {
+      "name": "Almendra",
+      "group": "frutos_secos",
+      "groupLabel": "Frutos secos y semillas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "antiinflamatorio"
+      ],
+      "reason": "Grasa monoinsaturada, magnesio y fibra; reduce el LDL y mejora la glucemia.",
+      "portion": "1 puñado al día (25-30 g)",
+      "alternatives": "",
+      "allergens": [
+        "nuts"
+      ],
+      "keywords": "almendra|almendras|almendra cruda"
+    },
+    {
+      "name": "Avellana",
+      "group": "frutos_secos",
+      "groupLabel": "Frutos secos y semillas",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Perfil graso favorable y vitamina E.",
+      "portion": "1 puñado al día (25-30 g)",
+      "alternatives": "",
+      "allergens": [
+        "nuts"
+      ],
+      "keywords": "avellana|avellanas"
+    },
+    {
+      "name": "Chía",
+      "group": "frutos_secos",
+      "groupLabel": "Frutos secos y semillas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "omega3",
+        "antiinflamatorio"
+      ],
+      "reason": "Fibra soluble y omega-3 ALA; modera la glucemia postprandial y la inflamación.",
+      "portion": "10-20 g al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "chia|semillas de chia"
+    },
+    {
+      "name": "Lino",
+      "group": "frutos_secos",
+      "groupLabel": "Frutos secos y semillas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "omega3"
+      ],
+      "reason": "Lignanos y omega-3 ALA; molido se absorbe mejor.",
+      "portion": "10-15 g al día, molido",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "lino|semillas de lino|linaza"
+    },
+    {
+      "name": "Nuez",
+      "group": "frutos_secos",
+      "groupLabel": "Frutos secos y semillas",
+      "level": "SAFE",
+      "criteria": [
+        "omega3",
+        "antiinflamatorio"
+      ],
+      "reason": "El fruto seco con más omega-3 ALA; reduce el LDL y la PCR en el patrón mediterráneo.",
+      "portion": "1 puñado al día (25-30 g)",
+      "alternatives": "",
+      "allergens": [
+        "nuts"
+      ],
+      "keywords": "nuez|nueces|nuez de california"
+    },
+    {
+      "name": "Pistacho",
+      "group": "frutos_secos",
+      "groupLabel": "Frutos secos y semillas",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "antiinflamatorio"
+      ],
+      "reason": "Grasa monoinsaturada, fibra y luteína; efecto favorable sobre lípidos.",
+      "portion": "1 puñado al día (25-30 g)",
+      "alternatives": "",
+      "allergens": [
+        "nuts"
+      ],
+      "keywords": "pistacho|pistachos"
+    },
+    {
+      "name": "Sésamo",
+      "group": "frutos_secos",
+      "groupLabel": "Frutos secos y semillas",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Lignanos y calcio; el tahini es una buena forma de consumo.",
+      "portion": "1-2 cucharadas al día",
+      "alternatives": "",
+      "allergens": [
+        "sesame"
+      ],
+      "keywords": "sesamo|ajonjoli|semillas de sesamo|tahini"
+    },
+    {
+      "name": "Agua",
+      "group": "bebidas",
+      "groupLabel": "Bebidas",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Bebida de referencia; ayuda a la excreción renal de ácido úrico (2-3 L al día).",
+      "portion": "1,5-2,5 L al día",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "agua|agua mineral|agua del grifo"
+    },
+    {
+      "name": "Café",
+      "group": "bebidas",
+      "groupLabel": "Bebidas",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "El consumo de 2-4 cafés al día se asocia a menor riesgo de diabetes tipo 2 y de hígado graso.",
+      "portion": "2-4 tazas al día, sin azúcar",
+      "alternatives": "",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "cafe|cafe solo|cafe con leche|espresso|descafeinado"
+    },
+    {
+      "name": "Infusión",
+      "group": "bebidas",
+      "groupLabel": "Bebidas",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Sin calorías ni azúcares; el té verde aporta catequinas con efecto favorable sobre lípidos.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "infusion|te|te verde|manzanilla|rooibos|poleo|infusiones"
+    },
+    {
+      "name": "Cacao puro",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Flavanoles que mejoran la función endotelial y reducen la presión; sin azúcar añadido.",
+      "portion": "10-20 g al día (chocolate ≥85 %)",
+      "alternatives": "",
+      "allergens": [
+        "molluscs"
+      ],
+      "keywords": "cacao puro|cacao en polvo|chocolate negro 85%|chocolate negro 90%"
+    },
+    {
+      "name": "Canela",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Compuestos polifenólicos con efecto favorable sobre la glucemia y el perfil lipídico.",
+      "portion": "1-2 g al día (aproximadamente 1 cucharadita)",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "canela|canela en polvo|canela de ceilan"
+    },
+    {
+      "name": "Especias y hierbas",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Cúrcuma, pimienta, orégano, romero y similares aportan polifenoles sin calorías ni sodio.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "especias y hierbas|especias|hierbas aromaticas|pimienta|oregano|romero|tomillo|comino|pimenton"
+    },
+    {
+      "name": "Mostaza",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "SAFE",
+      "criteria": [
+        "sodio_alto"
+      ],
+      "reason": "Condimento sin azúcar relevante; solo vigilar el sodio si hay hipertensión.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [
+        "mustard"
+      ],
+      "keywords": "mostaza|mostaza de dijon"
+    },
+    {
+      "name": "Vinagre",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo"
+      ],
+      "reason": "El ácido acético reduce la respuesta glucémica postprandial del plato.",
+      "portion": "Libre",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "vinagre|vinagre de manzana|vinagre balsamico"
+    },
+    {
+      "name": "Omega-3 (EPA/DHA)",
+      "group": "suplementos",
+      "groupLabel": "Suplementos y complementos",
+      "level": "SAFE",
+      "criteria": [
+        "omega3",
+        "antiinflamatorio"
+      ],
+      "reason": "El omega-3 marino reduce triglicéridos y marcadores inflamatorios; es el suplemento con más sentido si no se toma pescado azul.",
+      "portion": "Según pauta; preferible obtenerlo de pescado azul 2 veces por semana",
+      "alternatives": "",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "omega-3 (epa/dha)|omega 3|aceite de pescado|epa|dha|krill"
+    },
+    {
+      "name": "Suplemento de vitamina D",
+      "group": "suplementos",
+      "groupLabel": "Suplementos y complementos",
+      "level": "SAFE",
+      "criteria": [
+        "vitamina_d"
+      ],
+      "reason": "La insuficiencia de vitamina D documentada (18,1 ng/mL) justifica valorar suplementación, siempre pautada por el médico.",
+      "portion": "Según pauta médica; no automedicar",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "suplemento de vitamina d|vitamina d|colecalciferol|25-oh vitamina d"
+    },
+    {
+      "name": "Champiñón",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta"
+      ],
+      "reason": "Purinas moderadas-altas (≈58 mg/100 g); conviene racionar cuando el ácido úrico está elevado.",
+      "portion": "2-3 raciones por semana, no a diario",
+      "alternatives": "Sustituir por champiñón de porte pequeño o por otras verduras",
+      "allergens": [],
+      "keywords": "champinon|champinones|setas"
+    },
+    {
+      "name": "Espinaca",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta"
+      ],
+      "reason": "Purinas moderadas-altas (≈57 mg/100 g) y oxalatos; el resto de su perfil es excelente.",
+      "portion": "2-3 raciones por semana, cocinada y escurrida",
+      "alternatives": "Acelga o brócoli",
+      "allergens": [],
+      "keywords": "espinaca|espinacas"
+    },
+    {
+      "name": "Espárrago",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta"
+      ],
+      "reason": "Purinas altas (≈23-70 mg/100 g según variedad); moderar en perfil hiperuricémico.",
+      "portion": "1-2 raciones por semana",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "esparrago|esparragos"
+    },
+    {
+      "name": "Guisante",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta",
+        "gluco_medio"
+      ],
+      "reason": "Purinas moderadas (≈70 mg/100 g); como legumbre aporta fibra que compensa parte del efecto.",
+      "portion": "2-3 raciones por semana",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "guisante|guisantes|arvejas|petis"
+    },
+    {
+      "name": "Remolacha",
+      "group": "verduras",
+      "groupLabel": "Verduras y hortalizas",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico alto (≈64) por su contenido en sacarosa; aporta nitratos beneficiosos.",
+      "portion": "1-2 raciones por semana, mejor cocida y en ensalada",
+      "alternatives": "Zanahoria o calabacín",
+      "allergens": [],
+      "keywords": "remolacha|remolacha roja|betabel|beterraga"
+    },
+    {
+      "name": "Granada",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_medio"
+      ],
+      "reason": "Aporta punicalaginas beneficiosas pero con más azúcar libre que otras frutas rojas.",
+      "portion": "1/2 pieza o 1 ración pequeña, 2-3 veces por semana",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "granada"
+    },
+    {
+      "name": "Higo",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico alto (≈61) y mucha densidad de azúcar por pieza.",
+      "portion": "1-2 piezas frescas, ocasional; evitar los secos",
+      "alternatives": "Fresa, manzana",
+      "allergens": [],
+      "keywords": "higo|higos"
+    },
+    {
+      "name": "Mango",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico alto (≈60) y ración con mucha carga glucémica.",
+      "portion": "1/2 pieza o ración pequeña, ocasional",
+      "alternatives": "Papaya, melocotón",
+      "allergens": [],
+      "keywords": "mango|mangos"
+    },
+    {
+      "name": "Melón",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico alto (≈65-75) por su índice glucémico elevado pese a ser muy acuoso.",
+      "portion": "1 ración pequeña (150 g), ocasional",
+      "alternatives": "Sandía en menor cantidad, o frutos rojos",
+      "allergens": [],
+      "keywords": "melon|melones"
+    },
+    {
+      "name": "Piña",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_medio"
+      ],
+      "reason": "Índice glucémico moderado (≈59); mejor fresca que en almíbar.",
+      "portion": "1 ración, 2-3 veces por semana",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "pina|anana"
+    },
+    {
+      "name": "Plátano",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico medio-alto (≈51-62) y mucha carga glucémica por pieza; el plátano poco maduro es más favorable.",
+      "portion": "1 pieza pequeña al día como máximo, mejor poco maduro y acompañado de proteína o grasa",
+      "alternatives": "Manzana, pera, frutos rojos",
+      "allergens": [],
+      "keywords": "platano|platanos|banana|banano"
+    },
+    {
+      "name": "Sandía",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico muy alto (≈76) aunque la carga por ración es baja por su agua.",
+      "portion": "1 ración pequeña (150-200 g), ocasional",
+      "alternatives": "Melón en menor cantidad o frutos rojos",
+      "allergens": [],
+      "keywords": "sandia|patilla"
+    },
+    {
+      "name": "Uva",
+      "group": "frutas",
+      "groupLabel": "Frutas",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico medio (≈53) pero muy fácil de consumir en exceso, con carga glucémica alta por ración.",
+      "portion": "1 racimo pequeño (100 g), ocasional",
+      "alternatives": "Frutos rojos, cereza",
+      "allergens": [],
+      "keywords": "uva|uvas|uva blanca|uva negra"
+    },
+    {
+      "name": "Arroz blanco",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico alto (≈73) y sin fibra; sube la glucosa postprandial con rapidez.",
+      "portion": "Ración pequeña (40-50 g en crudo), no a diario",
+      "alternatives": "Arroz integral o basmati, quinoa",
+      "allergens": [],
+      "keywords": "arroz blanco|arroz|arroz blanco redondo"
+    },
+    {
+      "name": "Cuscús",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico alto (≈65) y elaborado con sémola refinada.",
+      "portion": "Ración pequeña, ocasional",
+      "alternatives": "Quinoa o cuscús integral",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "cuscus|cous cous"
+    },
+    {
+      "name": "Harina blanca",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Harina refinada sin fibra; es la base de la mayoría de productos de índice glucémico alto.",
+      "portion": "Reducir al mínimo",
+      "alternatives": "Harina integral o de legumbres",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "harina blanca|harina refinada|harina de trigo"
+    },
+    {
+      "name": "Mijo",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico alto (≈71) pese a no contener gluten.",
+      "portion": "Ración pequeña, ocasional",
+      "alternatives": "Quinoa, trigo sarraceno",
+      "allergens": [],
+      "keywords": "mijo|mijo perlado"
+    },
+    {
+      "name": "Pan blanco",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Índice glucémico alto (≈75) y poca fibra; el pan de molde blanco es aún menos favorable.",
+      "portion": "Máximo 1-2 rebanadas al día, sustituible",
+      "alternatives": "Pan integral 100 % o de centeno",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "pan blanco|pan|pan de molde|baguette|barra de pan"
+    },
+    {
+      "name": "Pasta blanca",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico alto (≈55-70 según cocción); al dente y fría sube menos la glucosa.",
+      "portion": "Ración pequeña (50-60 g en crudo), no a diario",
+      "alternatives": "Pasta integral, pasta de legumbre",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "pasta blanca|pasta|macarrones|espaguetis|fideos"
+    },
+    {
+      "name": "Polenta",
+      "group": "cereales",
+      "groupLabel": "Cereales y derivados",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Alto índice glucémico por la harina de maíz refinada.",
+      "portion": "Ración pequeña, ocasional",
+      "alternatives": "Quinoa, bulgur",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "polenta|semola de maiz"
+    },
+    {
+      "name": "Haba seca",
+      "group": "legumbres",
+      "groupLabel": "Legumbres",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta",
+        "fibra_alta"
+      ],
+      "reason": "Purinas más altas que otras legumbres (≈70-100 mg/100 g).",
+      "portion": "1-2 raciones por semana",
+      "alternatives": "Lentejas o garbanzos",
+      "allergens": [],
+      "keywords": "haba seca|habas secas|habas"
+    },
+    {
+      "name": "Boniato asado",
+      "group": "tuberculos",
+      "groupLabel": "Tubérculos",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "El asado eleva mucho el índice glucémico (≈80-94); el mismo alimento hervido es más favorable.",
+      "portion": "Ocasional y en ración pequeña",
+      "alternatives": "Boniato hervido o patata cocida y enfriada",
+      "allergens": [],
+      "keywords": "boniato asado|batata asada|camote asado"
+    },
+    {
+      "name": "Patata",
+      "group": "tuberculos",
+      "groupLabel": "Tubérculos",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "Índice glucémico alto (≈78 hervida, ≈85 al horno); cocida y enfriada baja algo el impacto.",
+      "portion": "Ración pequeña (100-150 g), no a diario, mejor cocida y enfriada",
+      "alternatives": "Boniato, quinoa, legumbres",
+      "allergens": [],
+      "keywords": "patata|patatas|papa|papas"
+    },
+    {
+      "name": "Anchoa",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_muy_alta",
+        "omega3"
+      ],
+      "reason": "Purinas muy altas (≈411 mg/100 g): es de los alimentos que más elevan el ácido úrico, aunque su omega-3 es excelente.",
+      "portion": "Máximo 1 ración pequeña al mes; evitar en fases de ácido úrico alto",
+      "alternatives": "Caballa en ración pequeña o salmón",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "anchoa|anchoas|boqueron|boquerones"
+    },
+    {
+      "name": "Atún en lata al natural",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta",
+        "sodio_alto"
+      ],
+      "reason": "Purinas moderadas (≈142 mg/100 g) y sodio añadido; útil como recurso puntual, no como base.",
+      "portion": "1-2 latas por semana, escurrido y enjuagado",
+      "alternatives": "Sardinas en aceite de oliva escurridas",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "atun en lata al natural|atun en lata|atun en conserva|atun al natural"
+    },
+    {
+      "name": "Atún fresco",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_muy_alta",
+        "omega3"
+      ],
+      "reason": "Purinas muy altas (≈257 mg/100 g); la versión en lata escurrida tiene menos.",
+      "portion": "1 ración pequeña cada 2 semanas",
+      "alternatives": "Salmón, trucha, caballa en ración pequeña",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "atun fresco|atun|atun rojo|bonito|bonito del norte"
+    },
+    {
+      "name": "Bacalao",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta",
+        "sodio_alto"
+      ],
+      "reason": "Purinas moderadas (≈104 mg/100 g) pero sodio muy alto si es salado; desalar y remojar.",
+      "portion": "1 ración por semana, bien desalado",
+      "alternatives": "Merluza fresca",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "bacalao|bacalao fresco|bacalao salado|abadejo"
+    },
+    {
+      "name": "Boquerón",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_muy_alta",
+        "omega3"
+      ],
+      "reason": "Purinas muy altas (≈411 mg/100 g); su omega-3 no compensa el riesgo úrico en consumo frecuente.",
+      "portion": "Máximo 1 ración pequeña al mes",
+      "alternatives": "Caballa o salmón en ración pequeña",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "boqueron|boquerones|anchovy"
+    },
+    {
+      "name": "Caballa",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta",
+        "omega3"
+      ],
+      "reason": "Purinas altas (≈214 mg/100 g) con omega-3 muy alto; pescado azul a racionar, no a eliminar.",
+      "portion": "1 ración pequeña cada 2 semanas",
+      "alternatives": "Salmón o trucha",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "caballa|caballa fresca|verdel|sarda"
+    },
+    {
+      "name": "Dorada",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta",
+        "omega3"
+      ],
+      "reason": "Purinas moderadas (≈110 mg/100 g) con buen perfil graso.",
+      "portion": "1 ración por semana",
+      "alternatives": "",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "dorada|dorada a la plancha"
+    },
+    {
+      "name": "Lubina",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta",
+        "omega3"
+      ],
+      "reason": "Purinas moderadas (≈118 mg/100 g); pescado blanco de consumo razonable.",
+      "portion": "1-2 raciones por semana",
+      "alternatives": "",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "lubina|robalo"
+    },
+    {
+      "name": "Mejillón",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta",
+        "omega3"
+      ],
+      "reason": "Purinas moderadas (≈136 mg/100 g) con buen aporte de hierro y B12.",
+      "portion": "1 ración cada 2 semanas",
+      "alternatives": "",
+      "allergens": [
+        "molluscs"
+      ],
+      "keywords": "mejillon|mejillones|mejillones al vapor"
+    },
+    {
+      "name": "Pez espada",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta",
+        "omega3"
+      ],
+      "reason": "Purinas altas (≈178 mg/100 g) y mercurio acumulable; limitar frecuencia.",
+      "portion": "1 ración cada 2-3 semanas",
+      "alternatives": "Merluza o lubina",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "pez espada|emperador|pez espada a la plancha"
+    },
+    {
+      "name": "Salmón",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta",
+        "omega3"
+      ],
+      "reason": "Omega-3 EPA/DHA que baja triglicéridos e inflamación, pero con purinas altas (≈170 mg/100 g).",
+      "portion": "1-2 raciones pequeñas por semana (100 g)",
+      "alternatives": "Trucha o caballa en ración pequeña",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "salmon|salmon fresco|salmon ahumado"
+    },
+    {
+      "name": "Sardina",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_muy_alta",
+        "omega3"
+      ],
+      "reason": "Omega-3 y calcio excelentes, pero purinas muy altas (≈345 mg/100 g): es el pescado más hiperuricemiante.",
+      "portion": "Evitar si el ácido úrico está alto; máximo 1 ración pequeña al mes en fase estable",
+      "alternatives": "Salmón o trucha en ración pequeña",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "sardina|sardinas|sardinas en lata|sardina en aceite"
+    },
+    {
+      "name": "Trucha",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "MODERATE",
+      "criteria": [
+        "purinas_alta",
+        "omega3"
+      ],
+      "reason": "Omega-3 con purinas altas (≈154 mg/100 g); alternativa al salmón con menos mercurio.",
+      "portion": "1 ración por semana",
+      "alternatives": "",
+      "allergens": [
+        "fish"
+      ],
+      "keywords": "trucha|trucha arcoiris|trucha de rio"
+    },
+    {
+      "name": "Cerdo (lomo)",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "MODERATE",
+      "criteria": [
+        "sfa_alto",
+        "purinas_alta"
+      ],
+      "reason": "Carne magra aceptable pero con grasa saturada y purinas moderadas (≈140 mg/100 g).",
+      "portion": "1 ración por semana, sin grasa visible",
+      "alternatives": "Pavo o pollo sin piel",
+      "allergens": [],
+      "keywords": "cerdo (lomo)|lomo de cerdo|chuleta de cerdo|solomillo de cerdo"
+    },
+    {
+      "name": "Embutido de pavo",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "MODERATE",
+      "criteria": [
+        "sodio_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Menos grasa saturada que otros embutidos pero con sal y aditivos añadidos.",
+      "portion": "Ocasional, 1-2 veces por semana",
+      "alternatives": "Pavo fresco cocido en casa",
+      "allergens": [],
+      "keywords": "embutido de pavo|fiambre de pavo|pechuga de pavo en lonchas"
+    },
+    {
+      "name": "Pato",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "MODERATE",
+      "criteria": [
+        "sfa_alto",
+        "purinas_alta"
+      ],
+      "reason": "Carne con más grasa saturada que el pollo; retirar la piel.",
+      "portion": "Ocasional, sin piel",
+      "alternatives": "Pollo o pavo sin piel",
+      "allergens": [],
+      "keywords": "pato|magret de pato|pato asado"
+    },
+    {
+      "name": "Pollo con piel",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "MODERATE",
+      "criteria": [
+        "sfa_alto",
+        "purinas_alta"
+      ],
+      "reason": "La piel concentra la grasa saturada; el mismo alimento sin piel es favorable.",
+      "portion": "Ocasional, retirando la piel",
+      "alternatives": "Pollo sin piel",
+      "allergens": [],
+      "keywords": "pollo con piel|pollo asado con piel|muslo de pollo con piel"
+    },
+    {
+      "name": "Ternera (magra)",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "MODERATE",
+      "criteria": [
+        "sfa_alto",
+        "purinas_alta"
+      ],
+      "reason": "Purinas altas (≈120 mg/100 g) y grasa saturada; el corte magro y a la plancha es menos desfavorable.",
+      "portion": "1 ración por semana como máximo, magra y sin grasa visible",
+      "alternatives": "Conejo, pavo o pollo sin piel",
+      "allergens": [],
+      "keywords": "ternera (magra)|ternera|bistec|solomillo|vaca|res|buey|carne roja"
+    },
+    {
+      "name": "Leche entera",
+      "group": "lacteos",
+      "groupLabel": "Lácteos",
+      "level": "MODERATE",
+      "criteria": [
+        "sfa_alto"
+      ],
+      "reason": "Aporta grasa saturada que sube el LDL; cambiar a semidesnatada o desnatada es una mejora sencilla.",
+      "portion": "Ocasional, mejor sustituir por semidesnatada",
+      "alternatives": "Leche semidesnatada o desnatada",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "leche entera|leche|leche de vaca entera"
+    },
+    {
+      "name": "Queso curado",
+      "group": "lacteos",
+      "groupLabel": "Lácteos",
+      "level": "MODERATE",
+      "criteria": [
+        "sfa_alto",
+        "sodio_alto"
+      ],
+      "reason": "Grasa saturada y sal concentradas; el aporte de calcio no compensa el exceso si es diario.",
+      "portion": "1-2 veces por semana, ración pequeña (30 g)",
+      "alternatives": "Queso fresco batido o requesón",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "queso curado|queso manchego|queso viejo|queso parmesano|queso emmental"
+    },
+    {
+      "name": "Yogur azucarado",
+      "group": "lacteos",
+      "groupLabel": "Lácteos",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto"
+      ],
+      "reason": "El azúcar añadido (10-15 g por unidad) convierte un alimento favorable en un postre azucarado.",
+      "portion": "Ocasional; preferir natural y añadir fruta entera",
+      "alternatives": "Yogur natural con frutos rojos",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "yogur azucarado|yogur de sabores|yogur con frutas"
+    },
+    {
+      "name": "Aceite de girasol",
+      "group": "grasas",
+      "groupLabel": "Grasas y aceites",
+      "level": "MODERATE",
+      "criteria": [
+        "inflamatorio"
+      ],
+      "reason": "Rico en omega-6 y muy sensible a la oxidación con el calor; en crudo es aceptable, para freír es peor opción.",
+      "portion": "Uso ocasional en crudo",
+      "alternatives": "Aceite de oliva virgen extra",
+      "allergens": [],
+      "keywords": "aceite de girasol|aceite de girasol refinado|aceite de semillas"
+    },
+    {
+      "name": "Cacahuete",
+      "group": "frutos_secos",
+      "groupLabel": "Frutos secos y semillas",
+      "level": "MODERATE",
+      "criteria": [
+        "inflamatorio"
+      ],
+      "reason": "Buen perfil lipídico pero muy rico en omega-6 y con riesgo de aflatoxinas; los tostados con sal y los snacks añaden sodio.",
+      "portion": "1 puñado pequeño, sin sal ni fritos",
+      "alternatives": "Almendra o nuez",
+      "allergens": [
+        "peanuts"
+      ],
+      "keywords": "cacahuete|cacahuetes|mani|peanuts"
+    },
+    {
+      "name": "Refresco zero",
+      "group": "bebidas",
+      "groupLabel": "Bebidas",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "edulcorante_artificial"
+      ],
+      "reason": "Sin azúcar, pero con edulcorantes artificiales (aspartamo, acesulfamo, sucralosa) y fosfórico; no es agua.",
+      "portion": "Ocasional, no como bebida habitual",
+      "alternatives": "Agua con gas, infusiones, café",
+      "allergens": [],
+      "keywords": "refresco zero|coca cola zero|zero azucar|light|refresco sin azucar"
+    },
+    {
+      "name": "Kétchup",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto",
+        "sodio_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Azúcar añadido y sal en cantidad relevante por cucharada.",
+      "portion": "Ocasional, 1 cucharada",
+      "alternatives": "Tomate triturado con aceite de oliva y especias",
+      "allergens": [],
+      "keywords": "ketchup|tomate frito|salsa de tomate"
+    },
+    {
+      "name": "Mayonesa",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "MODERATE",
+      "criteria": [
+        "sfa_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Emulsión de aceite refinado; la versión industrial añade azúcar y conservantes.",
+      "portion": "Ocasional; mejor elaborada con aceite de oliva virgen extra",
+      "alternatives": "Alino de aceite de oliva virgen extra con limón",
+      "allergens": [
+        "eggs"
+      ],
+      "keywords": "mayonesa|salsa mayonesa|alioli"
+    },
+    {
+      "name": "Sal",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "MODERATE",
+      "criteria": [
+        "sodio_alto"
+      ],
+      "reason": "El exceso de sodio eleva la presión arterial; la sal del proceso industrial es mayor que la añadida en casa.",
+      "portion": "Máximo 5 g al día en total (incluida la de los procesados)",
+      "alternatives": "Especias, ajo, limón, hierbas aromáticas",
+      "allergens": [],
+      "keywords": "sal|sal comun|sal marina|sal yodada"
+    },
+    {
+      "name": "Salsa de soja",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "MODERATE",
+      "criteria": [
+        "sodio_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Sodio muy elevado por cucharada; la versión baja en sodio es preferible.",
+      "portion": "Ocasional, 1 cucharada",
+      "alternatives": "",
+      "allergens": [
+        "soybeans"
+      ],
+      "keywords": "salsa de soja|soja|tamari|shoyu"
+    },
+    {
+      "name": "Comida precocinada",
+      "group": "procesados",
+      "groupLabel": "Ultraprocesados y bollería",
+      "level": "MODERATE",
+      "criteria": [
+        "sfa_alto",
+        "sodio_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Platos preparados con grasa saturada, sal y aditivos; el etiquetado permite elegir los menos cargados.",
+      "portion": "Ocasional; comparar etiquetas y preferir los de menor sal y saturados",
+      "alternatives": "Cocinar en casa y congelar en raciones",
+      "allergens": [],
+      "keywords": "comida precocinada|precocinados|platos preparados|comida congelada|lasana preparada|croquetas industriales"
+    },
+    {
+      "name": "Salsa de tomate industrial",
+      "group": "procesados",
+      "groupLabel": "Ultraprocesados y bollería",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto",
+        "sodio_alto",
+        "ultraprocesado"
+      ],
+      "reason": "El tomate frito industrial añade azúcar y aceite refinado.",
+      "portion": "Ocasional; preferir tomate triturado sin azúcar añadido",
+      "alternatives": "Tomate triturado con aceite de oliva virgen extra",
+      "allergens": [],
+      "keywords": "salsa de tomate industrial|tomate frito|salsa de tomate|tomate triturado industrial"
+    },
+    {
+      "name": "Salsa preparada",
+      "group": "procesados",
+      "groupLabel": "Ultraprocesados y bollería",
+      "level": "MODERATE",
+      "criteria": [
+        "sodio_alto",
+        "gluco_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Azúcar y sal añadidos en salsas que se perciben como neutras (barbacoa, agridulce, césar).",
+      "portion": "Ocasional",
+      "alternatives": "Salsas caseras con aceite de oliva virgen extra y especias",
+      "allergens": [],
+      "keywords": "salsa preparada|salsas preparadas|salsa barbacoa|salsa cesar|salsa agridulce|salsa brava"
+    },
+    {
+      "name": "Sopa de sobre",
+      "group": "procesados",
+      "groupLabel": "Ultraprocesados y bollería",
+      "level": "MODERATE",
+      "criteria": [
+        "sodio_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Sodio y potenciadores del sabor; la versión casera es claramente mejor.",
+      "portion": "Ocasional",
+      "alternatives": "Caldo casero de verduras",
+      "allergens": [],
+      "keywords": "sopa de sobre|caldo de pastilla|caldo concentrado|sopa instantanea"
+    },
+    {
+      "name": "Suplemento de hierro",
+      "group": "suplementos",
+      "groupLabel": "Suplementos y complementos",
+      "level": "MODERATE",
+      "criteria": [
+        "hierro_heme"
+      ],
+      "reason": "La ferritina está en rango: suplementar sin déficit analítico puede producir sobrecarga.",
+      "portion": "Solo con indicación médica y analítica que lo justifique",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "suplemento de hierro|hierro|sulfato ferroso"
+    },
+    {
+      "name": "Patata frita",
+      "group": "tuberculos",
+      "groupLabel": "Tubérculos",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "trans",
+        "ultraprocesado",
+        "sodio_alto"
+      ],
+      "reason": "Combinación de almidón de alto índice glucémico, aceite recalentado, acrilamida y sal; agrava el perfil aterogénico.",
+      "portion": "Evitar",
+      "alternatives": "Patata cocida y enfriada, o boniato al vapor",
+      "allergens": [],
+      "keywords": "patata frita|patatas fritas|papas fritas|chips|patatas chips"
+    },
+    {
+      "name": "Calamar",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "AVOID",
+      "criteria": [
+        "purinas_alta",
+        "colesterol_alto"
+      ],
+      "reason": "Purinas altas (≈176 mg/100 g) más colesterol elevado; concentra los dos factores que el perfil ya tiene alterados, y frito añade grasa de mala calidad.",
+      "portion": "Evitar; si se consume, excepcional y a la plancha",
+      "alternatives": "Pescado blanco (merluza, rape) o pulpo nunca en la misma semana",
+      "allergens": [
+        "molluscs"
+      ],
+      "keywords": "calamar|calamares|chipirones|choco"
+    },
+    {
+      "name": "Gamba",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "AVOID",
+      "criteria": [
+        "purinas_alta",
+        "colesterol_alto"
+      ],
+      "reason": "Purinas altas (≈152 mg/100 g) junto con colesterol; el marisco concentra purinas en la cabeza y el coral. Con el perfil aterogénico documentado, evitar.",
+      "portion": "Evitar",
+      "alternatives": "Merluza, rape o lubina",
+      "allergens": [
+        "crustaceans"
+      ],
+      "keywords": "gamba|gambas|camarones|langostinos|quisquillas"
+    },
+    {
+      "name": "Pulpo",
+      "group": "pescados",
+      "groupLabel": "Pescados y mariscos",
+      "level": "AVOID",
+      "criteria": [
+        "purinas_alta",
+        "colesterol_alto"
+      ],
+      "reason": "Purinas altas (≈156 mg/100 g) y colesterol; suma los dos factores que más pesan en el riesgo cardiometabólico.",
+      "portion": "Evitar",
+      "alternatives": "Pescado blanco (merluza, lenguado, rape)",
+      "allergens": [
+        "molluscs"
+      ],
+      "keywords": "pulpo|pulpo cocido|octopus"
+    },
+    {
+      "name": "Bacón",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "sodio_alto",
+        "ultraprocesado",
+        "purinas_alta"
+      ],
+      "reason": "Grasa saturada y sal muy altas, nitritos y purinas; agrava el perfil aterogénico de forma directa.",
+      "portion": "Evitar",
+      "alternatives": "Pechuga de pavo o pollo al horno",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "bacon|beicon|panceta ahumada"
+    },
+    {
+      "name": "Chorizo",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "sodio_alto",
+        "ultraprocesado",
+        "purinas_alta"
+      ],
+      "reason": "Embutido curado con grasa saturada, sal y nitritos; eleva LDL y presión.",
+      "portion": "Evitar",
+      "alternatives": "Pavo o pollo cocido en casa",
+      "allergens": [],
+      "keywords": "chorizo|chorizos|chorizo curado"
+    },
+    {
+      "name": "Cordero",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "colesterol_alto",
+        "purinas_alta"
+      ],
+      "reason": "Grasa saturada y colesterol altos, con purinas elevadas; es de las carnes más aterogénicas.",
+      "portion": "Evitar o máximo 1 vez al mes en ración pequeña",
+      "alternatives": "Conejo, pavo o pollo sin piel",
+      "allergens": [],
+      "keywords": "cordero|cordero lechal|pierna de cordero"
+    },
+    {
+      "name": "Costilla",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "purinas_alta"
+      ],
+      "reason": "Corte muy graso con abundante grasa saturada.",
+      "portion": "Evitar",
+      "alternatives": "Lomo magro de cerdo o pavo",
+      "allergens": [],
+      "keywords": "costilla|costillas|costillas de cerdo|costillar"
+    },
+    {
+      "name": "Hígado",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "AVOID",
+      "criteria": [
+        "purinas_muy_alta",
+        "colesterol_alto"
+      ],
+      "reason": "Purinas muy altas (≈300 mg/100 g) y colesterol; es el alimento que más eleva el ácido úrico.",
+      "portion": "Evitar",
+      "alternatives": "Pescado blanco o conejo",
+      "allergens": [],
+      "keywords": "higado|higado de ternera|higado de cerdo|pate de higado"
+    },
+    {
+      "name": "Jamón curado",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "sodio_alto",
+        "ultraprocesado",
+        "purinas_alta"
+      ],
+      "reason": "Grasa saturada, sal y nitritos; su consumo habitual se asocia a mayor riesgo cardiovascular.",
+      "portion": "Evitar como habitual; excepcional y en loncha fina",
+      "alternatives": "Pavo o pollo cocido en casa",
+      "allergens": [],
+      "keywords": "jamon curado|jamon serrano|jamon iberico|prosciutto"
+    },
+    {
+      "name": "Morcilla",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "sodio_alto",
+        "ultraprocesado",
+        "purinas_alta"
+      ],
+      "reason": "Grasa saturada, sal y purinas; elaborado de sangre con alto aporte de hierro hemo.",
+      "portion": "Evitar",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "morcilla|morcillas|morcilla de burgos"
+    },
+    {
+      "name": "Panceta",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "sodio_alto",
+        "purinas_alta"
+      ],
+      "reason": "Corte con grasa saturada muy elevada.",
+      "portion": "Evitar",
+      "alternatives": "Pavo o pollo sin piel",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "panceta|panceta de cerdo|tocineta|bacon fresco"
+    },
+    {
+      "name": "Riñón",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "AVOID",
+      "criteria": [
+        "purinas_muy_alta",
+        "colesterol_alto"
+      ],
+      "reason": "Víscera con purinas muy altas; eleva el ácido úrico de forma marcada.",
+      "portion": "Evitar",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "rinon|rinones|callos|menudillos"
+    },
+    {
+      "name": "Salchicha",
+      "group": "carnes",
+      "groupLabel": "Carnes y embutidos",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "sodio_alto",
+        "ultraprocesado",
+        "purinas_alta"
+      ],
+      "reason": "Carne procesada con grasa saturada, sal, fosfatos y nitritos.",
+      "portion": "Evitar",
+      "alternatives": "Pollo o pavo cocido en casa",
+      "allergens": [],
+      "keywords": "salchicha|salchichas|frankfurt|hot dog|salchichon|mortadela|fuet"
+    },
+    {
+      "name": "Aceite de coco",
+      "group": "grasas",
+      "groupLabel": "Grasas y aceites",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto"
+      ],
+      "reason": "≈82 % de grasa saturada: sube el LDL de forma comparable a la mantequilla, pese a su imagen saludable.",
+      "portion": "Evitar",
+      "alternatives": "Aceite de oliva virgen extra",
+      "allergens": [],
+      "keywords": "aceite de coco|aceite de coco virgen|grasa de coco"
+    },
+    {
+      "name": "Manteca de cerdo",
+      "group": "grasas",
+      "groupLabel": "Grasas y aceites",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "colesterol_alto"
+      ],
+      "reason": "Grasa animal con alto contenido en saturados.",
+      "portion": "Evitar",
+      "alternatives": "Aceite de oliva virgen extra",
+      "allergens": [],
+      "keywords": "manteca de cerdo|sain|unto|grasa de cerdo"
+    },
+    {
+      "name": "Mantequilla",
+      "group": "grasas",
+      "groupLabel": "Grasas y aceites",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "colesterol_alto"
+      ],
+      "reason": "≈50 % de grasa saturada y colesterol; es uno de los principales moduladores dietéticos del LDL.",
+      "portion": "Evitar; sustituir por aceite de oliva virgen extra",
+      "alternatives": "Aceite de oliva virgen extra o aguacate",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "mantequilla|manteca de vaca"
+    },
+    {
+      "name": "Margarina",
+      "group": "grasas",
+      "groupLabel": "Grasas y aceites",
+      "level": "AVOID",
+      "criteria": [
+        "trans",
+        "ultraprocesado"
+      ],
+      "reason": "Las margarinas duras contienen grasas trans, que suben el LDL y bajan el HDL; las de oliva son mejores pero siguen siendo un producto procesado.",
+      "portion": "Evitar",
+      "alternatives": "Aceite de oliva virgen extra",
+      "allergens": [],
+      "keywords": "margarina|margarina vegetal|margarina de untar"
+    },
+    {
+      "name": "Nata",
+      "group": "grasas",
+      "groupLabel": "Grasas y aceites",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto"
+      ],
+      "reason": "Grasa láctea con ≈35 % de saturados; en salsas y postres pasa desapercibida.",
+      "portion": "Evitar; sustituir por queso fresco batido o leche evaporada",
+      "alternatives": "Queso fresco batido, yogur natural",
+      "allergens": [
+        "milk"
+      ],
+      "keywords": "nata|nata liquida|nata para cocinar|nata montada|crema de leche"
+    },
+    {
+      "name": "Bebida azucarada",
+      "group": "bebidas",
+      "groupLabel": "Bebidas",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "fructosa",
+        "ultraprocesado"
+      ],
+      "reason": "Azúcar libre en disolución sin fibra: es la forma que más rápido eleva la glucosa y los triglicéridos. Una lata puede superar el límite diario de azúcares libres.",
+      "portion": "Evitar",
+      "alternatives": "Agua, agua con gas con limón, infusiones",
+      "allergens": [],
+      "keywords": "bebida azucarada|refresco|refrescos|coca cola|coca-cola|fanta|sprite|zumo azucarado|gaseosa|bebida con azucar"
+    },
+    {
+      "name": "Bebida energética",
+      "group": "bebidas",
+      "groupLabel": "Bebidas",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Azúcar y cafeína en dosis altas, con taurina y otros estimulantes.",
+      "portion": "Evitar",
+      "alternatives": "Café o té sin azúcar",
+      "allergens": [],
+      "keywords": "bebida energetica|red bull|monster|energy drink"
+    },
+    {
+      "name": "Cerveza",
+      "group": "bebidas",
+      "groupLabel": "Bebidas",
+      "level": "AVOID",
+      "criteria": [
+        "alcohol",
+        "purinas_alta",
+        "gluco_alto",
+        "ultraprocesado"
+      ],
+      "reason": "La cerveza combina alcohol y purinas de la levadura: es la bebida que más se asocia a crisis de gota e hipertrigliceridemia.",
+      "portion": "Evitar",
+      "alternatives": "Agua con gas y limón, cerveza sin alcohol solo de forma excepcional",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "cerveza|cervezas|cerveza rubia|cerveza negra|cana|birra"
+    },
+    {
+      "name": "Licor",
+      "group": "bebidas",
+      "groupLabel": "Bebidas",
+      "level": "AVOID",
+      "criteria": [
+        "alcohol",
+        "gluco_alto"
+      ],
+      "reason": "Alcohol destilado con concentración alta y azúcar añadido en muchos licores.",
+      "portion": "Evitar",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "licor|licores|ginebra|whisky|ron|vodka|aguardiente"
+    },
+    {
+      "name": "Vino tinto",
+      "group": "bebidas",
+      "groupLabel": "Bebidas",
+      "level": "AVOID",
+      "criteria": [
+        "alcohol"
+      ],
+      "reason": "El alcohol eleva triglicéridos, ácido úrico y grasa hepática; los polifenoles no compensan ese riesgo en consumo regular.",
+      "portion": "Evitar",
+      "alternatives": "Agua, agua con gas con limón, infusiones",
+      "allergens": [],
+      "keywords": "vino tinto|vino|vino blanco|copa de vino"
+    },
+    {
+      "name": "Zumo de fruta",
+      "group": "bebidas",
+      "groupLabel": "Bebidas",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "fructosa"
+      ],
+      "reason": "La fruta pierde su fibra y el azúcar se absorbe rápido; el zumo natural también eleva la glucemia y los triglicéridos.",
+      "portion": "Evitar; tomar la fruta entera",
+      "alternatives": "Fruta entera, agua con limón",
+      "allergens": [],
+      "keywords": "zumo de fruta|zumo|zumos|jugo|jugos|zumo natural|zumo de naranja"
+    },
+    {
+      "name": "Azúcar",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "fructosa"
+      ],
+      "reason": "Sacarosa al 100 %: azúcar libre sin ningún nutriente acompañante. Es el primer objetivo a reducir cuando la glucemia está alterada.",
+      "portion": "Evitar; usar canela, vainilla o fruta entera",
+      "alternatives": "",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "azucar|azucar blanco|azucar moreno|sacarosa|panela|piloncillo"
+    },
+    {
+      "name": "Chocolate con leche",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "sfa_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Azúcar, grasa láctea y aceite de palma en una matriz que favorece el picoteo.",
+      "portion": "Evitar",
+      "alternatives": "Chocolate negro ≥85 % en 10-20 g",
+      "allergens": [
+        "milk",
+        "molluscs"
+      ],
+      "keywords": "chocolate con leche|chocolate|bombones|chocolate blanco"
+    },
+    {
+      "name": "Miel",
+      "group": "condimentos",
+      "groupLabel": "Condimentos, salsas y dulces",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "fructosa"
+      ],
+      "reason": "Aunque sea natural, es azúcar libre (≈80 g de azúcar por 100 g) y eleva la glucemia igual que el azúcar.",
+      "portion": "Evitar o uso absolutamente excepcional",
+      "alternatives": "Canela, fruta entera",
+      "allergens": [],
+      "keywords": "miel|miel de abeja|sirope|jarabe|melaza|agave|sirope de agave"
+    },
+    {
+      "name": "Bollería industrial",
+      "group": "procesados",
+      "groupLabel": "Ultraprocesados y bollería",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "trans",
+        "gluco_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Combina harina refinada, azúcar, grasa saturada y a menudo grasas trans: es el patrón que más agrava simultáneamente la glucemia y el LDL.",
+      "portion": "Evitar",
+      "alternatives": "Fruta entera, yogur natural con frutos rojos, frutos secos",
+      "allergens": [
+        "molluscs"
+      ],
+      "keywords": "bolleria industrial|bolleria|croissant|cruasan|magdalena|donut|bizcocho industrial|sobao|palmera de chocolate"
+    },
+    {
+      "name": "Cereales de desayuno azucarados",
+      "group": "procesados",
+      "groupLabel": "Ultraprocesados y bollería",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Azúcar añadido del 20-35 % y almidón refinado; se absorben muy rápido y sin fibra.",
+      "portion": "Evitar",
+      "alternatives": "Avena con fruta entera y frutos secos",
+      "allergens": [],
+      "keywords": "cereales de desayuno azucarados|cereales azucarados|corn flakes|copos de maiz|cereales de desayuno|muesli azucarado"
+    },
+    {
+      "name": "Galleta",
+      "group": "procesados",
+      "groupLabel": "Ultraprocesados y bollería",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "sfa_alto",
+        "trans",
+        "ultraprocesado"
+      ],
+      "reason": "Harina refinada, azúcar y grasa vegetal (a menudo de palma); muy baja saciedad por caloría.",
+      "portion": "Evitar",
+      "alternatives": "Fruta entera, frutos secos, chocolate negro ≥85 %",
+      "allergens": [
+        "molluscs"
+      ],
+      "keywords": "galleta|galletas|galletas maria|galletas de chocolate|cookies"
+    },
+    {
+      "name": "Helado",
+      "group": "procesados",
+      "groupLabel": "Ultraprocesados y bollería",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "sfa_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Azúcar y grasa saturada concentrados en un formato de consumo rápido.",
+      "portion": "Evitar o excepcional",
+      "alternatives": "Yogur natural congelado con fruta entera",
+      "allergens": [],
+      "keywords": "helado|helados|helado de crema|polo|sorbete industrial"
+    },
+    {
+      "name": "Pizza industrial",
+      "group": "procesados",
+      "groupLabel": "Ultraprocesados y bollería",
+      "level": "AVOID",
+      "criteria": [
+        "sfa_alto",
+        "sodio_alto",
+        "gluco_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Masa refinada, queso curado, embutido y sal: reúne los cuatro factores de riesgo dietético que más se acumulan.",
+      "portion": "Evitar",
+      "alternatives": "Pizza casera con masa integral, verdura y queso fresco",
+      "allergens": [],
+      "keywords": "pizza industrial|pizza|pizzas|pizza congelada"
+    },
+    {
+      "name": "Snack de bolsa",
+      "group": "procesados",
+      "groupLabel": "Ultraprocesados y bollería",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "trans",
+        "sodio_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Frito, salado y de almidón refinado; densidad energética muy alta y poca saciedad.",
+      "portion": "Evitar",
+      "alternatives": "Frutos secos naturales sin sal, aceitunas, crudités",
+      "allergens": [],
+      "keywords": "snack de bolsa|snacks|patatas fritas de bolsa|ganchitos|cortezas|aperitivos|nachos"
+    },
+    {
+      "name": "Espirulina",
+      "group": "suplementos",
+      "groupLabel": "Suplementos y complementos",
+      "level": "AVOID",
+      "criteria": [
+        "purinas_muy_alta"
+      ],
+      "reason": "Microalga con purinas muy altas y contaminación variable por metales pesados; no es adecuada en perfil hiperuricémico.",
+      "portion": "Evitar",
+      "alternatives": "",
+      "allergens": [],
+      "keywords": "espirulina|chlorella|clorela|algas en polvo"
+    },
+    {
+      "name": "Levadura nutricional",
+      "group": "suplementos",
+      "groupLabel": "Suplementos y complementos",
+      "level": "AVOID",
+      "criteria": [
+        "purinas_muy_alta"
+      ],
+      "reason": "La levadura es el alimento con más purinas (≈500-1000 mg/100 g) y suele tomarse en dosis altas: incompatible con un perfil de ácido úrico históricamente elevado.",
+      "portion": "Evitar",
+      "alternatives": "Vitamina B12 de origen animal (huevo, lácteos, pescado) o suplemento pautado por el médico",
+      "allergens": [
+        "gluten"
+      ],
+      "keywords": "levadura nutricional|levadura de cerveza|extracto de levadura|marmite"
+    }
+  ],
+  "additives": [
+    {
+      "code": "E100",
+      "name": "Curcumina",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Colorante natural de la cúrcuma con actividad antiinflamatoria descrita.",
+      "usage": "Colorante amarillo de mostazas, lácteos y snacks"
+    },
+    {
+      "code": "E101",
+      "name": "Riboflavina",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Es vitamina B2; sin riesgo relevante en las dosis de uso alimentario.",
+      "usage": "Colorante amarillo; también se añade a harinas y cereales"
+    },
+    {
+      "code": "E140",
+      "name": "Clorofila",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Colorante verde natural sin efectos adversos descritos en las dosis habituales.",
+      "usage": "Colorante verde de bebidas, helados y chicles"
+    },
+    {
+      "code": "E160a",
+      "name": "Betacaroteno",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Precursor de vitamina A de origen natural; sin objeción en dosis alimentarias.",
+      "usage": "Colorante naranja de lácteos, margarinas y zumos"
+    },
+    {
+      "code": "E160c",
+      "name": "Extracto de pimentón",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Extracto natural con carotenoides; sin riesgo relevante, salvo alergia al pimentón.",
+      "usage": "Colorante rojo de embutidos y snacks"
+    },
+    {
+      "code": "E161b",
+      "name": "Luteína",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Carotenoide natural con efecto antioxidante y papel en la salud macular.",
+      "usage": "Colorante amarillo de bebidas y lácteos"
+    },
+    {
+      "code": "E162",
+      "name": "Rojo de remolacha",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Betanina de origen natural; sin efectos adversos relevantes.",
+      "usage": "Colorante rojo de lácteos, helados y postres"
+    },
+    {
+      "code": "E163",
+      "name": "Antocianinas",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Pigmentos polifenólicos de frutas rojas con actividad antioxidante favorable.",
+      "usage": "Colorante rojo-azulado de bebidas y postres"
+    },
+    {
+      "code": "E170",
+      "name": "Carbonato de calcio",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Aporte de calcio sin riesgo relevante en dosis alimentarias.",
+      "usage": "Colorante blanco y antiaglomerante"
+    },
+    {
+      "code": "E200",
+      "name": "Ácido sórbico",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Conservante eficaz a dosis bajas y sin efectos adversos relevantes descritos.",
+      "usage": "Conservante de lácteos, panadería y bebidas"
+    },
+    {
+      "code": "E260",
+      "name": "Ácido acético",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo"
+      ],
+      "reason": "Es el ácido del vinagre; además reduce la respuesta glucémica postprandial.",
+      "usage": "Conservante y acidulante"
+    },
+    {
+      "code": "E270",
+      "name": "Ácido láctico",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Ácido natural presente en fermentaciones; sin riesgo relevante.",
+      "usage": "Conservante y acidulante de lácteos y bebidas"
+    },
+    {
+      "code": "E300",
+      "name": "Ácido ascórbico",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Es vitamina C; antioxidante fisiológico sin objeción.",
+      "usage": "Antioxidante de bebidas, cárnicos y frutas envasadas"
+    },
+    {
+      "code": "E301",
+      "name": "Ascorbato de sodio",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Sal sódica de la vitamina C; el aporte de sodio es marginal.",
+      "usage": "Antioxidante de cárnicos y bebidas"
+    },
+    {
+      "code": "E302",
+      "name": "Ascorbato de calcio",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Sal cálcica de la vitamina C; sin riesgo relevante.",
+      "usage": "Antioxidante de frutas y verduras envasadas"
+    },
+    {
+      "code": "E306",
+      "name": "Extracto rico en tocoferoles",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Es vitamina E natural; antioxidante liposoluble favorable.",
+      "usage": "Antioxidante de aceites y frutos secos"
+    },
+    {
+      "code": "E307",
+      "name": "Alfa-tocoferol sintético",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Forma sintética de la vitamina E; sin riesgo relevante en dosis alimentarias.",
+      "usage": "Antioxidante de aceites"
+    },
+    {
+      "code": "E392",
+      "name": "Extracto de romero",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "SAFE",
+      "criteria": [
+        "antiinflamatorio"
+      ],
+      "reason": "Antioxidante natural con ácido rosmarínico; efecto antiinflamatorio favorable.",
+      "usage": "Antioxidante de aceites y snacks"
+    },
+    {
+      "code": "E322",
+      "name": "Lecitina",
+      "type": "Emulsionante",
+      "typeLabel": "Emulsionantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Emulsionante natural (soja o girasol); aporta fosfolípidos sin riesgo relevante. Vigilar solo si hay alergia a la soja.",
+      "usage": "Emulsionante de chocolate, bollería y lácteos"
+    },
+    {
+      "code": "E414",
+      "name": "Goma arábiga",
+      "type": "Emulsionante",
+      "typeLabel": "Emulsionantes",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Fibra soluble fermentable; sin riesgo relevante.",
+      "usage": "Emulsionante de bebidas y golosinas"
+    },
+    {
+      "code": "E400",
+      "name": "Ácido algínico",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Fibra de algas sin riesgo relevante; no se absorbe.",
+      "usage": "Espesante de helados y postres"
+    },
+    {
+      "code": "E401",
+      "name": "Alginato de sodio",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Fibra soluble de algas; sin objeción.",
+      "usage": "Espesante de helados y salsas"
+    },
+    {
+      "code": "E406",
+      "name": "Agar-agar",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Fibra soluble de algas; incluso aporta saciedad y modera la glucemia.",
+      "usage": "Gelificante de postres y confituras"
+    },
+    {
+      "code": "E410",
+      "name": "Goma de garrofín",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Fibra soluble de la algarroba; modera la glucemia y no se absorbe.",
+      "usage": "Espesante de helados y postres"
+    },
+    {
+      "code": "E412",
+      "name": "Goma guar",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Fibra soluble; efecto favorable sobre la glucemia postprandial.",
+      "usage": "Espesante de helados y salsas"
+    },
+    {
+      "code": "E425",
+      "name": "Konjac",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Fibra soluble de glucomanano; reduce la respuesta glucémica y el colesterol.",
+      "usage": "Gelificante de postres y sucedáneos"
+    },
+    {
+      "code": "E440",
+      "name": "Pectina",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta",
+        "antiinflamatorio"
+      ],
+      "reason": "Fibra soluble de frutas; reduce el LDL y modera la glucemia.",
+      "usage": "Gelificante de confituras y postres"
+    },
+    {
+      "code": "E460",
+      "name": "Celulosa",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "SAFE",
+      "criteria": [
+        "fibra_alta"
+      ],
+      "reason": "Fibra insoluble inerte; sin riesgo relevante y con efecto favorable sobre el tránsito.",
+      "usage": "Antiaglomerante y espesante"
+    },
+    {
+      "code": "E330",
+      "name": "Ácido cítrico",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Ácido natural de los cítricos; sin objeción en las dosis de uso alimentario.",
+      "usage": "Regulador de acidez de bebidas y conservas"
+    },
+    {
+      "code": "E331",
+      "name": "Citrato de sodio",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Regulador de acidez con aporte de sodio bajo en las dosis habituales.",
+      "usage": "Regulador de acidez de bebidas"
+    },
+    {
+      "code": "E500",
+      "name": "Carbonato de sodio",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Base del bicarbonato doméstico; sin riesgo relevante.",
+      "usage": "Gasificante y regulador de acidez"
+    },
+    {
+      "code": "E501",
+      "name": "Carbonato de potasio",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Regulador de acidez sin riesgo relevante.",
+      "usage": "Regulador de acidez y gasificante"
+    },
+    {
+      "code": "E507",
+      "name": "Ácido clorhídrico",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Regulador de acidez usado en procesos; no permanece en el producto final.",
+      "usage": "Regulador de acidez industrial"
+    },
+    {
+      "code": "E509",
+      "name": "Cloruro de calcio",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Aporte de calcio sin riesgo relevante en dosis alimentarias.",
+      "usage": "Estabilizante de conservas vegetales"
+    },
+    {
+      "code": "E516",
+      "name": "Sulfato de calcio",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Aporte de calcio y firmeza en conservas; sin objeción.",
+      "usage": "Fortificante y regulador"
+    },
+    {
+      "code": "E524",
+      "name": "Hidróxido de sodio",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Regulador de acidez; no permanece en el producto final.",
+      "usage": "Regulador de acidez"
+    },
+    {
+      "code": "E503",
+      "name": "Carbonato de amonio",
+      "type": "Gasificante",
+      "typeLabel": "Gasificantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Gasificante tradicional de repostería; sin riesgo relevante.",
+      "usage": "Gasificante de galletas y bollería"
+    },
+    {
+      "code": "E957",
+      "name": "Taumatina",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Proteína edulcorante natural de origen vegetal; sin impacto glucémico.",
+      "usage": "Edulcorante y potenciador de sabor"
+    },
+    {
+      "code": "E960",
+      "name": "Glucósidos de esteviol",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "SAFE",
+      "criteria": [
+        "gluco_bajo"
+      ],
+      "reason": "Edulcorante natural de la stevia, sin calorías ni efecto sobre la glucemia; alternativa preferible a los edulcorantes artificiales.",
+      "usage": "Edulcorante de mesa, bebidas y postres"
+    },
+    {
+      "code": "E375",
+      "name": "Niacina",
+      "type": "Nutriente",
+      "typeLabel": "Nutrientes añadidos",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Es vitamina B3; sin riesgo en las dosis de enriquecimiento.",
+      "usage": "Nutriente añadido a harinas y cereales"
+    },
+    {
+      "code": "E640",
+      "name": "Glicina",
+      "type": "Nutriente",
+      "typeLabel": "Nutrientes añadidos",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Aminoácido fisiológico sin riesgo relevante como aditivo.",
+      "usage": "Potenciador y nutriente"
+    },
+    {
+      "code": "E901",
+      "name": "Cera de abejas",
+      "type": "Otro",
+      "typeLabel": "Otros",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Recubrimiento natural de frutas; sin riesgo relevante.",
+      "usage": "Recubrimiento de frutas y golosinas"
+    },
+    {
+      "code": "E903",
+      "name": "Cera de carnauba",
+      "type": "Otro",
+      "typeLabel": "Otros",
+      "level": "SAFE",
+      "criteria": [],
+      "reason": "Recubrimiento vegetal natural; sin riesgo relevante.",
+      "usage": "Recubrimiento de frutas y golosinas"
+    },
+    {
+      "code": "E120",
+      "name": "Carmín / cochinilla",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "MODERATE",
+      "criteria": [],
+      "reason": "Colorante natural de origen animal; puede provocar reacciones alérgicas o asmáticas en personas sensibles.",
+      "usage": "Colorante rojo de lácteos, embutidos y bebidas"
+    },
+    {
+      "code": "E141",
+      "name": "Complejos cúpricos de clorofila",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "MODERATE",
+      "criteria": [],
+      "reason": "Forma estabilizada con cobre; la exposición acumulada de cobre conviene moderarla.",
+      "usage": "Colorante verde estable"
+    },
+    {
+      "code": "E150a",
+      "name": "Caramelo simple",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "gluco_alto"
+      ],
+      "reason": "Colorante de caramelo obtenido por calor; suele acompañar a productos azucarados y refrescos de cola.",
+      "usage": "Colorante de colas, salsas y bollería"
+    },
+    {
+      "code": "E150c",
+      "name": "Caramelo amónico",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "El proceso con amoníaco genera 4-metilimidazol, con límites regulatorios; preferible limitar su presencia habitual.",
+      "usage": "Colorante de salsas, cervezas y refrescos"
+    },
+    {
+      "code": "E153",
+      "name": "Carbón vegetal",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "MODERATE",
+      "criteria": [],
+      "reason": "Colorante negro que puede reducir la absorción de nutrientes y medicamentos.",
+      "usage": "Colorante negro de quesos, helados y regaliz"
+    },
+    {
+      "code": "E160b",
+      "name": "Anato",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "MODERATE",
+      "criteria": [],
+      "reason": "Colorante natural del achiote; se han descrito reacciones de intolerancia en personas sensibles.",
+      "usage": "Colorante amarillo-anaranjado de lácteos y snacks"
+    },
+    {
+      "code": "E172",
+      "name": "Óxidos e hidróxidos de hierro",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "hierro_heme"
+      ],
+      "reason": "Colorante mineral con hierro; aporta un mineral que conviene no acumular sin necesidad.",
+      "usage": "Colorante de coberturas y decoraciones"
+    },
+    {
+      "code": "E174",
+      "name": "Plata",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante metálico decorativo; sin función nutricional y de uso puramente estético.",
+      "usage": "Decoraciones de repostería"
+    },
+    {
+      "code": "E175",
+      "name": "Oro",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante metálico decorativo sin función nutricional; prescindible.",
+      "usage": "Decoraciones de repostería"
+    },
+    {
+      "code": "E202",
+      "name": "Sorbato de potasio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Muy frecuente; puede causar irritación cutánea o molestias en personas sensibles y señala producto procesado.",
+      "usage": "Conservante de bebidas, salsas y bollería"
+    },
+    {
+      "code": "E210",
+      "name": "Ácido benzoico",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Conservante que puede formar benceno en presencia de vitamina C y provocar intolerancias.",
+      "usage": "Conservante de refrescos y salsas"
+    },
+    {
+      "code": "E212",
+      "name": "Benzoato de potasio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Misma familia que el benzoato de sodio, con menor uso en refrescos.",
+      "usage": "Conservante de bebidas y salsas"
+    },
+    {
+      "code": "E220",
+      "name": "Dióxido de azufre",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Los sulfitos pueden desencadenar broncoespasmo y reacciones en personas sensibles y destruyen la tiamina.",
+      "usage": "Conservante y antioxidante de vinos, frutas secas y patatas"
+    },
+    {
+      "code": "E221",
+      "name": "Sulfito de sodio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "sodio_alto"
+      ],
+      "reason": "Sulfito con los mismos efectos que el dióxido de azufre y aporte añadido de sodio.",
+      "usage": "Conservante de vinos y frutas desecadas"
+    },
+    {
+      "code": "E223",
+      "name": "Metabisulfito de sodio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "sodio_alto"
+      ],
+      "reason": "Sulfito de uso muy extendido en vinos y frutas secas; relevante en personas sensibles.",
+      "usage": "Conservante y antioxidante"
+    },
+    {
+      "code": "E224",
+      "name": "Metabisulfito de potasio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Sulfito con las mismas consideraciones que el resto de la familia.",
+      "usage": "Conservante de vinos y zumos"
+    },
+    {
+      "code": "E228",
+      "name": "Bisulfito de potasio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Sulfito empleado en vinos y conservas vegetales.",
+      "usage": "Conservante de vinos"
+    },
+    {
+      "code": "E234",
+      "name": "Nisina",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Bacteriocina natural; su presencia indica producto procesado y puede alterar la microbiota.",
+      "usage": "Conservante de postres lácteos y quesos"
+    },
+    {
+      "code": "E280",
+      "name": "Ácido propiónico",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Conservante de panadería industrial; señala producto procesado y puede afectar a la tolerancia en sensibles.",
+      "usage": "Conservante de pan de molde y bollería"
+    },
+    {
+      "code": "E282",
+      "name": "Propionato de calcio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Conservante habitual del pan industrial; indica producto ultraprocesado.",
+      "usage": "Conservante de pan de molde"
+    },
+    {
+      "code": "E304",
+      "name": "Ascorbato de palmitato",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Éster liposoluble de la vitamina C usado en grasas; señala producto procesado.",
+      "usage": "Antioxidante de aceites y snacks"
+    },
+    {
+      "code": "E310",
+      "name": "Galato de propilo",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Antioxidante sintético; puede provocar irritación gástrica o reacciones en sensibles.",
+      "usage": "Antioxidante de grasas y snacks"
+    },
+    {
+      "code": "E311",
+      "name": "Galato de octilo",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Antioxidante sintético de la misma familia que el galato de propilo.",
+      "usage": "Antioxidante de grasas animales"
+    },
+    {
+      "code": "E325",
+      "name": "Lactato de sodio",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "MODERATE",
+      "criteria": [
+        "sodio_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Aporta sodio y señala producto procesado; relevante si hay tendencia a presión alta.",
+      "usage": "Antioxidante y potenciador en cárnicos"
+    },
+    {
+      "code": "E432",
+      "name": "Polisorbato 20",
+      "type": "Emulsionante",
+      "typeLabel": "Emulsionantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Emulsionante sintético; los polisorbatos se han relacionado con alteraciones de la microbiota intestinal.",
+      "usage": "Emulsionante de helados y bollería"
+    },
+    {
+      "code": "E433",
+      "name": "Polisorbato 80",
+      "type": "Emulsionante",
+      "typeLabel": "Emulsionantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Misma familia que el resto de polisorbatos; efecto descrito sobre la microbiota.",
+      "usage": "Emulsionante de helados y postres"
+    },
+    {
+      "code": "E435",
+      "name": "Polisorbato 60",
+      "type": "Emulsionante",
+      "typeLabel": "Emulsionantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Emulsionante sintético de la familia de los polisorbatos.",
+      "usage": "Emulsionante de bollería y coberturas"
+    },
+    {
+      "code": "E472e",
+      "name": "Ésteres de mono- y diglicéridos",
+      "type": "Emulsionante",
+      "typeLabel": "Emulsionantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Emulsionante de panadería industrial; indica producto ultraprocesado.",
+      "usage": "Emulsionante de pan de molde y bollería"
+    },
+    {
+      "code": "E475",
+      "name": "Ésteres de poliglicerol",
+      "type": "Emulsionante",
+      "typeLabel": "Emulsionantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Emulsionante sintético de uso habitual en bollería industrial.",
+      "usage": "Emulsionante de bollería y coberturas"
+    },
+    {
+      "code": "E476",
+      "name": "Polirricinoleato de poliglicerol",
+      "type": "Emulsionante",
+      "typeLabel": "Emulsionantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Emulsionante del chocolate industrial; señala producto procesado.",
+      "usage": "Emulsionante de chocolate y coberturas"
+    },
+    {
+      "code": "E481",
+      "name": "Estearoil-2-lactilato de sodio",
+      "type": "Emulsionante",
+      "typeLabel": "Emulsionantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "sodio_alto"
+      ],
+      "reason": "Emulsionante de panadería con aporte de sodio y origen en grasas procesadas.",
+      "usage": "Emulsionante de pan y bollería"
+    },
+    {
+      "code": "E407",
+      "name": "Carragenano",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "MODERATE",
+      "criteria": [
+        "inflamatorio",
+        "ultraprocesado"
+      ],
+      "reason": "Muy usado en lácteos y bebidas vegetales; se discute su efecto sobre la inflamación intestinal y la microbiota.",
+      "usage": "Espesante de lácteos, bebidas vegetales y cárnicos"
+    },
+    {
+      "code": "E415",
+      "name": "Goma xantana",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Fermentada de uso muy extendido; en dosis altas puede causar molestias digestivas. Sin gluten, útil en panadería.",
+      "usage": "Espesante de salsas, pan sin gluten y bebidas"
+    },
+    {
+      "code": "E418",
+      "name": "Goma gellan",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Gelificante de uso creciente en bebidas vegetales; señala producto procesado.",
+      "usage": "Gelificante de bebidas y postres"
+    },
+    {
+      "code": "E461",
+      "name": "Metilcelulosa",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Derivado de la celulosa; señala producto procesado.",
+      "usage": "Espesante y sustituto de grasa"
+    },
+    {
+      "code": "E464",
+      "name": "Hidroxipropilmetilcelulosa",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Derivado de la celulosa de uso muy extendido en cápsulas y productos procesados.",
+      "usage": "Espesante y formador de película"
+    },
+    {
+      "code": "E466",
+      "name": "Carboximetilcelulosa",
+      "type": "Espesante",
+      "typeLabel": "Espesantes y gelificantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Se ha descrito efecto sobre la microbiota intestinal y la inflamación en estudios experimentales.",
+      "usage": "Espesante de helados, lácteos y pan"
+    },
+    {
+      "code": "E339",
+      "name": "Fosfatos de sodio",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "sodio_alto"
+      ],
+      "reason": "Fosfatos añadidos con aporte de sodio; conviene limitar la carga total de fósforo inorgánico.",
+      "usage": "Estabilizante de cárnicos y lácteos"
+    },
+    {
+      "code": "E340",
+      "name": "Fosfatos de potasio",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Fosfatos añadidos; misma consideración sobre la carga de fósforo inorgánico.",
+      "usage": "Estabilizante de cárnicos"
+    },
+    {
+      "code": "E341",
+      "name": "Fosfatos de calcio",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Fosfatos añadidos; señalan producto procesado.",
+      "usage": "Agente de hinchado y estabilizante"
+    },
+    {
+      "code": "E450",
+      "name": "Difosfatos",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "sodio_alto"
+      ],
+      "reason": "Fosfatos añadidos con aporte de sodio; conviene limitar el fósforo inorgánico total.",
+      "usage": "Agente de hinchado y estabilizante"
+    },
+    {
+      "code": "E451",
+      "name": "Trifosfatos",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Fosfatos añadidos; misma consideración que el resto de la familia.",
+      "usage": "Estabilizante de cárnicos y mariscos"
+    },
+    {
+      "code": "E508",
+      "name": "Cloruro de potasio",
+      "type": "Regulador",
+      "typeLabel": "Reguladores de acidez",
+      "level": "MODERATE",
+      "criteria": [
+        "sodio_alto"
+      ],
+      "reason": "Sustituto de la sal; aporta potasio, que conviene no acumular en exceso.",
+      "usage": "Sustituto de la sal y gelificante"
+    },
+    {
+      "code": "E338",
+      "name": "Ácido fosfórico",
+      "type": "Acidulante",
+      "typeLabel": "Acidulantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Acidulante de las bebidas de cola; el exceso de fósforo inorgánico se asocia a pérdida de densidad ósea y a enfermedad renal crónica.",
+      "usage": "Acidulante de refrescos de cola"
+    },
+    {
+      "code": "E627",
+      "name": "Guanilato de sodio",
+      "type": "Potenciador",
+      "typeLabel": "Potenciadores del sabor",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "sodio_alto",
+        "purinas_alta"
+      ],
+      "reason": "Potenciador del sabor que se usa junto al glutamato; aporta sodio y señala ultraprocesado. Se asocia a crisis de gota por su contenido en purinas.",
+      "usage": "Potenciador de snacks y sopas"
+    },
+    {
+      "code": "E631",
+      "name": "Inosinato de sodio",
+      "type": "Potenciador",
+      "typeLabel": "Potenciadores del sabor",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "sodio_alto",
+        "purinas_alta"
+      ],
+      "reason": "Potenciador con la misma consideración que el guanilato; también aporta purinas.",
+      "usage": "Potenciador de snacks y sopas"
+    },
+    {
+      "code": "E635",
+      "name": "Ribonucleótidos de sodio",
+      "type": "Potenciador",
+      "typeLabel": "Potenciadores del sabor",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado",
+        "purinas_alta",
+        "sodio_alto"
+      ],
+      "reason": "Mezcla de potenciadores que aporta purinas y sodio; relevante cuando el ácido úrico está elevado.",
+      "usage": "Potenciador de snacks y sopas"
+    },
+    {
+      "code": "E636",
+      "name": "Maltol",
+      "type": "Potenciador",
+      "typeLabel": "Potenciadores del sabor",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Potenciador del dulzor que aumenta la palatabilidad de productos azucarados.",
+      "usage": "Potenciador de sabor dulce"
+    },
+    {
+      "code": "E953",
+      "name": "Isomaltosa",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_medio",
+        "ultraprocesado"
+      ],
+      "reason": "Polialcohol con efecto laxante a dosis altas y carga glucémica no nula.",
+      "usage": "Edulcorante de golosinas sin azúcar"
+    },
+    {
+      "code": "E961",
+      "name": "Neotamo",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Edulcorante artificial de alta intensidad; sin calorías, pero sin beneficio demostrado sobre el control glucémico.",
+      "usage": "Edulcorante de chicles y bebidas"
+    },
+    {
+      "code": "E964",
+      "name": "Jarabe de poliglicitol",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_medio"
+      ],
+      "reason": "Edulcorante con carga glucémica baja pero efecto laxante a dosis altas.",
+      "usage": "Edulcorante de golosinas y helados sin azúcar"
+    },
+    {
+      "code": "E965",
+      "name": "Maltitol",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_alto",
+        "ultraprocesado"
+      ],
+      "reason": "Polialcohol con índice glucémico real (≈35-52) y efecto laxante; no es un sustituto neutro del azúcar.",
+      "usage": "Edulcorante de chocolate y golosinas sin azúcar"
+    },
+    {
+      "code": "E967",
+      "name": "Xilitol",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "gluco_medio"
+      ],
+      "reason": "Polialcohol con menor índice glucémico que el maltitol, pero efecto laxante a dosis altas y riesgo de intoxicación por consumo en mascotas.",
+      "usage": "Edulcorante de chicles y dentífricos"
+    },
+    {
+      "code": "E968",
+      "name": "Eritritol",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "inflamatorio",
+        "ultraprocesado"
+      ],
+      "reason": "Polialcohol sin calorías ni efecto glucémico, pero estudios recientes lo asocian a mayor riesgo trombótico cardiovascular: conviene restringirlo.",
+      "usage": "Edulcorante de bebidas y repostería sin azúcar"
+    },
+    {
+      "code": "E969",
+      "name": "Advantamo",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Edulcorante intenso de nueva generación; sin ventaja clínica demostrada.",
+      "usage": "Edulcorante de bebidas"
+    },
+    {
+      "code": "E422",
+      "name": "Glicerina",
+      "type": "Otro",
+      "typeLabel": "Otros",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Humectante sin efecto glucémico relevante, pero señala producto procesado.",
+      "usage": "Humectante de bollería y golosinas"
+    },
+    {
+      "code": "E551",
+      "name": "Dióxido de silicio",
+      "type": "Otro",
+      "typeLabel": "Otros",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Antiaglomerante en forma de nanopartículas; su presencia indica producto en polvo procesado.",
+      "usage": "Antiaglomerante de especias y suplementos"
+    },
+    {
+      "code": "E900",
+      "name": "Dimetilpolisiloxano",
+      "type": "Otro",
+      "typeLabel": "Otros",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Antiespumante de uso industrial; señala producto procesado.",
+      "usage": "Antiespumante de aceites de fritura"
+    },
+    {
+      "code": "E904",
+      "name": "Goma laca",
+      "type": "Otro",
+      "typeLabel": "Otros",
+      "level": "MODERATE",
+      "criteria": [],
+      "reason": "Resina de origen animal; puede causar reacciones en personas sensibles.",
+      "usage": "Recubrimiento brillante de golosinas"
+    },
+    {
+      "code": "E914",
+      "name": "Cera de polietileno oxidada",
+      "type": "Otro",
+      "typeLabel": "Otros",
+      "level": "MODERATE",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Recubrimiento sintético de frutas; prescindible.",
+      "usage": "Recubrimiento de frutas"
+    },
+    {
+      "code": "E102",
+      "name": "Tartrazina",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Colorante azoico sintético. La UE obliga a advertir que puede afectar a la actividad y la atención en niños; es un colorante prescindible y de perfil inflamatorio.",
+      "usage": "Colorante amarillo de refrescos, gelatinas y snacks"
+    },
+    {
+      "code": "E104",
+      "name": "Amarillo de quinoleína",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante sintético con advertencia obligatoria por hiperactividad; prescindible.",
+      "usage": "Colorante amarillo-verdoso de bebidas y helados"
+    },
+    {
+      "code": "E110",
+      "name": "Amarillo ocaso FCF",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Colorante azoico con advertencia de hiperactividad y posibles reacciones alérgicas en sensibles.",
+      "usage": "Colorante naranja-amarillo de refrescos y snacks"
+    },
+    {
+      "code": "E122",
+      "name": "Azorrubina / carmoisina",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante azoico con advertencia de hiperactividad; prohibido en algunos países.",
+      "usage": "Colorante rojo de postres y refrescos"
+    },
+    {
+      "code": "E124",
+      "name": "Ponceau 4R",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante azoico rojo con advertencia de hiperactividad; retirado en EE. UU. y restringido en la UE.",
+      "usage": "Colorante rojo de embutidos y postres"
+    },
+    {
+      "code": "E127",
+      "name": "Eritrosina",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante sintético con restricciones de uso por exposición a yodo; solo permitido en cerezas confitadas.",
+      "usage": "Colorante rojo de cerezas en conserva"
+    },
+    {
+      "code": "E128",
+      "name": "Rojo 2G",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante azoico retirado del mercado europeo por sospecha de genotoxicidad.",
+      "usage": "Uso no autorizado en la UE"
+    },
+    {
+      "code": "E129",
+      "name": "Rojo allura AC",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Colorante azoico con advertencia de hiperactividad; uno de los más presentes en snacks y bebidas.",
+      "usage": "Colorante rojo de snacks, gelatinas y bebidas"
+    },
+    {
+      "code": "E131",
+      "name": "Azul patentado V",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante sintético azul con restricciones por exposición y prohibido en algunos países.",
+      "usage": "Colorante azul de embutidos y bebidas"
+    },
+    {
+      "code": "E132",
+      "name": "Indigotina / carmín de índigo",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Colorante sintético con advertencia de hiperactividad y posible efecto sobre la permeabilidad intestinal.",
+      "usage": "Colorante azul de snacks y lácteos"
+    },
+    {
+      "code": "E133",
+      "name": "Azul brillante FCF",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Colorante sintético con advertencia de hiperactividad y reacciones alérgicas descritas.",
+      "usage": "Colorante azul de bebidas, helados y golosinas"
+    },
+    {
+      "code": "E142",
+      "name": "Verde S",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante sintético verde restringido en la UE y prohibido en varios países.",
+      "usage": "Colorante verde de salsas y postres"
+    },
+    {
+      "code": "E150d",
+      "name": "Caramelo de sulfito amónico",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "gluco_alto",
+        "inflamatorio"
+      ],
+      "reason": "El caramelo de las bebidas de cola: el proceso genera 4-metilimidazol y su consumo se asocia a ingesta alta de azúcar libre en esas bebidas.",
+      "usage": "Colorante de refrescos de cola"
+    },
+    {
+      "code": "E151",
+      "name": "Negro brillante BN",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante azoico negro con restricciones de uso en la UE y prohibido en algunos países.",
+      "usage": "Colorante negro de salsas y regaliz"
+    },
+    {
+      "code": "E155",
+      "name": "Marrón HT",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante azoico con uso muy restringido por exposición.",
+      "usage": "Colorante marrón de bollería y postres"
+    },
+    {
+      "code": "E171",
+      "name": "Dióxido de titanio",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Prohibido como aditivo alimentario en la UE desde 2022 tras la evaluación de EFSA por incertidumbre sobre su genotoxicidad (nanopartículas). Evitar.",
+      "usage": "Colorante blanco de golosinas, chicles y coberturas"
+    },
+    {
+      "code": "E173",
+      "name": "Aluminio",
+      "type": "Colorante",
+      "typeLabel": "Colorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Colorante metálico con límites muy estrictos por acumulación de aluminio.",
+      "usage": "Decoraciones metálicas de repostería"
+    },
+    {
+      "code": "E211",
+      "name": "Benzoato de sodio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Puede generar benceno (carcinógeno) al reaccionar con el ácido ascórbico de las bebidas; asociado a hiperactividad junto con los colorantes azoicos.",
+      "usage": "Conservante de refrescos, salsas y aliños"
+    },
+    {
+      "code": "E235",
+      "name": "Natamicina / pimaricina",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Antifúngico de uso superficial en quesos y embutidos; es un antibiótico y su uso alimentario es controvertido por resistencia antimicrobiana.",
+      "usage": "Antifúngico superficial de quesos y embutidos"
+    },
+    {
+      "code": "E249",
+      "name": "Nitrito de potasio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Los nitritos pueden formar nitrosaminas (carcinógenos) en el estómago y a altas temperaturas; la IARC clasifica la carne procesada como carcinógeno del grupo 1.",
+      "usage": "Curado de carnes"
+    },
+    {
+      "code": "E250",
+      "name": "Nitrito de sodio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio",
+        "sodio_alto"
+      ],
+      "reason": "Curado de carnes procesadas: forma nitrosaminas y la IARC asocia la carne procesada a cáncer colorrectal.",
+      "usage": "Curado de jamón, embutidos y salchichas"
+    },
+    {
+      "code": "E251",
+      "name": "Nitrato de sodio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio",
+        "sodio_alto"
+      ],
+      "reason": "Se convierte en nitrito en el organismo; mismas consideraciones que el nitrito de sodio.",
+      "usage": "Curado de carnes curadas"
+    },
+    {
+      "code": "E252",
+      "name": "Nitrato de potasio",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Nitrato que se reduce a nitrito; mismas consideraciones.",
+      "usage": "Curado de carnes"
+    },
+    {
+      "code": "E284",
+      "name": "Ácido bórico",
+      "type": "Conservante",
+      "typeLabel": "Conservantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Uso muy restringido (caviar) por toxicidad; no debe aparecer en la dieta habitual.",
+      "usage": "Conservante de sucedáneos de caviar"
+    },
+    {
+      "code": "E320",
+      "name": "BHA (butilhidroxianisol)",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "inflamatorio"
+      ],
+      "reason": "Antioxidante sintético clasificado por la IARC como posible carcinógeno (grupo 2B) y con efecto sobre el perfil lipídico. Evitar.",
+      "usage": "Antioxidante de snacks, sopas y chicles"
+    },
+    {
+      "code": "E321",
+      "name": "BHT (butilhidroxitolueno)",
+      "type": "Antioxidante",
+      "typeLabel": "Antioxidantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Antioxidante sintético con efectos descritos sobre el hígado y la tiroides en estudios animales; prescindible.",
+      "usage": "Antioxidante de snacks y grasas"
+    },
+    {
+      "code": "E471",
+      "name": "Mono- y diglicéridos de ácidos grasos",
+      "type": "Emulsionante",
+      "typeLabel": "Emulsionantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "trans"
+      ],
+      "reason": "Emulsionante muy común que puede contener grasas trans según el origen de la grasa y que señala ultraprocesado; las grasas trans se evitan.",
+      "usage": "Emulsionante de bollería, pan y helados"
+    },
+    {
+      "code": "E621",
+      "name": "Glutamato monosódico",
+      "type": "Potenciador",
+      "typeLabel": "Potenciadores del sabor",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "sodio_alto"
+      ],
+      "reason": "Potenciador del sabor que aumenta la palatabilidad y la ingesta; asociado a cefalea en sensibles y a mayor consumo de ultraprocesados. Aporta sodio.",
+      "usage": "Potenciador de snacks, sopas y salsas"
+    },
+    {
+      "code": "E622",
+      "name": "Glutamato monopotásico",
+      "type": "Potenciador",
+      "typeLabel": "Potenciadores del sabor",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Misma familia que el glutamato monosódico, con el mismo efecto sobre la palatabilidad.",
+      "usage": "Potenciador del sabor"
+    },
+    {
+      "code": "AZUCAR",
+      "name": "Azúcar (sacarosa)",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "fructosa"
+      ],
+      "reason": "Azúcar libre por definición. La OMS recomienda menos del 5 % de la energía en azúcares libres (≈25 g al día), un margen que se agota con muy poco producto azucarado.",
+      "usage": "Azúcar de mesa y base de bollería y refrescos"
+    },
+    {
+      "code": "E420",
+      "name": "Sorbitol",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_medio",
+        "ultraprocesado"
+      ],
+      "reason": "Polialcohol con efecto laxante significativo a partir de dosis moderadas y carga glucémica no despreciable; no aporta ventaja frente al azúcar.",
+      "usage": "Humectante y edulcorante de chicles y productos sin azúcar"
+    },
+    {
+      "code": "E421",
+      "name": "Manitol",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_medio",
+        "ultraprocesado"
+      ],
+      "reason": "Polialcohol con efecto laxante marcado y diarrea osmótica; bajo beneficio como edulcorante.",
+      "usage": "Edulcorante de chicles y recubrimientos"
+    },
+    {
+      "code": "E950",
+      "name": "Acesulfamo K",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "gluco_alto"
+      ],
+      "reason": "Edulcorante artificial muy frecuente en refrescos zero; se ha descrito efecto sobre la microbiota y la tolerancia a la glucosa.",
+      "usage": "Edulcorante de refrescos, chicles y postres"
+    },
+    {
+      "code": "E951",
+      "name": "Aspartamo",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "La IARC lo clasificó en 2023 como posiblemente carcinógeno para los humanos (grupo 2B). Prescindible en una dieta de riesgo cardiometabólico.",
+      "usage": "Edulcorante de refrescos, yogures y chicles"
+    },
+    {
+      "code": "E952",
+      "name": "Ciclamato",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Edulcorante artificial prohibido en EE. UU. desde 1970; en la UE está limitado a determinadas categorías. Sin ventaja frente a alternativas naturales.",
+      "usage": "Edulcorante de bebidas y productos sin azúcar"
+    },
+    {
+      "code": "E954",
+      "name": "Sacarina",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Edulcorante artificial con sabor metálico; su uso se asocia a peor respuesta glucémica en algunos estudios y no aporta beneficio.",
+      "usage": "Edulcorante de bebidas y productos sin azúcar"
+    },
+    {
+      "code": "E955",
+      "name": "Sucralosa",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado",
+        "gluco_alto"
+      ],
+      "reason": "Edulcorante artificial; se ha descrito alteración de la microbiota intestinal y de la tolerancia a la glucosa, además de formación de compuestos clorados al calentarse.",
+      "usage": "Edulcorante de bebidas, postres y repostería"
+    },
+    {
+      "code": "E956",
+      "name": "Alitamo",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Edulcorante artificial de alta intensidad; sin ventaja y con el mismo perfil de dudas que el resto de intensos artificiales.",
+      "usage": "Edulcorante de bebidas"
+    },
+    {
+      "code": "E962",
+      "name": "Sal de aspartamo-acesulfamo",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "ultraprocesado"
+      ],
+      "reason": "Combina aspartamo y acesulfamo: acumula las consideraciones de ambos.",
+      "usage": "Edulcorante de mesa y bebidas"
+    },
+    {
+      "code": "FRUCTOSA",
+      "name": "Fructosa añadida",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "fructosa",
+        "gluco_alto"
+      ],
+      "reason": "La fructosa añadida (no la de la fruta entera) se metaboliza en el hígado y eleva triglicéridos y ácido úrico; especialmente desaconsejada.",
+      "usage": "Edulcorante de productos para diabéticos y bebidas"
+    },
+    {
+      "code": "JARABE_MAIZ",
+      "name": "Jarabe de maíz de alta fructosa",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "fructosa",
+        "ultraprocesado"
+      ],
+      "reason": "Fructosa libre en disolución: eleva triglicéridos, favorece el hígado graso y la resistencia a la insulina. Es el azúcar añadido más desfavorable.",
+      "usage": "Edulcorante de refrescos y salsas industriales"
+    },
+    {
+      "code": "MELAZA",
+      "name": "Melaza",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "fructosa"
+      ],
+      "reason": "Subproducto azucarado con alta concentración de azúcares libres y minerales residuales.",
+      "usage": "Endulzante de repostería"
+    },
+    {
+      "code": "MIEL",
+      "name": "Miel",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "gluco_alto",
+        "fructosa"
+      ],
+      "reason": "Azúcar libre (≈80 g/100 g) con la misma consideración que el azúcar de mesa; ser natural no la hace inocua para la glucemia.",
+      "usage": "Endulzante y base de repostería"
+    },
+    {
+      "code": "SIROPE_AGAVE",
+      "name": "Sirope de agave",
+      "type": "Edulcorante",
+      "typeLabel": "Edulcorantes",
+      "level": "AVOID",
+      "criteria": [
+        "fructosa",
+        "gluco_alto"
+      ],
+      "reason": "Aunque se publicita como natural, es ≈85 % fructosa libre: peor perfil metabólico que el azúcar de mesa.",
+      "usage": "Edulcorante de bebidas y postres"
+    }
+  ],
+  "summary": {
+    "foods": {
+      "SAFE": 87,
+      "MODERATE": 56,
+      "AVOID": 36
+    },
+    "additives": {
+      "SAFE": 43,
+      "MODERATE": 60,
+      "AVOID": 44
+    }
+  }
+}

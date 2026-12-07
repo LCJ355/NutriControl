@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icono de NutriControl: una granada abierta mostrando sus arilos.
+  Dibujada como vectorial para que se vea nitida en cualquier densidad y para no
+  anadir binarios al repositorio. La version raster (herramientas/generar_icono.py)
+  reproduce esta misma figura para los Android anteriores a 8.0.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- La corona o caliz, tan caracteristica de la granada. Se dibuja antes que
+         la fruta para que su base quede oculta bajo el cuerpo y no parezca
+         flotar por encima. -->
+    <path
+        android:fillColor="#B01527"
+        android:pathData="M45,40 L44,23 L48.5,28 L48.5,24 L54,17 L59.5,24 L59.5,28 L64,23 L63,40 Z" />
+
+    <!-- Cuerpo de la granada. -->
+    <path
+        android:fillColor="#C0182B"
+        android:pathData="M54,80 C39,80 30,69 30,55 C30,41 39,32 54,32 C69,32 78,41 78,55 C78,69 69,80 54,80 Z" />
+
+    <!-- Corte en la cara frontal: la pulpa blanca que envuelve los arilos. -->
+    <path
+        android:fillColor="#F2C3C8"
+        android:pathData="M54,76 C43.5,76 37,68.5 37,59 C37,49.5 43.5,42 54,42 C64.5,42 71,49.5 71,59 C71,68.5 64.5,76 54,76 Z" />
+
+    <!-- Arilos: las semillas, agrupadas de forma irregular como en la fruta. -->
+    <path
+        android:fillColor="#D8233C"
+        android:pathData="M47.5,55 m-5.2,0 a5.2,5.2 0 1,0 10.4,0 a5.2,5.2 0 1,0 -10.4,0 Z" />
+    <path
+        android:fillColor="#D8233C"
+        android:pathData="M61.5,54 m-5.2,0 a5.2,5.2 0 1,0 10.4,0 a5.2,5.2 0 1,0 -10.4,0 Z" />
+    <path
+        android:fillColor="#D8233C"
+        android:pathData="M53.5,68 m-5.2,0 a5.2,5.2 0 1,0 10.4,0 a5.2,5.2 0 1,0 -10.4,0 Z" />
+    <path
+        android:fillColor="#D8233C"
+        android:pathData="M43,68 m-3.6,0 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0 Z" />
+    <path
+        android:fillColor="#D8233C"
+        android:pathData="M65.5,68 m-3.6,0 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0 Z" />
+
+    <!-- Brillo de los arilos: hace que parezcan jugosos y no simples circulos. -->
+    <path
+        android:fillColor="#80FFFFFF"
+        android:pathData="M45.8,53 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 Z" />
+    <path
+        android:fillColor="#80FFFFFF"
+        android:pathData="M59.8,52 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 Z" />
+    <path
+        android:fillColor="#80FFFFFF"
+        android:pathData="M51.8,66 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 Z" />
+</vector>
