@@ -83,25 +83,24 @@ object GlucoseEngine {
             else -> "ALTO"
         }
 
-        val reason = buildString {
+        val tieneDiabetes = profile != null && hasDiabetes(profile)
+        val reason = buildList {
             if (carbs != null) {
-                append("Hidratos: ${formatValue(carbs)} g/100 g — $carbsStatus")
+                add("Hidratos: ${formatValue(carbs)} g/100 g — $carbsStatus")
             }
             if (sugars != null) {
-                if (isNotEmpty()) append(". ")
-                append("Azúcares: ${formatValue(sugars)} g/100 g — $sugarsStatus")
+                add("Azúcares: ${formatValue(sugars)} g/100 g — $sugarsStatus")
             }
             if (fiber != null) {
-                if (isNotEmpty()) append(". ")
-                append("Fibra: ${formatValue(fiber)} g/100 g — $fiberStatus")
+                add("Fibra: ${formatValue(fiber)} g/100 g — $fiberStatus")
             }
             if (carbs == null && sugars == null && fiber == null) {
-                append("No se han podido extraer datos de hidratos, azúcares o fibra.")
+                add("No se han podido extraer datos de hidratos, azúcares o fibra.")
             }
-            if (profile != null && hasDiabetes(profile)) {
-                append(" Se han aplicado umbrales ajustados por condición médica.")
+            if (tieneDiabetes) {
+                add("Se han aplicado umbrales ajustados por condición médica.")
             }
-        }
+        }.joinToString("\n")
 
         return GlucoseAnalysis(
             label = label,
