@@ -71,6 +71,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -118,11 +119,13 @@ import com.nutricontrol.app.engine.ProductInfo
 import com.nutricontrol.app.viewmodel.MainViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nutricontrol.app.ui.Green40
 import com.nutricontrol.app.ui.GreenSuccess
 import com.nutricontrol.app.ui.HarleyOrange
 import com.nutricontrol.app.ui.OrangeWarning
-import com.nutricontrol.app.ui.OrangeWarningLight
 import com.nutricontrol.app.ui.RedError
+import com.nutricontrol.app.ui.Teal40
+import com.nutricontrol.app.ui.fondoAviso
 import com.nutricontrol.app.ui.components.AnalysisSectionCard
 import com.nutricontrol.app.ui.components.FeatureCard
 import com.nutricontrol.app.ui.components.MorseResultBanner
@@ -310,7 +313,14 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                                     1 -> AppScreen.History
                                     else -> AppScreen.Profile
                                 }
-                            }
+                            },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = Color(0xFF1A0D00),
+                                selectedTextColor = HarleyOrange,
+                                indicatorColor = HarleyOrange,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         )
                     }
                 }
@@ -717,10 +727,7 @@ private fun HomeScreen(
                 .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
                 .background(
                     Brush.linearGradient(
-                        colors = listOf(
-                            MaterialTheme.colorScheme.primary,
-                            MaterialTheme.colorScheme.secondary
-                        )
+                        colors = listOf(Green40, Teal40)
                     )
                 )
                 .padding(horizontal = 20.dp, vertical = 20.dp)
@@ -782,7 +789,7 @@ private fun HomeScreen(
                     .fillMaxWidth()
                     .padding(start = 20.dp, end = 20.dp, top = 16.dp),
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = OrangeWarningLight)
+                colors = CardDefaults.cardColors(containerColor = fondoAviso())
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp),
@@ -1918,10 +1925,7 @@ private fun ProfileScreen(
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(
-                            MaterialTheme.colorScheme.primary,
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
-                        )
+                        colors = listOf(Green40, Teal40)
                     )
                 )
                 .padding(horizontal = 24.dp, vertical = 28.dp)
@@ -2451,10 +2455,7 @@ private fun HistoryScreen(
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(
-                            MaterialTheme.colorScheme.primary,
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
-                        )
+                        colors = listOf(Green40, Teal40)
                     )
                 )
                 .padding(horizontal = 24.dp, vertical = 28.dp)

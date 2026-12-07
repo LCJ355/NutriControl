@@ -15,6 +15,7 @@ val Teal40 = Color(0xFF00897B)
 val Teal80 = Color(0xFF80CBC4)
 
 val Surface = Color(0xFFFFFFFF)
+val BackgroundDark = Color(0xFF0D0F10)
 val SurfaceDark = Color(0xFF1A1C1E)
 val SurfaceVariant = Color(0xFFF1F5F3)
 val SurfaceVariantDark = Color(0xFF2A2D2F)

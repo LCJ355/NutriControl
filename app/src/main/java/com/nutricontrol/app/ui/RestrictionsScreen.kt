@@ -137,10 +137,7 @@ fun RestrictionsScreen(
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(
-                            MaterialTheme.colorScheme.primary,
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
-                        )
+                        colors = listOf(Green40, Teal40)
                     )
                 )
                 .padding(horizontal = 24.dp, vertical = 28.dp)
@@ -272,7 +269,7 @@ internal fun MensajeImportacion(mensaje: String?, onDescartar: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = GreenSuccessLight)
+        colors = CardDefaults.cardColors(containerColor = fondoExito())
     ) {
         Row(
             modifier = Modifier

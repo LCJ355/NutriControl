@@ -451,7 +451,7 @@ private fun MenuSaveCard(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(containerColor = GreenSuccessLight)
+                colors = CardDefaults.cardColors(containerColor = fondoExito())
             ) {
                 Row(
                     modifier = Modifier
@@ -463,7 +463,7 @@ private fun MenuSaveCard(
                     Icon(
                         Icons.Default.Check,
                         contentDescription = null,
-                        tint = GreenSuccess,
+                        tint = colorExito(),
                         modifier = Modifier.size(20.dp)
                     )
                     Text(
@@ -561,7 +561,7 @@ private fun MenuErrorCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = RedErrorLight)
+        colors = CardDefaults.cardColors(containerColor = fondoError())
     ) {
         Column(
             modifier = Modifier
@@ -582,7 +582,7 @@ private fun MenuErrorCard(
                     Icon(
                         Icons.Default.Warning,
                         contentDescription = null,
-                        tint = RedError,
+                        tint = colorError(),
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -681,14 +681,14 @@ private fun MenuAnalysisContent(analysis: MenuAnalysis) {
 @Composable
 private fun MenuSummaryCard(analysis: MenuAnalysis) {
     val colorFondo = when {
-        analysis.dangerCount > 0 -> RedErrorLight
-        analysis.warningCount > 0 -> OrangeWarningLight
-        else -> GreenSuccessLight
+        analysis.dangerCount > 0 -> fondoError()
+        analysis.warningCount > 0 -> fondoAviso()
+        else -> fondoExito()
     }
     val colorTexto = when {
-        analysis.dangerCount > 0 -> RedError
-        analysis.warningCount > 0 -> OrangeWarning
-        else -> GreenSuccess
+        analysis.dangerCount > 0 -> colorError()
+        analysis.warningCount > 0 -> colorAviso()
+        else -> colorExito()
     }
 
     Card(
@@ -767,9 +767,9 @@ private fun DishCard(dish: MenuDish) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 val color = when (dish.level) {
-                    MenuAlertLevel.DANGER -> RedError
-                    MenuAlertLevel.WARNING -> OrangeWarning
-                    null -> GreenSuccess
+                    MenuAlertLevel.DANGER -> colorError()
+                    MenuAlertLevel.WARNING -> colorAviso()
+                    null -> colorExito()
                 }
                 Box(
                     modifier = Modifier
@@ -814,12 +814,12 @@ private fun AlertChip(alert: MenuAlert) {
     val texto: Color
     when (alert.level) {
         MenuAlertLevel.DANGER -> {
-            fondo = RedErrorLight
-            texto = RedError
+            fondo = fondoError()
+            texto = colorError()
         }
         MenuAlertLevel.WARNING -> {
-            fondo = OrangeWarningLight
-            texto = Color(0xFFB26A00)
+            fondo = fondoAviso()
+            texto = colorAviso()
         }
     }
     Box(

@@ -26,12 +26,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nutricontrol.app.engine.Recommendation
 import com.nutricontrol.app.engine.RecommendationLevel
-import com.nutricontrol.app.ui.GreenSuccess
-import com.nutricontrol.app.ui.GreenSuccessLight
-import com.nutricontrol.app.ui.OrangeWarning
-import com.nutricontrol.app.ui.OrangeWarningLight
-import com.nutricontrol.app.ui.RedError
-import com.nutricontrol.app.ui.RedErrorLight
+import com.nutricontrol.app.ui.colorAviso
+import com.nutricontrol.app.ui.colorError
+import com.nutricontrol.app.ui.colorExito
+import com.nutricontrol.app.ui.fondoAviso
+import com.nutricontrol.app.ui.fondoError
+import com.nutricontrol.app.ui.fondoExito
 
 @Composable
 fun RecommendationCard(
@@ -40,11 +40,11 @@ fun RecommendationCard(
 ) {
     val (color, container, icon) = when (recommendation.level) {
         RecommendationLevel.RECOMENDADO ->
-            Triple(GreenSuccess, GreenSuccessLight, Icons.Default.CheckCircle)
+            Triple(colorExito(), fondoExito(), Icons.Default.CheckCircle)
         RecommendationLevel.RESTRINGIR ->
-            Triple(OrangeWarning, OrangeWarningLight, Icons.Default.Warning)
+            Triple(colorAviso(), fondoAviso(), Icons.Default.Warning)
         RecommendationLevel.NO_RECOMENDADO ->
-            Triple(RedError, RedErrorLight, Icons.Default.Cancel)
+            Triple(colorError(), fondoError(), Icons.Default.Cancel)
         RecommendationLevel.SIN_DATOS ->
             Triple(
                 MaterialTheme.colorScheme.onSurfaceVariant,

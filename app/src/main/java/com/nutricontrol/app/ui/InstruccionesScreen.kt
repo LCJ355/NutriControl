@@ -49,10 +49,7 @@ fun InstruccionesScreen(
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(
-                            MaterialTheme.colorScheme.primary,
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
-                        )
+                        colors = listOf(Green40, Teal40)
                     )
                 )
                 .padding(horizontal = 24.dp, vertical = 24.dp)

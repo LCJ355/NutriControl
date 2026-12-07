@@ -1,12 +1,12 @@
 package com.nutricontrol.app.ui
 
 import android.app.Activity
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
@@ -38,10 +38,10 @@ private val LightColorScheme = lightColorScheme(
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Green80,
-    onPrimary = Green10,
-    primaryContainer = Green40,
-    onPrimaryContainer = Green90,
+    primary = HarleyOrange,
+    onPrimary = Color(0xFF1A0D00),
+    primaryContainer = Color(0xFF4A2200),
+    onPrimaryContainer = Color(0xFFFFD9BF),
     secondary = Teal80,
     onSecondary = Green10,
     secondaryContainer = Green40,
@@ -50,12 +50,12 @@ private val DarkColorScheme = darkColorScheme(
     onTertiary = Green10,
     tertiaryContainer = Blue40,
     onTertiaryContainer = Blue90,
-    background = SurfaceDark,
-    onBackground = Green80,
+    background = BackgroundDark,
+    onBackground = Color(0xFFE6F0ED),
     surface = SurfaceDark,
-    onSurface = Green80,
+    onSurface = Color(0xFFE6F0ED),
     surfaceVariant = SurfaceVariantDark,
-    onSurfaceVariant = Green80,
+    onSurfaceVariant = Color(0xFFA9C3BD),
     error = RedErrorDark,
     onError = Green10,
     errorContainer = RedError,
@@ -66,7 +66,9 @@ private val DarkColorScheme = darkColorScheme(
 
 @Composable
 fun NutriControlTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    // La app usa siempre el tema oscuro: fondo negro y menos consumo en pantallas
+    // OLED. El parametro se mantiene para poder volver a seguir al sistema.
+    darkTheme: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
@@ -75,7 +77,9 @@ fun NutriControlTheme(
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
+            val controlador = WindowCompat.getInsetsController(window, view)
+            controlador.isAppearanceLightStatusBars = !darkTheme
+            controlador.isAppearanceLightNavigationBars = !darkTheme
         }
     }
 

@@ -120,6 +120,12 @@ Inicio → **Carta QR** permite leer el QR de la carta de un restaurante:
   guarda, aparece en **Historial → Cartas analizadas** y se puede reabrir sin
   volver a descargarla. También se incluye en las copias de seguridad.
 
+## Tema
+
+La app usa siempre el **tema oscuro**, con fondo casi negro y acentos en naranja
+Harley, para reducir el consumo en pantallas OLED y mejorar la legibilidad.
+Los botones y textos principales usan blanco o naranja según su función.
+
 ## Versión
 
 - `versionCode`: 4

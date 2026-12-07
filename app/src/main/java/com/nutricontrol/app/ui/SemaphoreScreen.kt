@@ -92,10 +92,7 @@ fun SemaphoreScreen(
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(
-                            MaterialTheme.colorScheme.primary,
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
-                        )
+                        colors = listOf(Green40, Teal40)
                     )
                 )
                 .padding(horizontal = 24.dp, vertical = 24.dp)
@@ -336,16 +333,18 @@ private fun SemaphoreEntry.coincide(query: String): Boolean {
 
 // ── Componentes ──────────────────────────────────────────────────────────────
 
+@Composable
 private fun colorFor(level: SemaphoreLevel): Color = when (level) {
-    SemaphoreLevel.SAFE -> GreenSuccess
-    SemaphoreLevel.MODERATE -> OrangeWarning
-    SemaphoreLevel.AVOID -> RedError
+    SemaphoreLevel.SAFE -> colorExito()
+    SemaphoreLevel.MODERATE -> colorAviso()
+    SemaphoreLevel.AVOID -> colorError()
 }
 
+@Composable
 private fun lightFor(level: SemaphoreLevel): Color = when (level) {
-    SemaphoreLevel.SAFE -> GreenSuccessLight
-    SemaphoreLevel.MODERATE -> OrangeWarningLight
-    SemaphoreLevel.AVOID -> RedErrorLight
+    SemaphoreLevel.SAFE -> fondoExito()
+    SemaphoreLevel.MODERATE -> fondoAviso()
+    SemaphoreLevel.AVOID -> fondoError()
 }
 
 private fun levelDescription(level: SemaphoreLevel): String = when (level) {
@@ -431,9 +430,9 @@ private fun CounterRow(safe: Int, moderate: Int, avoid: Int) {
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        CounterCell("Verde", safe, GreenSuccess, GreenSuccessLight, Modifier.weight(1f))
-        CounterCell("Amarillo", moderate, OrangeWarning, OrangeWarningLight, Modifier.weight(1f))
-        CounterCell("Rojo", avoid, RedError, RedErrorLight, Modifier.weight(1f))
+        CounterCell("Verde", safe, colorExito(), fondoExito(), Modifier.weight(1f))
+        CounterCell("Amarillo", moderate, colorAviso(), fondoAviso(), Modifier.weight(1f))
+        CounterCell("Rojo", avoid, colorError(), fondoError(), Modifier.weight(1f))
     }
 }
 
@@ -747,7 +746,7 @@ private fun EntryCard(
                     Text(
                         text = "Alergenos: ${entrada.alergenos.joinToString(", ")}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF8E24AA)
+                        color = if (esTemaOscuro()) Color(0xFFCE93D8) else Color(0xFF8E24AA)
                     )
                 }
                 if (entrada.alternativas.isNotBlank()) {
@@ -755,7 +754,7 @@ private fun EntryCard(
                     Text(
                         text = "Alternativa: ${entrada.alternativas}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF0D47A1)
+                        color = MaterialTheme.colorScheme.tertiary
                     )
                 }
                 if (criterios.isNotEmpty()) {

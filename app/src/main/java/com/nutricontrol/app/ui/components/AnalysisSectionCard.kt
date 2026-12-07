@@ -20,13 +20,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.nutricontrol.app.ui.GreenSuccess
-import com.nutricontrol.app.ui.OrangeWarning
-import com.nutricontrol.app.ui.RedError
+import com.nutricontrol.app.ui.colorAviso
+import com.nutricontrol.app.ui.colorError
+import com.nutricontrol.app.ui.colorExito
+import com.nutricontrol.app.ui.fondoAviso
+import com.nutricontrol.app.ui.fondoError
+import com.nutricontrol.app.ui.fondoExito
 
 @Composable
 fun AnalysisSectionCard(
@@ -38,12 +40,12 @@ fun AnalysisSectionCard(
 ) {
     val (bgColor, iconBg) = when {
         label.contains("FAVORABLE") || label.contains("SIN ALERTAS") ->
-            Color(0xFFF1F8E9) to GreenSuccess
+            fondoExito() to colorExito()
         label.contains("PRECAUCION") || label.contains("PRECAUCIÓN") ||
             label.contains("REVISAR") || label.contains("MEJORABLE") ->
-            Color(0xFFFFF8E1) to OrangeWarning
+            fondoAviso() to colorAviso()
         label.contains("ALTO") ->
-            Color(0xFFFFF3F0) to RedError
+            fondoError() to colorError()
         else ->
             MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.primary
     }
