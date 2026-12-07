@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.nutricontrol.app.ui.GreenSuccess
 import com.nutricontrol.app.ui.OrangeWarning
@@ -38,7 +39,8 @@ fun AnalysisSectionCard(
     val (bgColor, iconBg) = when {
         label.contains("FAVORABLE") || label.contains("SIN ALERTAS") ->
             Color(0xFFF1F8E9) to GreenSuccess
-        label.contains("PRECAUCION") || label.contains("REVISAR") ->
+        label.contains("PRECAUCION") || label.contains("PRECAUCIÓN") ||
+            label.contains("REVISAR") ->
             Color(0xFFFFF8E1) to OrangeWarning
         label.contains("ALTO") ->
             Color(0xFFFFF3F0) to RedError
@@ -70,12 +72,24 @@ fun AnalysisSectionCard(
                         modifier = Modifier.size(22.dp)
                     )
                 }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.titleMedium)
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        title,
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
                     Text(
                         label,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
             }

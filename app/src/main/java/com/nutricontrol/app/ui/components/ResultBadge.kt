@@ -28,7 +28,8 @@ fun ResultBadge(
     val (bgColor, textColor) = when {
         label.contains("FAVORABLE") || label.contains("SIN ALERTAS") ->
             Color(0xFFE8F5E9) to Color(0xFF2E7D3F)
-        label.contains("PRECAUCION") || label.contains("REVISAR") ->
+        label.contains("PRECAUCION") || label.contains("PRECAUCIÓN") ||
+            label.contains("REVISAR") ->
             Color(0xFFFFF3E0) to Color(0xFFE65100)
         label.contains("ALTO") ->
             Color(0xFFFFEBEE) to Color(0xFFC62828)
@@ -40,6 +41,8 @@ fun ResultBadge(
         text = label,
         style = MaterialTheme.typography.labelLarge,
         color = textColor,
+        maxLines = 1,
+        softWrap = false,
         modifier = modifier
             .clip(RoundedCornerShape(20.dp))
             .background(bgColor)
