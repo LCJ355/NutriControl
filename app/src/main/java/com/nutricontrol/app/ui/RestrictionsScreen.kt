@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -55,6 +56,7 @@ import com.nutricontrol.app.data.NutrientLimitData
 import com.nutricontrol.app.data.SemaphoreAdditive
 import com.nutricontrol.app.data.SemaphoreLevel
 import com.nutricontrol.app.data.UserProfileEntity
+import com.nutricontrol.app.engine.IssueType
 import com.nutricontrol.app.ui.components.AnalysisSectionCard
 import com.nutricontrol.app.viewmodel.ImportSelection
 
@@ -773,13 +775,20 @@ fun shareAnalysis(context: Context, result: com.nutricontrol.app.engine.FullAnal
     sb.appendLine("Glucosa: ${result.glucose.label}")
     sb.appendLine("  ${result.glucose.reason}")
     sb.appendLine()
-    sb.appendLine("Acido urico: ${result.uricAcid.label}")
+    sb.appendLine("Ácido úrico: ${result.uricAcid.label}")
     sb.appendLine("  ${result.uricAcid.reason}")
     if (result.restrictions.issues.isNotEmpty()) {
-        sb.appendLine()
-        sb.appendLine("Restricciones alimentarias:")
-        result.restrictions.issues.forEach { issue ->
-            sb.appendLine("  - ${issue.title}")
+        val calidad = result.restrictions.issues.filter { it.type == IssueType.NUTRI_SCORE }
+        val restricciones = result.restrictions.issues.filter { it.type != IssueType.NUTRI_SCORE }
+        if (calidad.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Calidad del producto:")
+            calidad.forEach { issue -> sb.appendLine("  - ${issue.title}") }
+        }
+        if (restricciones.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Restricciones alimentarias:")
+            restricciones.forEach { issue -> sb.appendLine("  - ${issue.title}") }
         }
     }
     sb.appendLine()
@@ -798,90 +807,161 @@ fun RestrictionsResultCard(
     modifier: Modifier = Modifier
 ) {
     val issues = result.restrictions.issues
-    val label = when {
-        result.restrictions.hasDanger -> "PRECAUCIÓN"
-        result.restrictions.hasWarning -> "PRECAUCIÓN"
-        else -> "FAVORABLE"
-    }
+    // El Nutri-Score valora la calidad global del producto, no es una
+    // restricción personal. Se muestra aparte para no mezclarlo con alérgenos
+    // ni ingredientes prohibidos.
+    val calidad = issues.filter { it.type == IssueType.NUTRI_SCORE }
+    val restricciones = issues.filter { it.type != IssueType.NUTRI_SCORE }
 
-    // Encabezado con el nombre de lo detectado. Antes decía
-    // "1 componente(s) incompatible(s)" y no aclaraba cuál era.
-    val encabezado = when {
-        issues.isEmpty() -> null
-        issues.size == 1 -> {
-            val issue = issues.first()
-            if (issue.level.danger) {
-                "Componente incompatible con tu perfil: ${issue.title}"
-            } else {
-                "Aspecto que conviene revisar: ${issue.title}"
+    Column(modifier = modifier) {
+        if (calidad.isNotEmpty()) {
+            CalidadProductoCard(calidad)
+            Spacer(Modifier.height(12.dp))
+        }
+
+        val label = when {
+            restricciones.any { it.level.danger } -> "PRECAUCIÓN"
+            restricciones.isNotEmpty() -> "PRECAUCIÓN"
+            else -> "FAVORABLE"
+        }
+
+        // Encabezado con el nombre de lo detectado. Antes decía
+        // "1 componente(s) incompatible(s)" y no aclaraba cuál era.
+        val encabezado = when {
+            restricciones.isEmpty() -> null
+            restricciones.size == 1 -> {
+                val issue = restricciones.first()
+                if (issue.level.danger) {
+                    "Componente incompatible con tu perfil: ${issue.title}"
+                } else {
+                    "Aspecto que conviene revisar: ${issue.title}"
+                }
+            }
+            else -> {
+                val peligros = restricciones.count { it.level.danger }
+                val avisos = restricciones.size - peligros
+                when {
+                    peligros > 0 && avisos > 0 ->
+                        "$peligros componente${if (peligros == 1) "" else "s"} incompatible${if (peligros == 1) "" else "s"} y $avisos aspecto${if (avisos == 1) "" else "s"} a revisar:"
+                    peligros > 0 ->
+                        "$peligros componente${if (peligros == 1) "" else "s"} incompatible${if (peligros == 1) "" else "s"} con tu perfil:"
+                    else ->
+                        "$avisos aspecto${if (avisos == 1) "" else "s"} que conviene revisar:"
+                }
             }
         }
-        else -> {
-            val peligros = issues.count { it.level.danger }
-            val avisos = issues.size - peligros
-            when {
-                peligros > 0 && avisos > 0 ->
-                    "$peligros componente${if (peligros == 1) "" else "s"} incompatible${if (peligros == 1) "" else "s"} y $avisos aspecto${if (avisos == 1) "" else "s"} a revisar:"
-                peligros > 0 ->
-                    "$peligros componente${if (peligros == 1) "" else "s"} incompatible${if (peligros == 1) "" else "s"} con tu perfil:"
-                else ->
-                    "$avisos aspecto${if (avisos == 1) "" else "s"} que conviene revisar:"
+
+        AnalysisSectionCard(
+            title = "Restricciones alimentarias",
+            label = label,
+            icon = Icons.Default.Check
+        ) {
+            if (restricciones.isEmpty()) {
+                Text(
+                    text = if (issues.isEmpty()) {
+                        result.restrictions.summary.ifEmpty { "No se han configurado restricciones." }
+                    } else {
+                        "No se han detectado alérgenos, ingredientes ni aditivos incompatibles con tu perfil."
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                Text(
+                    text = encabezado.orEmpty(),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(8.dp))
+                restricciones.forEach { issue ->
+                    FilaRestriccion(
+                        issue = issue,
+                        mostrarTitulo = restricciones.size > 1
+                    )
+                }
             }
         }
     }
+}
+
+/** Tarjeta independiente para la valoración nutricional global (Nutri-Score). */
+@Composable
+private fun CalidadProductoCard(issues: List<com.nutricontrol.app.engine.RestrictionIssue>) {
+    val grado = issues
+        .firstOrNull { it.title.startsWith("Nutri-Score", ignoreCase = true) }
+        ?.title
+        ?.substringAfter(":")
+        ?.trim()
+        ?.uppercase()
+        .orEmpty()
 
     AnalysisSectionCard(
-        title = "Restricciones alimentarias",
-        label = label,
-        icon = Icons.Default.Check,
-        modifier = modifier
+        title = "Calidad del producto",
+        label = "MEJORABLE",
+        icon = Icons.Default.Star
     ) {
-        if (issues.isEmpty()) {
+        if (grado.isNotEmpty()) {
             Text(
-                text = result.restrictions.summary.ifEmpty { "No se han configurado restricciones." },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                text = "Nutri-Score $grado",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Medium
             )
-        } else {
+            Spacer(Modifier.height(4.dp))
+        }
+        issues.forEach { issue ->
+            if (grado.isEmpty() || issue.title.startsWith("Nutri-Score", ignoreCase = true)) {
+                Text(
+                    text = issue.message,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        if (grado.isNotEmpty()) {
+            Spacer(Modifier.height(6.dp))
             Text(
-                text = encabezado.orEmpty(),
+                text = "Escala de A (mejor) a E (peor). Valora el conjunto del producto, no un ingrediente concreto.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Spacer(Modifier.height(8.dp))
-            issues.forEach { issue ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 3.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(10.dp)
-                            .clip(RoundedCornerShape(5.dp))
-                            .background(
-                                if (issue.level.danger) RedError else OrangeWarning
-                            )
-                    )
-                    Column {
-                        // Con un único elemento su título ya está en el encabezado.
-                        if (issues.size > 1) {
-                            Text(
-                                text = issue.title,
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.Medium
-                            )
-                        }
-                        Text(
-                            text = issue.message,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
+        }
+    }
+}
+
+@Composable
+private fun FilaRestriccion(
+    issue: com.nutricontrol.app.engine.RestrictionIssue,
+    mostrarTitulo: Boolean
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(10.dp)
+                .clip(RoundedCornerShape(5.dp))
+                .background(
+                    if (issue.level.danger) RedError else OrangeWarning
+                )
+        )
+        Column {
+            // Con un único elemento su título ya está en el encabezado.
+            if (mostrarTitulo) {
+                Text(
+                    text = issue.title,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium
+                )
             }
+            Text(
+                text = issue.message,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

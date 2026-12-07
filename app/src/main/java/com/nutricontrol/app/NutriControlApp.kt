@@ -1118,7 +1118,7 @@ private fun ResultScreen(
             .verticalScroll(rememberScrollState())
             .padding(20.dp)
     ) {
-        Text("Resultado del analisis", style = MaterialTheme.typography.headlineMedium)
+        Text("Resultado del análisis", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(16.dp))
 
         if (result == null) {
@@ -1151,7 +1151,7 @@ private fun ResultScreen(
             ) {
                 result.glucose.carbs?.let { NutrientBar(label = "Hidratos de carbono", value = it) }
                 Spacer(Modifier.height(8.dp))
-                result.glucose.sugars?.let { NutrientBar(label = "Azucares", value = it) }
+                result.glucose.sugars?.let { NutrientBar(label = "Azúcares", value = it) }
                 Spacer(Modifier.height(8.dp))
                 result.glucose.fiber?.let { NutrientBar(label = "Fibra", value = it) }
                 Spacer(Modifier.height(12.dp))
@@ -1165,7 +1165,7 @@ private fun ResultScreen(
             Spacer(Modifier.height(12.dp))
 
             AnalysisSectionCard(
-                title = "Acido urico",
+                title = "Ácido úrico",
                 label = result.uricAcid.label,
                 icon = Icons.Default.Favorite
             ) {
@@ -1358,7 +1358,7 @@ internal fun BarcodeResultScreen(
             .verticalScroll(rememberScrollState())
             .padding(20.dp)
     ) {
-        Text("Resultado por codigo de barras", style = MaterialTheme.typography.headlineMedium)
+        Text("Resultado por código de barras", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(16.dp))
 
         if (product == null) {
@@ -1512,7 +1512,7 @@ internal fun BarcodeResultScreen(
                     ) {
                         result.glucose.carbs?.let { NutrientBar(label = "Hidratos de carbono", value = it) }
                         Spacer(Modifier.height(8.dp))
-                        result.glucose.sugars?.let { NutrientBar(label = "Azucares", value = it) }
+                        result.glucose.sugars?.let { NutrientBar(label = "Azúcares", value = it) }
                         Spacer(Modifier.height(8.dp))
                         result.glucose.fiber?.let { NutrientBar(label = "Fibra", value = it) }
                         Spacer(Modifier.height(12.dp))
@@ -1525,7 +1525,7 @@ internal fun BarcodeResultScreen(
                     Spacer(Modifier.height(12.dp))
 
                     AnalysisSectionCard(
-                        title = "Acido urico",
+                        title = "Ácido úrico",
                         label = result.uricAcid.label,
                         icon = Icons.Default.Favorite
                     ) {
@@ -1547,17 +1547,17 @@ internal fun BarcodeResultScreen(
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                "Informacion nutricional (por 100 g)",
+                                "Información nutricional (por 100 g)",
                                 style = MaterialTheme.typography.titleMedium
                             )
                             Spacer(Modifier.height(12.dp))
 
                             val labels = listOf(
-                                Triple("energy-kcal", "Energia", "kcal"),
+                                Triple("energy-kcal", "Energía", "kcal"),
                                 Triple("carbohydrates", "Hidratos de carbono", "g"),
-                                Triple("sugars", "Azucares", "g"),
+                                Triple("sugars", "Azúcares", "g"),
                                 Triple("fiber", "Fibra", "g"),
-                                Triple("proteins", "Proteinas", "g"),
+                                Triple("proteins", "Proteínas", "g"),
                                 Triple("fat", "Grasas", "g"),
                                 Triple("saturated-fat", "Grasas saturadas", "g"),
                                 Triple("trans-fat", "Grasas trans", "g"),

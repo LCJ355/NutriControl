@@ -22,7 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nutricontrol.app.ui.GreenSuccess
 import com.nutricontrol.app.ui.OrangeWarning
@@ -40,7 +40,7 @@ fun AnalysisSectionCard(
         label.contains("FAVORABLE") || label.contains("SIN ALERTAS") ->
             Color(0xFFF1F8E9) to GreenSuccess
         label.contains("PRECAUCION") || label.contains("PRECAUCIÓN") ||
-            label.contains("REVISAR") ->
+            label.contains("REVISAR") || label.contains("MEJORABLE") ->
             Color(0xFFFFF8E1) to OrangeWarning
         label.contains("ALTO") ->
             Color(0xFFFFF3F0) to RedError
@@ -56,7 +56,7 @@ fun AnalysisSectionCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.Top,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Box(
@@ -72,25 +72,22 @@ fun AnalysisSectionCard(
                         modifier = Modifier.size(22.dp)
                     )
                 }
-                Row(
-                    modifier = Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
+                // El titulo ocupa todo el ancho disponible y la etiqueta va
+                // debajo: asi ningun titulo se parte en trozos de palabra.
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         title,
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
+                        style = MaterialTheme.typography.titleMedium
                     )
-                    Text(
-                        label,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        softWrap = false
-                    )
+                    if (label.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = iconBg,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))

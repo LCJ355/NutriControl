@@ -61,15 +61,15 @@ object RecommendationEngine {
             "ALTO" -> {
                 escalate(RecommendationLevel.NO_RECOMENDADO)
                 reasons.add(
-                    if (hasDiabetes) "Alto en hidratos de carbono o azucares para tu diabetes"
-                    else "Alto en hidratos de carbono o azucares"
+                    if (hasDiabetes) "Alto en hidratos de carbono o azúcares para tu diabetes"
+                    else "Alto en hidratos de carbono o azúcares"
                 )
             }
             "PRECAUCION" -> {
                 escalate(RecommendationLevel.RESTRINGIR)
                 reasons.add(
-                    if (hasDiabetes) "Hidratos o azucares moderados: vigila las raciones por tu diabetes"
-                    else "Hidratos de carbono o azucares moderados"
+                    if (hasDiabetes) "Hidratos o azúcares moderados: vigila las raciones por tu diabetes"
+                    else "Hidratos de carbono o azúcares moderados"
                 )
             }
         }
