@@ -37,7 +37,8 @@ class MainActivityTest {
         }
         composeRule.onAllNodesWithText("NutriControl").onFirst().assertIsDisplayed()
 
-        // Hay dos nodos "Perfil": la tarjeta de Inicio y la pestaña inferior.
+        // "Perfil" solo existe en la barra inferior desde que se quitaron las
+        // tarjetas redundantes de Inicio.
         composeRule.onAllNodesWithText("Perfil").onLast().performClick()
 
         composeRule.waitUntil(timeoutMillis = 10_000) {

@@ -310,14 +310,6 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                     volverA = AppScreen.Home
                     screen = AppScreen.Barcode
                 },
-                onOpenProfile = {
-                    screen = AppScreen.Profile
-                    selectedTab = 2
-                },
-                onOpenHistory = {
-                    screen = AppScreen.History
-                    selectedTab = 1
-                },
                 onOpenInstructions = {
                     volverA = AppScreen.Home
                     screen = AppScreen.Instructions
@@ -629,8 +621,6 @@ private fun HomeScreen(
     cameraPermissionGranted: Boolean,
     onScan: () -> Unit,
     onScanBarcode: () -> Unit,
-    onOpenProfile: () -> Unit,
-    onOpenHistory: () -> Unit,
     onOpenInstructions: () -> Unit,
     analysis: FullAnalysis?,
     onOpenResult: () -> Unit,
@@ -797,32 +787,6 @@ private fun HomeScreen(
                     icon = Icons.Default.QrCodeScanner,
                     onClick = onScanBarcode,
                     enabled = cameraPermissionGranted,
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                )
-            }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                FeatureCard(
-                    title = "Historial",
-                    subtitle = "Ver escaneos previos",
-                    icon = Icons.Default.History,
-                    onClick = onOpenHistory,
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                )
-                FeatureCard(
-                    title = "Perfil",
-                    subtitle = "Configurar datos",
-                    icon = Icons.Default.Person,
-                    onClick = onOpenProfile,
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
