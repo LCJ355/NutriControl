@@ -799,9 +799,35 @@ fun RestrictionsResultCard(
 ) {
     val issues = result.restrictions.issues
     val label = when {
-        result.restrictions.hasDanger -> "PRECAUCION"
-        result.restrictions.hasWarning -> "PRECAUCION"
+        result.restrictions.hasDanger -> "PRECAUCIÓN"
+        result.restrictions.hasWarning -> "PRECAUCIÓN"
         else -> "FAVORABLE"
+    }
+
+    // Encabezado con el nombre de lo detectado. Antes decía
+    // "1 componente(s) incompatible(s)" y no aclaraba cuál era.
+    val encabezado = when {
+        issues.isEmpty() -> null
+        issues.size == 1 -> {
+            val issue = issues.first()
+            if (issue.level.danger) {
+                "Componente incompatible con tu perfil: ${issue.title}"
+            } else {
+                "Aspecto que conviene revisar: ${issue.title}"
+            }
+        }
+        else -> {
+            val peligros = issues.count { it.level.danger }
+            val avisos = issues.size - peligros
+            when {
+                peligros > 0 && avisos > 0 ->
+                    "$peligros componente${if (peligros == 1) "" else "s"} incompatible${if (peligros == 1) "" else "s"} y $avisos aspecto${if (avisos == 1) "" else "s"} a revisar:"
+                peligros > 0 ->
+                    "$peligros componente${if (peligros == 1) "" else "s"} incompatible${if (peligros == 1) "" else "s"} con tu perfil:"
+                else ->
+                    "$avisos aspecto${if (avisos == 1) "" else "s"} que conviene revisar:"
+            }
+        }
     }
 
     AnalysisSectionCard(
@@ -818,7 +844,7 @@ fun RestrictionsResultCard(
             )
         } else {
             Text(
-                text = "Se han detectado ${issues.size} componente(s) incompatible(s):",
+                text = encabezado.orEmpty(),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -840,11 +866,14 @@ fun RestrictionsResultCard(
                             )
                     )
                     Column {
-                        Text(
-                            text = issue.title,
-                            style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Medium
-                        )
+                        // Con un único elemento su título ya está en el encabezado.
+                        if (issues.size > 1) {
+                            Text(
+                                text = issue.title,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
                         Text(
                             text = issue.message,
                             style = MaterialTheme.typography.bodySmall,

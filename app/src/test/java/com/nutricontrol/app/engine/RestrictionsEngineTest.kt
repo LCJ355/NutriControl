@@ -158,6 +158,40 @@ class RestrictionsEngineTest {
     }
 
     @Test
+    fun `analyze - summary names the detected component`() {
+        val profile = UserProfileEntity()
+
+        val result = RestrictionsEngine.analyze(
+            productText = "Producto procesado",
+            nutriments = emptyMap(),
+            nutriscore = "d",
+            additivesTags = emptyList(),
+            restrictions = profile
+        )
+
+        assertThat(result.summary).contains("Nutri-Score: D")
+        assertThat(result.summary).doesNotContain("(s)")
+    }
+
+    @Test
+    fun `analyze - summary uses singular grammar and names the allergen`() {
+        val profile = UserProfileEntity().copy(
+            selectedAllergenIds = listOf("gluten")
+        )
+
+        val result = RestrictionsEngine.analyze(
+            productText = "Pan de trigo",
+            nutriments = emptyMap(),
+            nutriscore = "a",
+            additivesTags = emptyList(),
+            restrictions = profile
+        )
+
+        assertThat(result.summary).contains("Se ha detectado 1 componente incompatible")
+        assertThat(result.summary).contains("Gluten")
+    }
+
+    @Test
     fun `analyze - case insensitive allergen detection`() {
         val profile = UserProfileEntity().copy(
             selectedAllergenIds = listOf("eggs")

@@ -61,11 +61,22 @@ object RestrictionsEngine {
         val hasDanger = danger.isNotEmpty()
         val hasWarning = warning.isNotEmpty()
 
+        // El resumen nombra los elementos detectados: antes solo decía
+        // "1 componente incompatible" y el usuario tenía que buscarlo en la lista.
         val summary = when {
-            hasDanger ->
-                "Se ha detectado ${danger.size} componente${if (danger.size > 1) "s" else ""} incompatible${if (danger.size > 1) "s" else ""} con tu perfil."
-            hasWarning ->
-                "Contiene ${warning.size} ingrediente${if (warning.size > 1) "s" else ""} que conviene revisar."
+            hasDanger -> {
+                val cuantos = if (danger.size == 1) {
+                    "1 componente incompatible"
+                } else {
+                    "${danger.size} componentes incompatibles"
+                }
+                val verbo = if (danger.size == 1) "Se ha" else "Se han"
+                "$verbo detectado $cuantos con tu perfil: ${danger.joinToString("; ") { it.title }}."
+            }
+            hasWarning -> {
+                val cuantos = if (warning.size == 1) "1 aspecto" else "${warning.size} aspectos"
+                "Hay $cuantos que conviene revisar: ${warning.joinToString("; ") { it.title }}."
+            }
             else ->
                 "No se han detectado elementos incompatibles con tu perfil."
         }
