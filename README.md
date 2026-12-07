@@ -86,6 +86,13 @@ Si el código no está en Open Food Facts, la pantalla de resultado ofrece
 **“Escanear etiqueta de todos modos”**: se conserva el código y se continúa con
 el OCR de la etiqueta para obtener los datos nutricionales del envase.
 
+## Escaneo OCR
+
+La captura de etiqueta usa ML Kit y recorta la foto a la banda del recuadro que
+se ve en pantalla, teniendo en cuenta el recorte `FILL_CENTER` de la vista
+previa y la orientación EXIF de la foto. Así solo se lee el texto que el usuario
+ha encuadrado; el resto de la imagen se descarta antes del reconocimiento.
+
 ## Versión
 
 - `versionCode`: 3

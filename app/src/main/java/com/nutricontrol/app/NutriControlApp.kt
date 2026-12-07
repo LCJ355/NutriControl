@@ -85,9 +85,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -100,6 +103,7 @@ import com.nutricontrol.app.data.ProductHistoryEntity
 import com.nutricontrol.app.data.UserProfileEntity
 import com.nutricontrol.app.camera.BarcodeScannerPreview
 import com.nutricontrol.app.camera.CameraPreviewWithCapture
+import com.nutricontrol.app.camera.MarcoCaptura
 import com.nutricontrol.app.camera.OcrHelper
 import com.nutricontrol.app.camera.rememberImageCaptureController
 import com.nutricontrol.app.audio.MorsePlayer
@@ -827,13 +831,24 @@ private fun ScannerScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val density = LocalDensity.current
     val captureController = rememberImageCaptureController()
     val scope = rememberCoroutineScope()
     var processing by rememberSaveable { mutableStateOf(false) }
     var cameraReady by remember { mutableStateOf(false) }
     var message by rememberSaveable { mutableStateOf("Coloca la etiqueta dentro del encuadre.") }
+    var tamanoVista by remember { mutableStateOf(IntSize.Zero) }
 
-    Box(modifier = modifier.fillMaxSize()) {
+    // Recuadro algo mas amplio que antes (240 dp de alto, 24 dp de margen).
+    val altoRecuadro = 240.dp
+    val margenRecuadro = 24.dp
+    val sombra = Color.Black.copy(alpha = 0.45f)
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .onSizeChanged { tamanoVista = it }
+    ) {
         CameraPreviewWithCapture(
             controller = captureController,
             modifier = Modifier.fillMaxSize(),
@@ -841,66 +856,81 @@ private fun ScannerScreen(
             onError = { message = it }
         )
 
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(32.dp),
-            contentAlignment = Alignment.Center
-        ) {
+        // Se oscurece solo lo que queda fuera del recuadro; la banda central se
+        // deja limpia para que la camara enfoque bien la etiqueta.
+        Column(modifier = Modifier.fillMaxSize()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(200.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Color.Transparent)
+                    .weight(1f)
+                    .background(sombra)
             )
-            Box(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(200.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Color.Black.copy(alpha = 0.4f))
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(200.dp)
+                    .height(altoRecuadro)
             ) {
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(2.dp)
-                        .background(GreenSuccess)
-                        .align(Alignment.TopCenter)
-                )
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(2.dp)
-                        .background(GreenSuccess)
-                        .align(Alignment.BottomCenter)
-                )
-                Box(
-                    modifier = Modifier
-                        .width(2.dp)
+                        .width(margenRecuadro)
                         .fillMaxHeight()
-                        .background(GreenSuccess)
-                        .align(Alignment.CenterStart)
+                        .background(sombra)
                 )
                 Box(
                     modifier = Modifier
-                        .width(2.dp)
+                        .weight(1f)
                         .fillMaxHeight()
-                        .background(GreenSuccess)
-                        .align(Alignment.CenterEnd)
-                )
-                Text(
-                    text = "Etiqueta aqui",
-                    color = Color.White.copy(alpha = 0.7f),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(2.dp)
+                            .background(GreenSuccess)
+                            .align(Alignment.TopCenter)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(2.dp)
+                            .background(GreenSuccess)
+                            .align(Alignment.BottomCenter)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .width(2.dp)
+                            .fillMaxHeight()
+                            .background(GreenSuccess)
+                            .align(Alignment.CenterStart)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .width(2.dp)
+                            .fillMaxHeight()
+                            .background(GreenSuccess)
+                            .align(Alignment.CenterEnd)
+                    )
+                    Text(
+                        text = "Etiqueta aquí",
+                        color = Color.White.copy(alpha = 0.8f),
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .padding(top = 8.dp)
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .width(margenRecuadro)
+                        .fillMaxHeight()
+                        .background(sombra)
                 )
             }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .background(sombra)
+            )
         }
 
         Column(
@@ -926,10 +956,27 @@ private fun ScannerScreen(
                     onClick = {
                         processing = true
                         message = "Leyendo etiqueta..."
+                        // El marco se pasa en fracciones de la vista: asi el OCR
+                        // recorta la foto a la banda que el usuario ve encuadrada.
+                        val anchoVista = tamanoVista.width.toFloat()
+                        val altoVista = tamanoVista.height.toFloat()
+                        val marco = if (anchoVista > 0f && altoVista > 0f) {
+                            val margenPx = with(density) { margenRecuadro.toPx() }
+                            val altoPx = with(density) { altoRecuadro.toPx() }
+                            MarcoCaptura(
+                                izquierda = margenPx / anchoVista,
+                                arriba = ((altoVista - altoPx) / 2f) / altoVista,
+                                derecha = (anchoVista - margenPx) / anchoVista,
+                                abajo = ((altoVista + altoPx) / 2f) / altoVista,
+                                aspectoVista = anchoVista / altoVista
+                            )
+                        } else {
+                            null
+                        }
                         captureController.capture(
                             context = context,
                             onCaptured = { uri ->
-                                OcrHelper.runOcr(context, uri) { text ->
+                                OcrHelper.runOcr(context, uri, marco) { text ->
                                     processing = false
                                     runCatching { uri.path?.let { File(it).delete() } }
                                     scope.launch { MorsePlayer.play(MorseFeedback.forScan(text)) }
