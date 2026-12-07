@@ -149,7 +149,7 @@ Reglas que deben respetarse al tocar esta parte:
 
   | Pantalla | Atrás lleva a |
   | --- | --- |
-  | Restricciones, Semáforo | Perfil (pestaña 3) |
+  | Restricciones, Semáforo | Perfil (pestaña 2) |
   | Escanear, Historial, Perfil | Inicio |
   | Escáner, OCR, Análisis, Resultado, Código de barras | el paso anterior recordado en `volverA` |
   | Inicio | avisa "Pulsa atras otra vez para salir"; la segunda pulsación cierra |

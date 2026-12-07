@@ -165,7 +165,7 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
     ) { mutableStateOf<AppScreen?>(null) }
 
     val bottomBarScreens = setOf(
-        AppScreen.Home, AppScreen.ScannerOptions, AppScreen.History, AppScreen.Profile
+        AppScreen.Home, AppScreen.History, AppScreen.Profile
     )
 
     val detailScreens = setOf(
@@ -176,18 +176,16 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
     // Pantallas que son destino de una pestana: al pulsar atras desde ellas se
     // vuelve a Inicio en lugar de cerrar la aplicacion.
     val pantallasPestana = setOf(
-        AppScreen.ScannerOptions, AppScreen.History, AppScreen.Profile
+        AppScreen.History, AppScreen.Profile
     )
 
     fun syncTabFromScreen(s: AppScreen) {
         selectedTab = when (s) {
-            AppScreen.Home -> 0
-            AppScreen.ScannerOptions, AppScreen.Scanner, AppScreen.OcrEdit,
-            AppScreen.Analyzing, AppScreen.Result, AppScreen.Barcode, AppScreen.BarcodeResult -> 1
-            AppScreen.History -> 2
-            AppScreen.Profile, AppScreen.Restrictions, AppScreen.Semaphore -> 3
-            // Las instrucciones se abren desde Inicio y no son una pestana.
+            AppScreen.Home, AppScreen.Scanner, AppScreen.OcrEdit, AppScreen.Analyzing,
+            AppScreen.Result, AppScreen.Barcode, AppScreen.BarcodeResult,
             AppScreen.Instructions -> 0
+            AppScreen.History -> 1
+            AppScreen.Profile, AppScreen.Restrictions, AppScreen.Semaphore -> 2
         }
     }
 
@@ -216,9 +214,21 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                         screen = destino
                         syncTabFromScreen(destino)
                     }
+                    screen == AppScreen.Scanner -> {
+                        screen = AppScreen.Home
+                        selectedTab = 0
+                    }
+                    screen == AppScreen.OcrEdit -> {
+                        screen = AppScreen.Scanner
+                        selectedTab = 0
+                    }
+                    screen == AppScreen.Analyzing -> {
+                        screen = AppScreen.OcrEdit
+                        selectedTab = 0
+                    }
                     screen == AppScreen.Restrictions || screen == AppScreen.Semaphore -> {
                         screen = AppScreen.Profile
-                        selectedTab = 3
+                        selectedTab = 2
                     }
                     screen in pantallasPestana -> {
                         screen = AppScreen.Home
@@ -258,9 +268,8 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                 NavigationBar {
                     val items = listOf(
                         Triple("Inicio", Icons.Default.Home, 0),
-                        Triple("Escanear", Icons.Default.QrCodeScanner, 1),
-                        Triple("Historial", Icons.Default.History, 2),
-                        Triple("Perfil", Icons.Default.Person, 3)
+                        Triple("Historial", Icons.Default.History, 1),
+                        Triple("Perfil", Icons.Default.Person, 2)
                     )
                     items.forEach { (label, icon, index) ->
                         NavigationBarItem(
@@ -271,8 +280,7 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                                 selectedTab = index
                                 screen = when (index) {
                                     0 -> AppScreen.Home
-                                    1 -> AppScreen.ScannerOptions
-                                    2 -> AppScreen.History
+                                    1 -> AppScreen.History
                                     else -> AppScreen.Profile
                                 }
                             }
@@ -286,8 +294,8 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
             AppScreen.Home -> HomeScreen(
                 cameraPermissionGranted = cameraPermissionGranted,
                 onScan = {
-                    screen = AppScreen.ScannerOptions
-                    selectedTab = 1
+                    screen = AppScreen.Scanner
+                    selectedTab = 0
                 },
                 onScanBarcode = {
                     volverA = AppScreen.Home
@@ -295,11 +303,11 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                 },
                 onOpenProfile = {
                     screen = AppScreen.Profile
-                    selectedTab = 3
+                    selectedTab = 2
                 },
                 onOpenHistory = {
                     screen = AppScreen.History
-                    selectedTab = 2
+                    selectedTab = 1
                 },
                 onOpenInstructions = {
                     volverA = AppScreen.Home
@@ -314,16 +322,6 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                 modifier = Modifier.padding(innerPadding)
             )
 
-            AppScreen.ScannerOptions -> ScannerOptionsScreen(
-                cameraPermissionGranted = cameraPermissionGranted,
-                onScanLabel = { screen = AppScreen.Scanner },
-                onScanBarcode = {
-                    volverA = AppScreen.ScannerOptions
-                    screen = AppScreen.Barcode
-                },
-                modifier = Modifier.padding(innerPadding)
-            )
-
             // Las pantallas de detalle reciben el padding del Scaffold: sin el, la
             // barra de navegacion inferior se dibuja ENCIMA de su contenido y tapa
             // los botones (en Escanear, "Capturar" quedaba inalcanzable).
@@ -332,7 +330,7 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
             // vista previa sigue a sangre por arriba y los controles quedan justo
             // sobre la barra.
             AppScreen.Scanner -> ScannerScreen(
-                onBack = { screen = AppScreen.ScannerOptions },
+                onBack = { screen = AppScreen.Home },
                 onOcrReady = { text ->
                     viewModel.setOcrText(text)
                     screen = AppScreen.OcrEdit
@@ -505,7 +503,7 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
 }
 
 private enum class AppScreen {
-    Home, ScannerOptions, Scanner, OcrEdit, Analyzing, Result, Profile, Barcode, BarcodeResult, History,
+    Home, Scanner, OcrEdit, Analyzing, Result, Profile, Barcode, BarcodeResult, History,
     Restrictions, Semaphore, Instructions
 }
 
@@ -801,52 +799,6 @@ private fun HomeScreen(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun ScannerOptionsScreen(
-    cameraPermissionGranted: Boolean,
-    onScanLabel: () -> Unit,
-    onScanBarcode: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text(
-            text = "Escanear",
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(top = 16.dp)
-        )
-        Text(
-            text = "Elige un metodo de escaneo",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        FeatureCard(
-            title = "Escanear etiqueta",
-            subtitle = "Captura texto de la etiqueta con la camara y analizala con OCR",
-            icon = Icons.Default.CameraAlt,
-            onClick = onScanLabel,
-            enabled = cameraPermissionGranted
-        )
-        FeatureCard(
-            title = "Escanear codigo de barras",
-            subtitle = "Detecta el codigo de barras y busca la informacion nutricional",
-            icon = Icons.Default.QrCodeScanner,
-            onClick = onScanBarcode,
-            enabled = cameraPermissionGranted
-        )
-        if (!cameraPermissionGranted) {
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = "Necesitas conceder permiso de camara para usar el escaneo.",
-                style = MaterialTheme.typography.bodySmall,
-                color = OrangeWarning
-            )
         }
     }
 }
