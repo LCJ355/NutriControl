@@ -212,10 +212,6 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                 val destino = volverA
                 volverA = null
                 when {
-                    destino != null -> {
-                        screen = destino
-                        syncTabFromScreen(destino)
-                    }
                     screen == AppScreen.Scanner -> {
                         screen = AppScreen.Home
                         selectedTab = 0
@@ -227,6 +223,10 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                     screen == AppScreen.Analyzing -> {
                         screen = AppScreen.OcrEdit
                         selectedTab = 0
+                    }
+                    destino != null -> {
+                        screen = destino
+                        syncTabFromScreen(destino)
                     }
                     screen == AppScreen.Restrictions || screen == AppScreen.Semaphore -> {
                         screen = AppScreen.Profile
@@ -479,6 +479,13 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                     volverA = null
                     screen = destino
                     syncTabFromScreen(destino)
+                },
+                onScanLabel = {
+                    // Se conserva productInfo para guardar el código de barras
+                    // junto al análisis OCR, aunque el producto no esté en OFF.
+                    viewModel.clearError()
+                    screen = AppScreen.Scanner
+                    selectedTab = 0
                 },
                 modifier = Modifier.padding(innerPadding)
             )
@@ -1335,10 +1342,11 @@ private fun BarcodeScannerScreen(
 }
 
 @Composable
-private fun BarcodeResultScreen(
+internal fun BarcodeResultScreen(
     product: ProductInfo?,
     result: FullAnalysis?,
     onBack: () -> Unit,
+    onScanLabel: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     LaunchedEffect(result?.timestamp) {
@@ -1399,6 +1407,13 @@ private fun BarcodeResultScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        Spacer(Modifier.height(12.dp))
+                        Button(
+                            onClick = onScanLabel,
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Escanear etiqueta de todos modos")
+                        }
                     }
                 }
             } else {

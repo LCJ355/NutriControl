@@ -82,6 +82,10 @@ En **Perfil → Copia de seguridad**:
 La consulta de códigos de barras usa la API **v3** de Open Food Facts:
 `https://world.openfoodfacts.org/api/v3/product/{barcode}`.
 
+Si el código no está en Open Food Facts, la pantalla de resultado ofrece
+**“Escanear etiqueta de todos modos”**: se conserva el código y se continúa con
+el OCR de la etiqueta para obtener los datos nutricionales del envase.
+
 ## Versión
 
 - `versionCode`: 3
