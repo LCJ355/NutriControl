@@ -52,7 +52,7 @@ abstract class NutriControlDatabase : RoomDatabase() {
 
         // v7 -> v8: el historial guarda el análisis completo para no perder
         // restricciones ni recomendación al reabrir un producto.
-        private val MIGRATION_7_8 = object : Migration(7, 8) {
+        val MIGRATION_7_8 = object : Migration(7, 8) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL(
                     "ALTER TABLE product_history ADD COLUMN analysisJson TEXT NOT NULL DEFAULT ''"

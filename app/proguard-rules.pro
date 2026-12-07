@@ -27,6 +27,9 @@
 -keep class com.nutricontrol.app.data.PurineAliasEntity { *; }
 -keep class com.nutricontrol.app.data.Converters { *; }
 
+# Copia de seguridad: Gson lee y escribe estos modelos por reflexión.
+-keep class com.nutricontrol.app.backup.** { *; }
+
 # Enumeraciones serializadas por su nombre en la base de datos.
 -keepclassmembers enum * {
     public static **[] values();

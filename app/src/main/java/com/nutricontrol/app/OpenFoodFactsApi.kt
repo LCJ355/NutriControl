@@ -23,7 +23,7 @@ object OpenFoodFactsApi {
         .readTimeout(10, TimeUnit.SECONDS)
         .build()
 
-    private const val BASE_URL = "https://world.openfoodfacts.org/api/v2"
+    private const val BASE_URL = "https://world.openfoodfacts.org/api/v3"
     // Open Food Facts pide identificar la aplicacion en cada peticion, asi que la
     // version sale de BuildConfig para no quedar desfasada al publicar una nueva.
     private const val USER_AGENT = "NutriControl/" + BuildConfig.VERSION_NAME + " (Android; Nutricion-app)"
@@ -37,7 +37,7 @@ object OpenFoodFactsApi {
             }
 
             try {
-                val url = "$BASE_URL/product/$barcode.json" +
+                val url = "$BASE_URL/product/$barcode" +
                     "?fields=product_name,brands,nutriscore_grade,nutriments," +
                     "ingredients_text,allergens_tags,image_url,categories,additives_tags," +
                     "last_modified_t,last_modified_date"
@@ -45,6 +45,7 @@ object OpenFoodFactsApi {
                 val request = Request.Builder()
                     .url(url)
                     .header("User-Agent", USER_AGENT)
+                    .header("Accept", "application/json")
                     .build()
 
                 // `use` cierra la respuesta aunque falle el parseo: antes quedaba
@@ -62,9 +63,12 @@ object OpenFoodFactsApi {
                 }
 
                 val json = JSONObject(body)
-                val status = json.optInt("status", 0)
+                val estado = json.optString("status", "").lowercase()
+                val encontrado = estado == "success" ||
+                    estado == "product_found" ||
+                    json.optInt("status", 0) == 1
 
-                if (status != 1 || !json.has("product")) {
+                if (!encontrado || !json.has("product") || json.isNull("product")) {
                     return@withContext cached?.let { cachedToProductInfo(it) }
                         ?: emptyProduct(barcode, "Producto no encontrado en Open Food Facts.")
                 }

@@ -61,6 +61,9 @@ interface SemaphoreOverrideDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(override: SemaphoreOverrideEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(overrides: List<SemaphoreOverrideEntity>)
+
     @Query("DELETE FROM semaphore_overrides WHERE ref = :ref")
     suspend fun deleteByRef(ref: String)
 

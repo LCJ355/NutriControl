@@ -1,10 +1,12 @@
 package com.nutricontrol.app.viewmodel
 
 import android.app.Application
+import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
+import com.nutricontrol.app.backup.BackupService
 import com.nutricontrol.app.data.AdditiveCatalog
 import com.nutricontrol.app.data.NutriControlDatabase
 import com.nutricontrol.app.data.ProductHistoryEntity
@@ -35,7 +37,8 @@ data class NutriControlUiState(
     val productInfo: ProductInfo? = null,
     val ocrText: String = "",
     val isAnalyzing: Boolean = false,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val backupMessage: String? = null
 )
 
 /**
@@ -104,6 +107,71 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clearError() {
         _uiState.update { it.copy(errorMessage = null) }
+    }
+
+    fun clearBackupMessage() {
+        _uiState.update { it.copy(backupMessage = null) }
+    }
+
+    /** Guarda en el Uri elegido por el usuario todo el contenido local de la app. */
+    fun exportBackup(uri: Uri) {
+        viewModelScope.launch {
+            try {
+                val context = getApplication<Application>().applicationContext
+                val backup = withContext(Dispatchers.IO) {
+                    BackupService.export(context, uri, db)
+                }
+                _uiState.update {
+                    it.copy(
+                        backupMessage = "Copia exportada: ${backup.history.size} escaneos, " +
+                            "${backup.semaphoreOverrides.size} ajustes y " +
+                            "${if (backup.clinicalHistory != null) "historial clínico" else "sin historial clínico"}.",
+                        errorMessage = null
+                    )
+                }
+            } catch (error: Exception) {
+                Log.e(TAG, "No se pudo exportar la copia", error)
+                _uiState.update {
+                    it.copy(
+                        backupMessage = "No se pudo exportar la copia: ${error.message}",
+                        errorMessage = null
+                    )
+                }
+            }
+        }
+    }
+
+    /** Restaura una copia completa y avisa al llamador para recargar el estudio. */
+    fun importBackup(uri: Uri, onSuccess: () -> Unit = {}) {
+        viewModelScope.launch {
+            try {
+                val context = getApplication<Application>().applicationContext
+                val (result, history) = withContext(Dispatchers.IO) {
+                    val importResult = BackupService.import(context, uri, db)
+                    importResult to db.productHistoryDao().getAll()
+                }
+                _uiState.update {
+                    it.copy(
+                        history = history,
+                        analysis = null,
+                        productInfo = null,
+                        backupMessage = "Copia restaurada: ${result.historyCount} escaneos, " +
+                            "${result.overridesCount} ajustes y " +
+                            "${if (result.hasClinicalHistory) "historial clínico" else "sin historial clínico"}.",
+                        errorMessage = null
+                    )
+                }
+                onSuccess()
+            } catch (error: Exception) {
+                Log.e(TAG, "No se pudo restaurar la copia", error)
+                _uiState.update {
+                    it.copy(
+                        backupMessage = "No se pudo restaurar la copia: ${error.message}",
+                        errorMessage = null
+                    )
+                }
+            }
+        }
     }
 
     fun analyzeOcrText(text: String) {

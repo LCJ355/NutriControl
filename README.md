@@ -67,6 +67,21 @@ Instrumentación (requiere dispositivo/emulador):
 - La base de datos local es `nutricontrol_database` y contiene perfil, historial
   de escaneos, ajustes del semáforo e historial clínico importado.
 
+## Copia de seguridad
+
+En **Perfil → Copia de seguridad**:
+
+- **Exportar copia**: genera un JSON con perfil, historial de escaneos,
+  historial clínico, ajustes del semáforo y caché de productos.
+- **Restaurar copia**: valida el esquema y reemplaza los datos de forma
+  transaccional. Si algo falla, la base anterior queda intacta.
+- El archivo contiene datos clínicos: guárdalo en un lugar seguro.
+
+## Open Food Facts
+
+La consulta de códigos de barras usa la API **v3** de Open Food Facts:
+`https://world.openfoodfacts.org/api/v3/product/{barcode}`.
+
 ## Versión
 
 - `versionCode`: 3

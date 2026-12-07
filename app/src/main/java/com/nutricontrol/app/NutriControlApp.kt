@@ -27,6 +27,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -387,6 +389,14 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                 historialImportadoEl = estudio.importadoEl,
                 resumenHistorial = estudio.activo.profileSummary,
                 mensaje = mensajeImportacion,
+                backupMessage = state.backupMessage,
+                onExportBackup = viewModel::exportBackup,
+                onImportBackup = { uri ->
+                    viewModel.importBackup(uri) {
+                        estudioViewModel.cargar()
+                    }
+                },
+                onClearBackupMessage = viewModel::clearBackupMessage,
                 onAlternarCondicion = estudioViewModel::alternarCondicion,
                 onAplicarSeleccion = { estudioViewModel.aplicarSeleccion(state.profile) },
                 onImportarHistorial = estudioViewModel::importarHistorial,
@@ -1595,6 +1605,10 @@ private fun ProfileScreen(
     historialImportadoEl: Long,
     resumenHistorial: String,
     mensaje: String?,
+    backupMessage: String?,
+    onExportBackup: (android.net.Uri) -> Unit,
+    onImportBackup: (android.net.Uri) -> Unit,
+    onClearBackupMessage: () -> Unit,
     onAlternarCondicion: (String) -> Unit,
     onAplicarSeleccion: () -> Unit,
     onImportarHistorial: (android.net.Uri) -> Unit,
@@ -1606,6 +1620,14 @@ private fun ProfileScreen(
     onSave: (UserProfileEntity) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val exportBackupLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json")
+    ) { uri -> if (uri != null) onExportBackup(uri) }
+
+    val importBackupLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri -> if (uri != null) onImportBackup(uri) }
+
     if (!profileLoaded) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()
@@ -1810,6 +1832,75 @@ private fun ProfileScreen(
                 onImportar = onImportarHistorial,
                 onOlvidar = onOlvidarHistorial
             )
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Copia de seguridad", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "Incluye perfil, historial de escaneos, historial clínico, ajustes del " +
+                            "semáforo y caché de productos. El archivo contiene datos clínicos: " +
+                            "guárdalo en un lugar seguro.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    if (backupMessage != null) {
+                        Spacer(Modifier.height(10.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                backupMessage,
+                                modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            TextButton(
+                                onClick = onClearBackupMessage
+                            ) {
+                                Text("X")
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        OutlinedButton(
+                            modifier = Modifier.weight(1f),
+                            onClick = {
+                                val fecha = SimpleDateFormat("yyyyMMdd_HHmm", Locale.getDefault())
+                                    .format(Date())
+                                exportBackupLauncher.launch("nutricontrol_backup_$fecha.json")
+                            },
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Exportar copia")
+                        }
+                        OutlinedButton(
+                            modifier = Modifier.weight(1f),
+                            onClick = {
+                                importBackupLauncher.launch(
+                                    arrayOf(
+                                        "application/json",
+                                        "text/plain",
+                                        "application/octet-stream",
+                                        "*/*"
+                                    )
+                                )
+                            },
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Restaurar copia")
+                        }
+                    }
+                }
+            }
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
