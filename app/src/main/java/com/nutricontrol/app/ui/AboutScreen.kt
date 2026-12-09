@@ -553,6 +553,7 @@ private fun AboutCreditsPage() {
     AboutSection("Tecnología") {
         AboutBullet("Kotlin, Jetpack Compose y Material 3.")
         AboutBullet("Room, OkHttp, Gson y Jsoup.")
+        AboutBullet("Tipografía del título: Great Vibes (SIL Open Font License).")
     }
 }
 

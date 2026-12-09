@@ -94,11 +94,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nutricontrol.app.R
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import com.nutricontrol.app.data.ActivityLevel
@@ -756,7 +759,7 @@ private fun HomeScreen(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Box(
                         modifier = Modifier
@@ -771,13 +774,6 @@ private fun HomeScreen(
                             modifier = Modifier.size(24.dp)
                         )
                     }
-                    Text(
-                        text = "NutriControl",
-                        color = Color.White,
-                        style = MaterialTheme.typography.headlineSmall
-                            .copy(fontWeight = FontWeight.Bold),
-                        modifier = Modifier.weight(1f)
-                    )
                     // Version informativa: la guia esta en Info -> Como usar.
                     Surface(
                         shape = RoundedCornerShape(20.dp),
@@ -792,12 +788,23 @@ private fun HomeScreen(
                         )
                     }
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "NutriControl",
+                    color = Color.White,
+                    fontFamily = FontFamily(Font(R.font.great_vibes)),
+                    fontSize = 42.sp,
+                    lineHeight = 46.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(2.dp))
                 Text(
                     text = "Analizador de composición de preparados alimenticios",
                     color = Color.White.copy(alpha = 0.85f),
                     style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(start = 56.dp)
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
         }

@@ -169,6 +169,8 @@ La etiqueta **V-x.x** de la cabecera es solo informativa: la guía se abre desde
 La app usa siempre el **tema oscuro**, con fondo casi negro y acentos en naranja
 Harley, para reducir el consumo en pantallas OLED y mejorar la legibilidad.
 Los botones y textos principales usan blanco o naranja según su función.
+El título de Inicio usa **Great Vibes** (SIL Open Font License) y está centrado;
+el resto de la interfaz mantiene una tipografía de sistema legible.
 
 ## Versión
 
