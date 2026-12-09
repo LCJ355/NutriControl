@@ -1,8 +1,17 @@
 # NutriControl
 
+[![Android CI](https://github.com/LCJ355/NutriControl/actions/workflows/android.yml/badge.svg)](https://github.com/LCJ355/NutriControl/actions/workflows/android.yml)
+
 Aplicación Android de apoyo a la lectura de etiquetas alimentarias mediante OCR
 y código de barras. No es una herramienta diagnóstica: las valoraciones son
 orientativas y deben contrastarse con un profesional sanitario.
+
+## Descargar
+
+Los APK firmados se publican en
+[Releases](https://github.com/LCJ355/NutriControl/releases/latest):
+`NutriControl-arm64-v8a.apk` (móviles modernos), `NutriControl-armeabi-v7a.apk`
+(equipos antiguos) y `NutriControl-x86_64.apk` (emuladores).
 
 ## Requisitos
 
@@ -49,8 +58,8 @@ versión anterior.
 - Firma: `CN=NutriControl` (certificado propio; no es la clave de depuración)
 - APKs para `arm64-v8a`, `armeabi-v7a` y `x86_64`.
 
-Las APKs de esta release también se copian en
-`G:\-IA-\ESTUDIO CLINICO\Version-Codex\APK` para uso local.
+Las APKs firmadas se publican en
+[Releases](https://github.com/LCJ355/NutriControl/releases).
 
 ## Instalar
 
