@@ -14,7 +14,7 @@ con análisis orientativo según el perfil y las restricciones del usuario.
 - Análisis de cartas web y PDF con avisos por alérgenos, ingredientes y
   condiciones del perfil.
 - Tema oscuro con acentos naranja.
-- Título de Inicio centrado con la tipografía Great Vibes.
+- Título de Inicio en naranja Harley, centrado, con letras más gruesas y ajustado al ancho mediante Great Vibes.
 - Inicio limpio: solo acciones de escaneo.
 - Los análisis se guardan en el historial únicamente si el usuario pulsa
   **Guardar**; **Eliminar** los descarta.

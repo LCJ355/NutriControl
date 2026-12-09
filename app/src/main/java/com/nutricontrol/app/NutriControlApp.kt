@@ -41,6 +41,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
@@ -90,10 +91,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -789,15 +793,41 @@ private fun HomeScreen(
                     }
                 }
                 Spacer(Modifier.height(8.dp))
-                Text(
-                    text = "NutriControl",
-                    color = Color.White,
-                    fontFamily = FontFamily(Font(R.font.great_vibes)),
-                    fontSize = 42.sp,
-                    lineHeight = 46.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
+                val autoSizeTitulo = TextAutoSize.StepBased(
+                    minFontSize = 30.sp,
+                    maxFontSize = 76.sp,
+                    stepSize = 1.sp
                 )
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "NutriControl",
+                        color = HarleyOrange,
+                        fontFamily = FontFamily(Font(R.font.great_vibes)),
+                        autoSize = autoSizeTitulo,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    // Segunda pasada en contorno: engorda la caligrafia sin cambiar
+                    // de fuente. Se oculta a accesibilidad para no duplicar el texto.
+                    Text(
+                        text = "NutriControl",
+                        color = HarleyOrange,
+                        fontFamily = FontFamily(Font(R.font.great_vibes)),
+                        autoSize = autoSizeTitulo,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        softWrap = false,
+                        style = TextStyle(drawStyle = Stroke(width = 3.2f)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clearAndSetSemantics { }
+                    )
+                }
             }
         }
 
