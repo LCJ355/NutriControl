@@ -19,8 +19,14 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      # setup-android instala por defecto el paquete "tools", que ya no existe
+      # en los repositorios actuales. Solo pedimos platform-tools y dejamos que
+      # Gradle descargue la plataforma y las build-tools que necesite.
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools"
+          log-accepted-android-sdk-licenses: true
 
       - name: Cache de Gradle
         uses: actions/cache@v4
