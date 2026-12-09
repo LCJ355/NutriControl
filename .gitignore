@@ -11,5 +11,6 @@ local.properties
 
 # Clave de firma: nunca debe subirse al repositorio.
 keystore/
+keystore.properties
 *.jks
 *.keystore

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -6,19 +8,25 @@ plugins {
 
 // Clave de firma de la version distribuible.
 //
-// Las credenciales se leen de variables de entorno para que no queden escritas en
-// el repositorio. Si no estan definidas, la compilacion de release falla con un
-// mensaje claro en lugar de generar un APK sin firmar que luego no se pueda
-// instalar. Para compilar en local:
-//
-//   $env:NUTRICONTROL_STORE_PASSWORD = "..."
-//   $env:NUTRICONTROL_KEY_PASSWORD   = "..."
-//   .\gradlew.bat :app:assembleRelease
+// Las credenciales se leen primero de variables de entorno y, si no existen,
+// de keystore/keystore.properties (ignorado por Git). Si no hay credenciales,
+// el release se genera sin firmar: nunca se guardan contraseñas en el repo.
+val propiedadesFirma = Properties().apply {
+    val archivo = file("${rootDir}/keystore/keystore.properties")
+    if (archivo.exists()) {
+        archivo.inputStream().use { load(it) }
+    }
+}
 val claveFirma = System.getenv("NUTRICONTROL_KEYSTORE")
+    ?: propiedadesFirma.getProperty("storeFile")?.let { rootDir.resolve(it).absolutePath }
     ?: "${rootDir}/keystore/nutricontrol-release.jks"
-val claveAlias = System.getenv("NUTRICONTROL_KEY_ALIAS") ?: "nutricontrol"
+val claveAlias = System.getenv("NUTRICONTROL_KEY_ALIAS")
+    ?: propiedadesFirma.getProperty("keyAlias")
+    ?: "nutricontrol"
 val claveStorePass = System.getenv("NUTRICONTROL_STORE_PASSWORD")
+    ?: propiedadesFirma.getProperty("storePassword")
 val claveKeyPass = System.getenv("NUTRICONTROL_KEY_PASSWORD")
+    ?: propiedadesFirma.getProperty("keyPassword")
 
 android {
     namespace = "com.nutricontrol.app"
@@ -26,12 +34,12 @@ android {
 
     defaultConfig {
         applicationId = "com.nutricontrol.app"
-        minSdk = 23
+        minSdk = 29
         targetSdk = 37
         // versionCode es un entero que solo puede subir: Android lo usa para saber
         // si una actualizacion es mas nueva. versionName es el que se muestra.
-        versionCode = 4
-        versionName = "1.1.0"
+        versionCode = 5
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

@@ -8,7 +8,7 @@ orientativas y deben contrastarse con un profesional sanitario.
 
 - JDK 21
 - Android SDK con compileSdk 37
-- Un dispositivo o emulador Android 6.0+ (API 23)
+- Un dispositivo o emulador Android 10+ (API 29)
 
 ## Compilar
 
@@ -23,13 +23,34 @@ El APK queda en:
 app\build\outputs\apk\debug\NutriControl-arm64-v8a.apk
 ```
 
-Para release se necesitan las credenciales de firma:
+Para release se necesitan las credenciales de firma. Se leen de
+`keystore/keystore.properties` (ignorado por Git) o de variables de entorno:
 
 ```powershell
-$env:NUTRICONTROL_STORE_PASSWORD = "..."
-$env:NUTRICONTROL_KEY_PASSWORD = "..."
+# opcion recomendada: keystore/keystore.properties con storePassword/keyPassword
 .\gradlew.bat :app:assembleRelease
 ```
+
+El APK firmado queda en:
+
+```text
+app\build\outputs\apk\release\NutriControl-arm64-v8a.apk
+```
+
+La keystore y sus contraseñas no deben subirse nunca al repositorio. Si se
+pierden, no se podrán publicar actualizaciones que se instalen encima de la
+versión anterior.
+
+## Release 1.2.0
+
+- `versionCode`: 5
+- `versionName`: 1.2.0
+- Android mínimo: 10 (API 29)
+- Firma: `CN=NutriControl` (certificado propio; no es la clave de depuración)
+- APKs para `arm64-v8a`, `armeabi-v7a` y `x86_64`.
+
+Las APKs de esta release también se copian en
+`G:\-IA-\ESTUDIO CLINICO\Version-Codex\APK` para uso local.
 
 ## Instalar
 
