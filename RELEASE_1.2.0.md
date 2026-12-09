@@ -18,8 +18,9 @@ con análisis orientativo según el perfil y las restricciones del usuario.
 - Los análisis se guardan en el historial únicamente si el usuario pulsa
   **Guardar**; **Eliminar** los descarta.
 - Historial con borrado individual de productos y cartas, y opción de vaciarlo.
-- Menú **Información y ayuda (i)**: actualizaciones, guía, privacidad,
-  verificación de firma, novedades, sugerencias, compartir y créditos.
+- Menú **Información y ayuda** en la barra inferior (Info): actualizaciones,
+  guía, privacidad, verificación de firma, novedades, sugerencias, compartir y
+  créditos.
 - Copia de seguridad completa y restauración transaccional.
 
 ## Instalación

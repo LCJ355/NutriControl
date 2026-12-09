@@ -50,6 +50,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LocalFlorist
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.QrCodeScanner
@@ -93,8 +94,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
@@ -208,9 +207,10 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
             AppScreen.Home, AppScreen.Scanner, AppScreen.OcrEdit, AppScreen.Analyzing,
             AppScreen.Result, AppScreen.Barcode, AppScreen.BarcodeResult,
             AppScreen.MenuQr, AppScreen.MenuResult,
-            AppScreen.Instructions, AppScreen.About -> 0
+            AppScreen.Instructions -> 0
             AppScreen.History -> 1
             AppScreen.Profile, AppScreen.Restrictions, AppScreen.Semaphore -> 2
+            AppScreen.About -> 3
         }
     }
 
@@ -310,7 +310,8 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                     val items = listOf(
                         Triple("Inicio", Icons.Default.Home, 0),
                         Triple("Historial", Icons.Default.History, 1),
-                        Triple("Perfil", Icons.Default.Person, 2)
+                        Triple("Perfil", Icons.Default.Person, 2),
+                        Triple("Info", Icons.Default.Info, 3)
                     )
                     items.forEach { (label, icon, index) ->
                         NavigationBarItem(
@@ -322,7 +323,8 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                                 screen = when (index) {
                                     0 -> AppScreen.Home
                                     1 -> AppScreen.History
-                                    else -> AppScreen.Profile
+                                    2 -> AppScreen.Profile
+                                    else -> AppScreen.About
                                 }
                             },
                             colors = NavigationBarItemDefaults.colors(
@@ -357,11 +359,6 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                 onOpenInstructions = {
                     volverA = AppScreen.Home
                     screen = AppScreen.Instructions
-                },
-                onOpenAbout = {
-                    volverA = AppScreen.Home
-                    screen = AppScreen.About
-                    selectedTab = 0
                 },
                 modifier = Modifier.padding(innerPadding)
             )
@@ -616,7 +613,6 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                     volverA = null
                     screen = destino
                     syncTabFromScreen(destino)
-                    selectedTab = 0
                 },
                 modifier = Modifier.padding(innerPadding)
             )
@@ -741,7 +737,6 @@ private fun HomeScreen(
     onScanBarcode: () -> Unit,
     onOpenMenuQr: () -> Unit,
     onOpenInstructions: () -> Unit,
-    onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -788,27 +783,6 @@ private fun HomeScreen(
                             .copy(fontWeight = FontWeight.Bold),
                         modifier = Modifier.weight(1f)
                     )
-                    // Acceso al menu de informacion y ayuda ("i").
-                    Surface(
-                        onClick = onOpenAbout,
-                        shape = CircleShape,
-                        color = Color.White.copy(alpha = 0.18f),
-                        modifier = Modifier
-                            .size(34.dp)
-                            .semantics { contentDescription = "Información y ayuda" }
-                    ) {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = "i",
-                                color = Color.White,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
                     // La version es pulsable: abre las instrucciones.
                     Surface(
                         onClick = onOpenInstructions,

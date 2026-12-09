@@ -534,7 +534,6 @@ private fun AboutSuggestionsPage(onOpenIssues: () -> Unit, onCopy: () -> Unit) {
 private fun AboutCreditsPage() {
     AboutSection("Autor") {
         AboutText("Idea y desarrollo: Luciano CJ.")
-        AboutText("Pantalla de información inspirada en Segu-Luky.")
     }
     AboutSection("Datos") {
         AboutBullet("Open Food Facts (ODbL) para productos y Nutri-Score.")
