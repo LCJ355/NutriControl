@@ -47,4 +47,23 @@ class MainActivityTest {
         }
         composeRule.onNodeWithText("Perfil personal").assertIsDisplayed()
     }
+
+    @Test
+    fun abreInformacionDesdeLaBarraInferior() {
+        composeRule.setContent {
+            NutriControlTheme {
+                NutriControlApp(cameraPermissionGranted = true)
+            }
+        }
+
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("Info").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Info").performClick()
+
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("Información y ayuda").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Información y ayuda").assertIsDisplayed()
+    }
 }
