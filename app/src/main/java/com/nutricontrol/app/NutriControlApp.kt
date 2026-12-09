@@ -356,10 +356,6 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                     volverA = AppScreen.Home
                     screen = AppScreen.MenuQr
                 },
-                onOpenInstructions = {
-                    volverA = AppScreen.Home
-                    screen = AppScreen.Instructions
-                },
                 modifier = Modifier.padding(innerPadding)
             )
 
@@ -736,7 +732,6 @@ private fun HomeScreen(
     onScan: () -> Unit,
     onScanBarcode: () -> Unit,
     onOpenMenuQr: () -> Unit,
-    onOpenInstructions: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -783,9 +778,8 @@ private fun HomeScreen(
                             .copy(fontWeight = FontWeight.Bold),
                         modifier = Modifier.weight(1f)
                     )
-                    // La version es pulsable: abre las instrucciones.
+                    // Version informativa: la guia esta en Info -> Como usar.
                     Surface(
-                        onClick = onOpenInstructions,
                         shape = RoundedCornerShape(20.dp),
                         color = Color.White.copy(alpha = 0.18f)
                     ) {

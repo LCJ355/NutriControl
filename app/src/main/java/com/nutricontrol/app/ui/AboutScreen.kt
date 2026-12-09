@@ -263,6 +263,17 @@ private fun AboutMenu(
 
     Spacer(Modifier.height(14.dp))
     Text(
+        text = "AYUDA",
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        fontWeight = FontWeight.SemiBold
+    )
+    Spacer(Modifier.height(6.dp))
+
+    AboutRow(Icons.AutoMirrored.Filled.MenuBook, "Cómo usar", "Guía de escaneo, perfiles y copias", onOpenInstructions)
+
+    Spacer(Modifier.height(14.dp))
+    Text(
         text = "APLICACIÓN",
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.primary,
@@ -271,7 +282,6 @@ private fun AboutMenu(
     Spacer(Modifier.height(6.dp))
 
     AboutRow(Icons.Default.SystemUpdate, "Buscar actualización", "Comprobar si hay una versión nueva", onOpenUpdate)
-    AboutRow(Icons.AutoMirrored.Filled.MenuBook, "Cómo usar", "Guía de escaneo, perfiles y copias", onOpenInstructions)
     AboutRow(Icons.Default.Shield, "Privacidad", "Qué se guarda y qué se envía", onOpenPrivacy)
     AboutRow(Icons.Default.VerifiedUser, "Verificar instalación", "Huella de firma del APK", onOpenVerify)
 

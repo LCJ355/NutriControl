@@ -157,6 +157,13 @@ Inicio → **Carta QR** permite leer el QR de la carta de un restaurante:
   guarda, aparece en **Historial → Cartas analizadas** y se puede reabrir sin
   volver a descargarla. También se incluye en las copias de seguridad.
 
+## Información y ayuda
+
+La pestaña **Info** de la barra inferior reúne la guía de uso, actualizaciones,
+privacidad, verificación de firma, novedades, sugerencias, compartir y créditos.
+La etiqueta **V-x.x** de la cabecera es solo informativa: la guía se abre desde
+**Info → Cómo usar**.
+
 ## Tema
 
 La app usa siempre el **tema oscuro**, con fondo casi negro y acentos en naranja
@@ -165,7 +172,7 @@ Los botones y textos principales usan blanco o naranja según su función.
 
 ## Versión
 
-- `versionCode`: 4
-- `versionName`: 1.1.0
+- `versionCode`: 5
+- `versionName`: 1.2.0
 
 Los esquemas de Room se guardan en `app/schemas/`.
