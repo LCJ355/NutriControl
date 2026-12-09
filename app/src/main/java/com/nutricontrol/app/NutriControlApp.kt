@@ -1294,14 +1294,6 @@ private fun ResultScreen(
 
             RestrictionsResultCard(result = result)
 
-            Spacer(Modifier.height(16.dp))
-
-            AnalysisSaveCard(
-                state = saveState,
-                onSave = onSaveAnalysis,
-                onDiscard = onDiscardAnalysis
-            )
-
             Spacer(Modifier.height(24.dp))
 
             if (result.scannedWith.isNotEmpty()) {
@@ -1334,6 +1326,13 @@ private fun ResultScreen(
                 context = androidx.compose.ui.platform.LocalContext.current,
                 result = result,
                 productName = null
+            )
+            Spacer(Modifier.height(8.dp))
+
+            AnalysisSaveCard(
+                state = saveState,
+                onSave = onSaveAnalysis,
+                onDiscard = onDiscardAnalysis
             )
             Spacer(Modifier.height(8.dp))
 
@@ -1719,14 +1718,6 @@ internal fun BarcodeResultScreen(
                     Spacer(Modifier.height(12.dp))
 
                     RestrictionsResultCard(result = result)
-
-                    Spacer(Modifier.height(12.dp))
-
-                    AnalysisSaveCard(
-                        state = saveState,
-                        onSave = onSaveAnalysis,
-                        onDiscard = onDiscardAnalysis
-                    )
                 }
 
                 if (product.nutrimentsPer100g.isNotEmpty()) {
@@ -1782,6 +1773,13 @@ internal fun BarcodeResultScreen(
                     context = androidx.compose.ui.platform.LocalContext.current,
                     result = result,
                     productName = product.productName
+                )
+                Spacer(Modifier.height(8.dp))
+
+                AnalysisSaveCard(
+                    state = saveState,
+                    onSave = onSaveAnalysis,
+                    onDiscard = onDiscardAnalysis
                 )
                 Spacer(Modifier.height(8.dp))
             }
