@@ -46,6 +46,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
@@ -352,6 +353,7 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                     volverA = AppScreen.Home
                     screen = AppScreen.Result
                 },
+                onDeleteLastAnalysis = viewModel::deleteLastAnalysis,
                 analysis = state.analysis,
                 modifier = Modifier.padding(innerPadding)
             )
@@ -712,9 +714,11 @@ private fun HomeScreen(
     onOpenInstructions: () -> Unit,
     analysis: FullAnalysis?,
     onOpenResult: () -> Unit,
+    onDeleteLastAnalysis: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    var mostrarDialogoBorrado by rememberSaveable { mutableStateOf(false) }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -919,6 +923,22 @@ private fun HomeScreen(
                                 Spacer(Modifier.height(6.dp))
                                 ResultBadge(label = analysis.overallLabel)
                             }
+                            IconButton(
+                                onClick = { mostrarDialogoBorrado = true },
+                                modifier = Modifier.size(36.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Delete,
+                                    contentDescription = "Eliminar último análisis",
+                                    tint = RedError,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
                             Icon(
                                 imageVector = if (analysis.scannedWith == "OCR") {
                                     Icons.Default.CameraAlt
@@ -927,18 +947,18 @@ private fun HomeScreen(
                                 },
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(20.dp)
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = if (analysis.scannedWith == "OCR") {
+                                    "Escaneado con OCR"
+                                } else {
+                                    "Escaneado por código de barras"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        Text(
-                            text = if (analysis.scannedWith == "OCR") {
-                                "Escaneado con OCR"
-                            } else {
-                                "Escaneado por código de barras"
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
                         Button(
                             onClick = onOpenResult,
                             modifier = Modifier
@@ -952,6 +972,34 @@ private fun HomeScreen(
                 }
             }
         }
+    }
+
+    if (mostrarDialogoBorrado) {
+        AlertDialog(
+            onDismissRequest = { mostrarDialogoBorrado = false },
+            title = { Text("Eliminar último análisis") },
+            text = {
+                Text(
+                    "Se eliminará este análisis del historial. " +
+                        "Esta acción no se puede deshacer."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        mostrarDialogoBorrado = false
+                        onDeleteLastAnalysis()
+                    }
+                ) {
+                    Text("Eliminar", color = RedError)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { mostrarDialogoBorrado = false }) {
+                    Text("Cancelar")
+                }
+            }
+        )
     }
 }
 

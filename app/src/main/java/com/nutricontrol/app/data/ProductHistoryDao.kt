@@ -13,7 +13,7 @@ interface ProductHistoryDao {
     suspend fun getLast(n: Int): List<ProductHistoryEntity>
 
     @Insert
-    suspend fun insert(product: ProductHistoryEntity)
+    suspend fun insert(product: ProductHistoryEntity): Long
 
     @Insert
     suspend fun insertAll(products: List<ProductHistoryEntity>)

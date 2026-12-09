@@ -40,6 +40,8 @@ data class NutriControlUiState(
     val profileLoaded: Boolean = false,
     val history: List<ProductHistoryEntity> = emptyList(),
     val analysis: FullAnalysis? = null,
+    /** Id del registro de historial que corresponde al análisis mostrado. */
+    val analysisHistoryId: Long? = null,
     val productInfo: ProductInfo? = null,
     val ocrText: String = "",
     val isAnalyzing: Boolean = false,
@@ -127,7 +129,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clearAnalysis() {
         _uiState.update {
-            it.copy(analysis = null, productInfo = null, errorMessage = null)
+            it.copy(
+                analysis = null,
+                analysisHistoryId = null,
+                productInfo = null,
+                errorMessage = null
+            )
         }
     }
 
@@ -356,6 +363,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         history = history,
                         menuHistory = menus,
                         analysis = null,
+                        analysisHistoryId = null,
                         productInfo = null,
                         backupMessage = "Copia restaurada: ${result.historyCount} escaneos, " +
                             "${result.menusCount} cartas, " +
@@ -408,7 +416,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     )
                 }
 
-                db.productHistoryDao().insert(
+                val idHistorial = db.productHistoryDao().insert(
                     historyEntity(
                         result = result,
                         barcode = current.productInfo?.barcode ?: "",
@@ -419,7 +427,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
                 val history = db.productHistoryDao().getAll()
                 _uiState.update {
-                    it.copy(analysis = result, history = history, isAnalyzing = false)
+                    it.copy(
+                        analysis = result,
+                        analysisHistoryId = idHistorial,
+                        history = history,
+                        isAnalyzing = false
+                    )
                 }
             } catch (error: Exception) {
                 Log.e(TAG, "Error analizando el texto OCR", error)
@@ -439,6 +452,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 it.copy(
                     productInfo = info,
                     analysis = null,
+                    analysisHistoryId = null,
                     isAnalyzing = false,
                     errorMessage = info.error ?: "Producto no encontrado en Open Food Facts."
                 )
@@ -467,7 +481,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     )
                 }
 
-                db.productHistoryDao().insert(
+                val idHistorial = db.productHistoryDao().insert(
                     historyEntity(
                         result = result,
                         barcode = info.barcode,
@@ -478,7 +492,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
                 val history = db.productHistoryDao().getAll()
                 _uiState.update {
-                    it.copy(analysis = result, history = history, isAnalyzing = false)
+                    it.copy(
+                        analysis = result,
+                        analysisHistoryId = idHistorial,
+                        history = history,
+                        isAnalyzing = false
+                    )
                 }
             } catch (error: Exception) {
                 Log.e(TAG, "Error analizando el código de barras", error)
@@ -534,7 +553,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 db.productHistoryDao().deleteById(item.id)
                 db.productHistoryDao().getAll()
             }.onSuccess { history ->
-                _uiState.update { it.copy(history = history) }
+                _uiState.update { estado ->
+                    val eraElActual = estado.analysisHistoryId == item.id
+                    estado.copy(
+                        history = history,
+                        analysis = if (eraElActual) null else estado.analysis,
+                        analysisHistoryId = if (eraElActual) null else estado.analysisHistoryId
+                    )
+                }
             }.onFailure { error ->
                 Log.e(TAG, "No se pudo borrar el historial", error)
             }
@@ -546,9 +572,44 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             runCatching {
                 db.productHistoryDao().deleteAll()
             }.onSuccess {
-                _uiState.update { it.copy(history = emptyList()) }
+                _uiState.update {
+                    it.copy(
+                        history = emptyList(),
+                        analysis = null,
+                        analysisHistoryId = null
+                    )
+                }
             }.onFailure { error ->
                 Log.e(TAG, "No se pudo vaciar el historial", error)
+            }
+        }
+    }
+
+    /**
+     * Elimina el análisis que se muestra en Inicio. Si procede de un escaneo,
+     * borra también su registro del historial; si no estaba persistido, solo
+     * limpia la tarjeta.
+     */
+    fun deleteLastAnalysis() {
+        val id = _uiState.value.analysisHistoryId
+        if (id == null) {
+            _uiState.update { it.copy(analysis = null, analysisHistoryId = null) }
+            return
+        }
+        viewModelScope.launch {
+            runCatching {
+                db.productHistoryDao().deleteById(id)
+                db.productHistoryDao().getAll()
+            }.onSuccess { history ->
+                _uiState.update {
+                    it.copy(
+                        analysis = null,
+                        analysisHistoryId = null,
+                        history = history
+                    )
+                }
+            }.onFailure { error ->
+                Log.e(TAG, "No se pudo borrar el último análisis", error)
             }
         }
     }
@@ -566,7 +627,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
         val analysis = guardado?.copy(timestamp = item.scanDate) ?: fallbackAnalysis(item)
         _uiState.update {
-            it.copy(analysis = analysis, productInfo = null, errorMessage = null)
+            it.copy(
+                analysis = analysis,
+                analysisHistoryId = item.id,
+                productInfo = null,
+                errorMessage = null
+            )
         }
     }
 
