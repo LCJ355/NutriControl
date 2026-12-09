@@ -294,7 +294,7 @@ fun MenuQrScreen(
             Text(message, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "El QR debe abrir una carta web o un PDF.",
+                text = "El QR debe abrir una carta HTTPS o un PDF.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

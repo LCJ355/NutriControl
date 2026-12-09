@@ -3,15 +3,14 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Las cartas pueden estar en http antiguo; solo se descargan URLs que el
-         usuario escanea de un QR y el contenido se muestra como texto. -->
+    <!-- Solo se permite HTTPS. El lector de cartas QR rechaza HTTP sin cifrar. -->
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:usesCleartextTraffic="true"
+        android:usesCleartextTraffic="false"
         android:theme="@style/Theme.NutriControl">
         <activity
             android:name=".MainActivity"

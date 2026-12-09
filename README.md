@@ -104,8 +104,9 @@ rotación del sensor.
 
 Inicio → **Carta QR** permite leer el QR de la carta de un restaurante:
 
-- Solo acepta QR que contengan una URL `http`/`https`; el resto se rechaza sin
-  salir del escáner.
+- Solo acepta QR que contengan una URL **HTTPS**; el resto se rechaza sin
+  salir del escáner. Se bloquean localhost, IPs privadas, link-local, multicast
+  y redirecciones hacia esos destinos.
 - **Web**: descarga la página (máx. 6 MB) y extrae el texto visible con Jsoup.
 - **PDF**: descarga el documento, renderiza hasta 6 páginas con `PdfRenderer` y
   las pasa por el OCR de ML Kit.
