@@ -22,7 +22,8 @@ Los APK firmados se publican en
 ## Compilar
 
 ```powershell
-cd "G:\-IA-\QUE COMER\Nutri-Control\NutriControl"
+git clone https://github.com/LCJ355/NutriControl.git
+cd NutriControl
 .\gradlew.bat :app:assembleDebug
 ```
 
