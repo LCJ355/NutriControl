@@ -8,6 +8,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
 import com.nutricontrol.app.engine.ProductInfo
 import com.nutricontrol.app.ui.NutriControlTheme
+import com.nutricontrol.app.viewmodel.AnalysisSaveState
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,6 +38,9 @@ class BarcodeResultFallbackTest {
                         error = "Producto no encontrado en Open Food Facts."
                     ),
                     result = null,
+                    saveState = AnalysisSaveState.ASK,
+                    onSaveAnalysis = {},
+                    onDiscardAnalysis = {},
                     onBack = {},
                     onScanLabel = { escanearPulsado = true }
                 )

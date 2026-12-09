@@ -86,6 +86,21 @@ Si el código no está en Open Food Facts, la pantalla de resultado ofrece
 **“Escanear etiqueta de todos modos”**: se conserva el código y se continúa con
 el OCR de la etiqueta para obtener los datos nutricionales del envase.
 
+## Inicio e historial
+
+**Inicio** solo contiene las acciones de escaneo y el acceso a la carta QR. No
+muestra análisis ni historiales.
+
+Al terminar un análisis de producto (OCR o código de barras), la pantalla de
+resultado pregunta **¿Guardar este análisis en el historial?**:
+
+- **Guardar**: se almacena y aparece en **Historial → Productos**.
+- **Eliminar**: no se almacena; el resultado sigue visible hasta salir.
+
+En **Historial** se muestran los productos y las cartas guardados. Cada elemento
+tiene su botón de borrado con confirmación, y **Vaciar** elimina todo el
+historial. Los análisis ya guardados también se pueden eliminar.
+
 ## Escaneo OCR
 
 La captura de etiqueta usa ML Kit y recorta la foto a la banda del recuadro que

@@ -118,6 +118,7 @@ import com.nutricontrol.app.engine.MorseFeedback
 import com.nutricontrol.app.engine.NutritionEngine
 import com.nutricontrol.app.engine.ProductInfo
 import com.nutricontrol.app.viewmodel.MainViewModel
+import com.nutricontrol.app.viewmodel.AnalysisSaveState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nutricontrol.app.ui.Green40
@@ -128,6 +129,7 @@ import com.nutricontrol.app.ui.RedError
 import com.nutricontrol.app.ui.Teal40
 import com.nutricontrol.app.ui.fondoAviso
 import com.nutricontrol.app.ui.components.AnalysisSectionCard
+import com.nutricontrol.app.ui.components.AnalysisSaveCard
 import com.nutricontrol.app.ui.components.FeatureCard
 import com.nutricontrol.app.ui.components.MorseResultBanner
 import com.nutricontrol.app.ui.components.NutrientBar
@@ -348,13 +350,6 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
                     volverA = AppScreen.Home
                     screen = AppScreen.Instructions
                 },
-                onOpenResult = {
-                    // Puede abrirse desde Inicio o desde Historial: se recuerda cual.
-                    volverA = AppScreen.Home
-                    screen = AppScreen.Result
-                },
-                onDeleteLastAnalysis = viewModel::deleteLastAnalysis,
-                analysis = state.analysis,
                 modifier = Modifier.padding(innerPadding)
             )
 
@@ -403,6 +398,9 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
 
             AppScreen.Result -> ResultScreen(
                 result = state.analysis,
+                saveState = state.analysisSaveState,
+                onSaveAnalysis = viewModel::saveCurrentAnalysis,
+                onDiscardAnalysis = viewModel::discardCurrentAnalysis,
                 onBack = {
                     val destino = volverA ?: AppScreen.Home
                     volverA = null
@@ -508,6 +506,9 @@ fun NutriControlApp(cameraPermissionGranted: Boolean) {
             AppScreen.BarcodeResult -> BarcodeResultScreen(
                 product = state.productInfo,
                 result = state.analysis,
+                saveState = state.analysisSaveState,
+                onSaveAnalysis = viewModel::saveCurrentAnalysis,
+                onDiscardAnalysis = viewModel::discardCurrentAnalysis,
                 onBack = {
                     val destino = volverA ?: AppScreen.Home
                     volverA = null
@@ -712,13 +713,9 @@ private fun HomeScreen(
     onScanBarcode: () -> Unit,
     onOpenMenuQr: () -> Unit,
     onOpenInstructions: () -> Unit,
-    analysis: FullAnalysis?,
-    onOpenResult: () -> Unit,
-    onDeleteLastAnalysis: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    var mostrarDialogoBorrado by rememberSaveable { mutableStateOf(false) }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -887,119 +884,7 @@ private fun HomeScreen(
                 enabled = cameraPermissionGranted
             )
 
-            if (analysis != null) {
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = "Último análisis",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    ),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
-                                        .format(Date(analysis.timestamp)),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Spacer(Modifier.height(6.dp))
-                                ResultBadge(label = analysis.overallLabel)
-                            }
-                            IconButton(
-                                onClick = { mostrarDialogoBorrado = true },
-                                modifier = Modifier.size(36.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Delete,
-                                    contentDescription = "Eliminar último análisis",
-                                    tint = RedError,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        }
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                imageVector = if (analysis.scannedWith == "OCR") {
-                                    Icons.Default.CameraAlt
-                                } else {
-                                    Icons.Default.QrCodeScanner
-                                },
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Text(
-                                text = if (analysis.scannedWith == "OCR") {
-                                    "Escaneado con OCR"
-                                } else {
-                                    "Escaneado por código de barras"
-                                },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Button(
-                            onClick = onOpenResult,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(44.dp),
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Text("Ver resultado")
-                        }
-                    }
-                }
-            }
         }
-    }
-
-    if (mostrarDialogoBorrado) {
-        AlertDialog(
-            onDismissRequest = { mostrarDialogoBorrado = false },
-            title = { Text("Eliminar último análisis") },
-            text = {
-                Text(
-                    "Se eliminará este análisis del historial. " +
-                        "Esta acción no se puede deshacer."
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        mostrarDialogoBorrado = false
-                        onDeleteLastAnalysis()
-                    }
-                ) {
-                    Text("Eliminar", color = RedError)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { mostrarDialogoBorrado = false }) {
-                    Text("Cancelar")
-                }
-            }
-        )
     }
 }
 
@@ -1332,6 +1217,9 @@ private fun AnalyzingScreen(
 @Composable
 private fun ResultScreen(
     result: FullAnalysis?,
+    saveState: AnalysisSaveState,
+    onSaveAnalysis: () -> Unit,
+    onDiscardAnalysis: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -1405,6 +1293,14 @@ private fun ResultScreen(
             Spacer(Modifier.height(12.dp))
 
             RestrictionsResultCard(result = result)
+
+            Spacer(Modifier.height(16.dp))
+
+            AnalysisSaveCard(
+                state = saveState,
+                onSave = onSaveAnalysis,
+                onDiscard = onDiscardAnalysis
+            )
 
             Spacer(Modifier.height(24.dp))
 
@@ -1627,6 +1523,9 @@ private fun BarcodeScannerScreen(
 internal fun BarcodeResultScreen(
     product: ProductInfo?,
     result: FullAnalysis?,
+    saveState: AnalysisSaveState,
+    onSaveAnalysis: () -> Unit,
+    onDiscardAnalysis: () -> Unit,
     onBack: () -> Unit,
     onScanLabel: () -> Unit,
     modifier: Modifier = Modifier
@@ -1820,6 +1719,14 @@ internal fun BarcodeResultScreen(
                     Spacer(Modifier.height(12.dp))
 
                     RestrictionsResultCard(result = result)
+
+                    Spacer(Modifier.height(12.dp))
+
+                    AnalysisSaveCard(
+                        state = saveState,
+                        onSave = onSaveAnalysis,
+                        onDiscard = onDiscardAnalysis
+                    )
                 }
 
                 if (product.nutrimentsPer100g.isNotEmpty()) {
@@ -2496,6 +2403,8 @@ private fun HistoryScreen(
     modifier: Modifier = Modifier
 ) {
     var showClearDialog by rememberSaveable { mutableStateOf(false) }
+    var productoAEliminar by remember { mutableStateOf<ProductHistoryEntity?>(null) }
+    var menuAEliminar by remember { mutableStateOf<MenuHistoryEntity?>(null) }
 
     Column(modifier = modifier.fillMaxSize()) {
         Box(
@@ -2597,7 +2506,7 @@ private fun HistoryScreen(
                         MenuHistoryCard(
                             item = item,
                             onView = { onViewMenu(item) },
-                            onDelete = { onDeleteMenu(item) }
+                            onDelete = { menuAEliminar = item }
                         )
                     }
                 }
@@ -2654,12 +2563,29 @@ private fun HistoryScreen(
                                     )
                                 }
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        item.productName.ifEmpty {
-                                            item.barcode.ifEmpty { "Sin nombre" }
-                                        },
-                                        style = MaterialTheme.typography.titleSmall
-                                    )
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            item.productName.ifEmpty {
+                                                item.barcode.ifEmpty { "Sin nombre" }
+                                            },
+                                            style = MaterialTheme.typography.titleSmall,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        IconButton(
+                                            onClick = { productoAEliminar = item },
+                                            modifier = Modifier.size(32.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.Delete,
+                                                contentDescription = "Eliminar análisis",
+                                                tint = RedError,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    }
                                     if (item.brand.isNotEmpty()) {
                                         Text(
                                             item.brand,
@@ -2674,14 +2600,71 @@ private fun HistoryScreen(
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                                     )
+                                    Spacer(Modifier.height(6.dp))
+                                    ResultBadge(label = item.overallLabel)
                                 }
-                                ResultBadge(label = item.overallLabel)
                             }
                         }
                     }
                 }
             }
         }
+    }
+
+    productoAEliminar?.let { item ->
+        AlertDialog(
+            onDismissRequest = { productoAEliminar = null },
+            title = { Text("Eliminar análisis") },
+            text = {
+                Text(
+                    "Se eliminará este análisis del historial. " +
+                        "Esta acción no se puede deshacer."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onDeleteItem(item)
+                        productoAEliminar = null
+                    }
+                ) {
+                    Text("Eliminar", color = RedError)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { productoAEliminar = null }) {
+                    Text("Cancelar")
+                }
+            }
+        )
+    }
+
+    menuAEliminar?.let { item ->
+        AlertDialog(
+            onDismissRequest = { menuAEliminar = null },
+            title = { Text("Eliminar carta") },
+            text = {
+                Text(
+                    "Se eliminará esta carta del historial. " +
+                        "Esta acción no se puede deshacer."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onDeleteMenu(item)
+                        menuAEliminar = null
+                    }
+                ) {
+                    Text("Eliminar", color = RedError)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { menuAEliminar = null }) {
+                    Text("Cancelar")
+                }
+            }
+        )
     }
 
     if (showClearDialog) {
